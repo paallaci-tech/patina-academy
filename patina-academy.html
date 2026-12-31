@@ -42,6 +42,9 @@ img{display:block;max-width:100%}
 .nav a[aria-current] svg{color:var(--rez)}
 .nav svg{flex:none;width:20px;height:20px;color:var(--halvany)}
 .nav .sep{height:1px;margin:14px 24px;background:#2e2e2e}
+.sync{position:relative;margin:auto 24px 0;padding:24px 0 0 20px;color:var(--halvany);font-size:14px;line-height:1.5}
+.sync::before{content:"";position:absolute;left:0;top:31px;width:8px;height:8px;border-radius:50%;background:var(--kek)}
+.sync.off::before{background:var(--rossz)}
 .top{display:none}
 .page{margin-left:var(--sav);min-height:100vh;min-height:100dvh}
 .in{max-width:1280px;margin:0 auto;padding:44px 48px 80px}
@@ -388,8 +391,9 @@ input[type=date]{color-scheme:dark}
 <aside class="rail">
   <a class="brand" href="#/"><img src="https://www.kazani-za-rakiju.com/web/image/2947-d02cf7c0/patina-works-logo.svg" alt="Patina Works" width="300" height="138"><span>Academy</span></a>
   <nav class="nav" id="nav" aria-label="Főmenü"></nav>
+  <p class="sync" id="sync" aria-live="polite" hidden></p>
 </aside>
-<main class="page" id="view"></main>
+<main class="page" id="view"><p class="in">Betöltés</p></main>
 <div class="pop" id="pop" role="dialog" aria-label="Szómagyarázat" hidden></div>
 
 <script>
@@ -790,16 +794,96 @@ var CHECKS=[
   var WARN=ico('<path d="M12 3.5 22 20.5H2z"/><path d="M12 10v4.5M12 17.6v.1"/>');
   var DOWN=ico('<path d="m6 9 6 6 6-6"/>');
 
-  /* ---------- mentés: egyetlen objektum, egyetlen függvény ----------
-     Most a néző böngészőjébe ír. Ha később az Odoo-fiókhoz mentünk, csak a load() és a save() változik. */
+  /* ---------- mentés ----------
+     Mindig menti a böngészőbe. Ha az Odoo-oldalba ágyazva fut, és a néző belépett, akkor a fiókjába is:
+     az oldalon lévő blokknak küldi át, és az írja be az Odoo-ba. */
   var SAMPLE=/[?&]minta/.test(location.search);
-  var data={v:{},q:{},n:{},c:{},log:[],last:'',name:''};
-  function load(){
-    try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v)Object.keys(data).forEach(function(k){if(o[k]!==undefined)data[k]=o[k];});}catch(e){}
+  function blank(){return {v:{},q:{},n:{},c:{},log:[],last:'',name:'',u:0};}
+  var data=blank();
+  var SY={on:false,rev:0,org:'*',timer:null,due:0,busy:null,dirty:false,edit:0};
+  function read(k){try{var o=JSON.parse(localStorage.getItem(k));return o&&o.v?o:null;}catch(e){return null;}}
+  function fill(o){var d=blank();Object.keys(d).forEach(function(k){if(o&&o[k]!==undefined&&o[k]!==null)d[k]=o[k];});return d;}
+  function keep(){
+    if(SAMPLE)return;
+    var o=fill(data);o._rev=SY.rev;o._dirty=SY.dirty;
+    try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}
   }
-  function save(){if(SAMPLE)return;try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
-  if(SAMPLE)LESSONS.forEach(function(L){data.v[L.id]={s:'1'.repeat(PARTS),t:0};data.q[L.id]=L.k.map(function(){return 1;});data.name='Minta Név';});
-  else load();
+  /* wait: ennyi másodperc múlva megy a fiókba; lejátszás közben ritkábban */
+  function save(wait){
+    if(SAMPLE)return;
+    data.u=Date.now();SY.edit++;
+    if(SY.on){SY.dirty=true;plan(wait||2);}
+    keep();
+  }
+  function plan(sec){
+    var t=Date.now()+sec*1000;
+    if(SY.timer&&SY.due<=t)return;
+    clearTimeout(SY.timer);SY.due=t;SY.timer=setTimeout(push,sec*1000);
+  }
+  function push(){
+    clearTimeout(SY.timer);SY.timer=null;
+    if(!SY.on||!SY.dirty)return;
+    if(SY.busy){plan(2);return;}
+    var s=stat(),mark=SY.edit;
+    SY.busy={mark:mark,t:setTimeout(function(){SY.busy=null;note(false);plan(30);},20000)};
+    parent.postMessage({pa:'save',rev:SY.rev,data:JSON.stringify(fill(data)),p:s.p,v:s.v,q:s.q},SY.org);
+  }
+  function note(ok){
+    var e=document.getElementById('sync');
+    e.hidden=!SY.on;e.className='sync'+(ok?'':' off');
+    e.textContent=ok?'Haladásod a fiókodba mentve':'Most nem érhető el a fiókod. A haladásod ebben a böngészőben megmarad, és később elmentjük.';
+  }
+  /* két eszköz állapotának összefésülése: ami bármelyiken kész, az kész marad */
+  function merge(a,b){
+    a=fill(a);b=fill(b);
+    var n=a.u>=b.u?a:b,o=n===a?b:a,r=fill(JSON.parse(JSON.stringify(n)));
+    Object.keys(o.v).forEach(function(k){
+      var x=r.v[k],y=o.v[k];
+      r.v[k]=x?{t:x.t,s:x.s.split('').map(function(c,i){return c==='1'||y.s[i]==='1'?'1':'0';}).join('')}:y;
+    });
+    Object.keys(o.q).forEach(function(k){var x=r.q[k]||[];o.q[k].forEach(function(c,i){if(c===1)x[i]=1;});r.q[k]=x;});
+    Object.keys(o.n).forEach(function(k){var x=r.n[k]||[];o.n[k].forEach(function(m){if(!x.some(function(z){return z.t===m.t&&z.s===m.s;}))x.push(m);});r.n[k]=x.sort(function(p,q){return p.t-q.t;});});
+    o.log.forEach(function(m){var j=JSON.stringify(m);if(!r.log.some(function(z){return JSON.stringify(z)===j;}))r.log.push(m);});
+    r.log.sort(function(p,q){return p.d<q.d?1:-1;});
+    if(!r.name)r.name=o.name;
+    return r;
+  }
+  /* a fiókból érkezett állapot fogadása induláskor */
+  function adopt(m){
+    var anon=read(KEY),srv=null;
+    KEY='patina-academy:'+m.uid;
+    var mine=read(KEY);
+    try{srv=m.data?JSON.parse(m.data):null;}catch(e){}
+    SY.on=true;SY.rev=m.rev||0;
+    /* amit belépés előtt nézett meg ezen a gépen, az is a fiókjába kerül */
+    if(anon&&anon.u){mine=mine?merge(anon,mine):anon;mine._dirty=true;mine._rev=-1;try{localStorage.removeItem('patina-academy');}catch(e){}}
+    if(mine&&mine._dirty){data=srv&&mine._rev!==SY.rev?merge(mine,srv):fill(mine);SY.dirty=true;}
+    else{data=fill(srv);SY.dirty=false;}
+    if(!data.name&&m.name)data.name=m.name;
+    keep();note(true);
+    if(SY.dirty)plan(1);
+  }
+  addEventListener('message',function(e){
+    var m=e.data;
+    if(e.source!==parent||parent===window||!m||typeof m!=='object')return;
+    if(m.pa==='state'){
+      if(START){SY.org=e.origin;if(m.ok)adopt(m);else data=fill(read(KEY));START();}
+      else if(m.ok&&!SY.on){SY.org=e.origin;adopt(m);if(C)paint();else route();} /* lassú szerver: utólag olvad össze */
+      return;
+    }
+    if(!SY.on||e.origin!==SY.org||!SY.busy)return;
+    var mark=SY.busy.mark;
+    if(m.pa==='saved'||m.pa==='conflict'||m.pa==='fail'){clearTimeout(SY.busy.t);SY.busy=null;}
+    if(m.pa==='saved'){SY.rev=m.rev;SY.dirty=SY.edit!==mark;keep();note(true);if(SY.dirty)plan(2);}
+    if(m.pa==='conflict'){
+      SY.rev=m.rev;
+      try{data=merge(data,JSON.parse(m.data||'{}'));}catch(x){}
+      keep();if(C)paint();plan(1);
+    }
+    if(m.pa==='fail'){note(false);plan(30);}
+  });
+  document.addEventListener('visibilitychange',function(){if(document.hidden)push();});
+  function sample(){LESSONS.forEach(function(L){data.v[L.id]={s:'1'.repeat(PARTS),t:0};data.q[L.id]=L.k.map(function(){return 1;});});data.name='Minta Név';}
 
   /* ---------- haladás ---------- */
   function rec(id){return data.v[id]||(data.v[id]={s:'0'.repeat(PARTS),t:0});}
@@ -1046,7 +1130,7 @@ var CHECKS=[
         var gap=t-lT,flow=gap>=0&&(w-lW)/500+2>=gap,r=rec(id),to=Math.min(PARTS-1,Math.floor(t/d*PARTS)),fr=flow?Math.min(to,Math.floor(lT/d*PARTS)):to;
         r.s=r.s.slice(0,fr)+'1'.repeat(to-fr+1)+r.s.slice(to+1);
         r.t=end?0:Math.floor(t);
-        save();paint();
+        save(end?1:15);paint();
         if(end){ended(i);return;}
       }
       lS=st;lT=t;lW=w;
@@ -1196,7 +1280,7 @@ var CHECKS=[
         return h('tr',{},h('td',{},r.d?r.d.replace(/-/g,'. ')+'.':'-'),h('th',{scope:'row'},r.g),h('td',{},u(r.l,'l')),h('td',{},u(r.a,'%')),h('td',{},u(r.e,'dl')),h('td',{},u(r.k,'l')),h('td',{},u(r.f,'fok')),h('td',{},isNaN(y)?'-':fmt(y,0)+'%'),h('td',{class:'t'},r.m||'-'),h('td',{},sure(h('button',{class:'del'},'Törlés'),'Biztosan?',function(){data.log.splice(i,1);save();logbook();})));})))),
       h('div',{class:'actions'},h('button',{class:'btn ghost',on:{click:csv}},'Letöltés táblázatként')))
       :h('p',{class:'empty',style:'margin-top:32px'},'Még nincs mentett főzésed. Az első bejegyzés után itt látod majd őket egymás alatt, a kinyeréssel együtt.');
-    view.replaceChildren(h('div',{class:'in'},head('Főzési napló','A bejegyzéseid ebben a böngészőben tárolódnak. Időnként töltsd le őket, hogy biztosan meglegyenek.'),form,list));
+    view.replaceChildren(h('div',{class:'in'},head('Főzési napló',SY.on?'A bejegyzéseidet a fiókodba mentjük, így minden eszközödön eléred őket.':'A bejegyzéseid ebben a böngészőben tárolódnak. Időnként töltsd le őket, hogy biztosan meglegyenek.'),form,list));
   }
   function csv(){
     var rows=[FIELDS.map(function(f){return f[1];}).concat('Kinyerés (%)','Megjegyzés')].concat(data.log.map(function(r){var y=yieldOf(r);return FIELDS.map(function(f){return r[f[0]];}).concat(isNaN(y)?'':fmt(y,0),r.m);}));
@@ -1259,7 +1343,16 @@ var CHECKS=[
   }
   addEventListener('hashchange',route);
   matchMedia('(max-width:1023px)').addEventListener('change',function(){if(C)tab(C.tab);});
-  route();
+  /* indulás: beágyazva megvárja a fiók állapotát, önállóan nyitva azonnal indul */
+  var START=function(){START=null;route();};
+  if(SAMPLE){sample();START();}
+  else{
+    if(parent===window){data=fill(read(KEY));START();}
+    else{
+      parent.postMessage({pa:'hello'},'*');
+      setTimeout(function(){if(START){data=fill(read(KEY));START();}},6000);
+    }
+  }
 })();
 </script>
 </body>
