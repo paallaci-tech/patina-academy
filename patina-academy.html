@@ -297,6 +297,109 @@ input[type=date]{color-scheme:dark}
 .lock h2{font-size:24px;font-weight:600}
 .lock p{max-width:56ch;margin:10px 0 22px}
 
+/* ---------- cefremester ---------- */
+.mtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.mtop h1{min-width:0}
+.mtop.s{margin-bottom:22px}
+.mtop.s h1{font-size:24px;font-weight:600}
+.lang{display:flex;flex:none;border:1px solid var(--vonal2);border-radius:2px;overflow:hidden}
+.lang button{min-width:48px;min-height:40px;padding:6px 12px;border:0;background:none;color:var(--szoveg);font-size:15px;font-weight:500}
+.lang button:hover{color:#fff}
+.lang button:focus-visible{outline-offset:-3px}
+.lang button.on{background:var(--rez);color:#fff}
+.resume{display:flex;flex-wrap:wrap;align-items:center;gap:18px 20px;margin-bottom:40px;padding:22px 28px;background:var(--panel);border:1px solid var(--vonal);border-radius:4px}
+.resume div{flex:1 1 220px}
+.resume b{display:block;color:#fff;font-size:18px;font-weight:600;line-height:1.35}
+.fruits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--vonal);border:1px solid var(--vonal);border-radius:4px;overflow:hidden}
+.fruits button{padding:30px 32px 26px;border:0;background:var(--grafit);color:#fff;font-size:19px;font-weight:600;line-height:1.35;text-align:left;transition:background-color .15s}
+.fruits button:hover{background:var(--panel)}
+.fruits button:focus-visible{outline-offset:-3px}
+.fruits svg{display:block;width:60px;height:60px;margin:0 0 18px -6px;color:var(--rez);stroke-width:1.1}
+.mq{max-width:920px;margin-top:38px}
+.mq .tag{margin-bottom:8px;color:var(--rez-vilagos);font-size:15px;font-weight:500}
+.mq h2{max-width:26em;font-size:28px;font-weight:600;outline:0}
+.mq .help{max-width:66ch;margin-top:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:28px}
+.opts .opt{margin:0;color:#fff}
+.opt.on{border-color:var(--rez);background:rgba(201,105,75,.17)}
+.mq .field{display:block;max-width:420px;margin-top:28px}
+.mq .field .u.wide input{padding-right:84px}
+.mq .err{min-height:26px;margin-top:8px;font-size:15px}
+.mnav{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:30px}
+.halt{max-width:820px;margin-top:38px;padding:36px 40px;border:1px solid var(--vonal2);border-radius:4px}
+.halt.red{border-color:var(--rossz)}
+.halt>svg{width:40px;height:40px;margin-bottom:16px;color:var(--halvany)}
+.halt.red>svg{color:var(--rossz)}
+.halt h2{font-size:24px;font-weight:600;outline:0}
+.halt p{max-width:66ch;margin-top:12px}
+.lead{max-width:84ch;margin-top:22px;font-size:17px}
+.prob{margin:30px 0 0}
+.prob .vals{grid-template-columns:1fr 1fr}
+.prob .vals dd{font-size:16px;overflow-wrap:anywhere}
+.prob h2{margin-bottom:22px}
+.warn.soft{border-color:var(--vonal2)}
+.warn.soft svg{color:var(--rez-vilagos)}
+.warn div{min-width:0;color:var(--szoveg);line-height:1.6}
+.warn strong{display:block;margin-bottom:4px;color:#fff;font-size:16px;font-weight:600}
+.cgrid.guide{margin-top:44px}
+.mch{scroll-margin-top:84px;min-width:0}
+.mch>h2{font-size:28px;font-weight:600}
+.mch section{max-width:78ch;margin-top:32px}
+.mch h3{margin-bottom:10px;font-size:18px;font-weight:600}
+.mch .first{margin-top:16px;color:#fff;font-size:18px;line-height:1.6}
+.mch .calc{margin:36px 0 0}
+.mch .calc>div{padding:28px 30px}
+.mch .plus{max-width:none;padding:26px 30px;background:var(--panel);border-left:3px solid var(--rez)}
+.rt p{margin:0 0 12px}
+.rt h4{margin:22px 0 8px;font-size:16px;font-weight:600}
+.rt>:first-child{margin-top:0}
+.rt>:last-child{margin-bottom:0}
+.rt b{color:#fff;font-weight:600}
+.rt a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rez)}
+.rt ul,.rt ol{margin:0 0 14px}
+.rt li{position:relative;padding:0 0 9px 24px}
+.rt ul li::before{content:"";position:absolute;left:2px;top:.66em;width:7px;height:7px;border-radius:50%;background:var(--rez)}
+.rt ol{counter-reset:s}
+.rt ol li{padding-left:34px;counter-increment:s}
+.rt ol li::before{content:counter(s) ".";position:absolute;left:0;color:var(--rez-vilagos);font-weight:600}
+.col .im{display:block;color:var(--rez-vilagos);font-size:14px;font-weight:400}
+.col button.on .im{color:#fff}
+.gl9{display:none}
+.src li{padding:0 0 12px;font-size:15px;line-height:1.55}
+.src a{color:var(--halvany);overflow-wrap:anywhere}
+.src a:hover{color:#fff}
+.tools .tool:last-child{grid-column:1/-1}
+
+/* ---------- nyitó animáció ---------- */
+.intro{display:none}
+.intro-on .intro{position:fixed;left:0;top:0;z-index:100;display:flex;align-items:center;justify-content:center;width:100vw;height:100%;overflow:hidden;cursor:pointer}
+.intro-on .brand img{visibility:hidden}
+.intro-on .brand span{color:transparent}
+.intro .bg{position:absolute;inset:0;background:var(--mely)}
+/* 1em = a logó magassága, az egész sor ehhez igazodik */
+.intro .sor{position:relative;display:flex;align-items:center;font-size:min(112px,13.8vw,26vh);transform:translateX(1.68em)}
+.intro svg{display:block;width:100%;height:100%;overflow:visible}
+.intro .logo{position:relative;flex:none;width:2.578em;height:1.182em;transform-origin:0 0}
+.intro .ink{fill:#fff}
+.intro .ink,.intro .acad{-webkit-mask:linear-gradient(90deg,#000 50%,transparent 54.5%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 50%,transparent 54.5%) 100% 0/220% 100% no-repeat}
+.intro .mell{display:flex;flex:none;align-items:center}
+.intro .iksz{width:.2em;height:.2em;margin:0 .25em 0 .16em;transform:rotate(-90deg)}
+.intro .iksz path{fill:none;stroke:var(--rez);stroke-width:2.4;stroke-dasharray:1 1.1;stroke-dashoffset:1.05}
+.intro .acad{width:2.76em;height:1.3em;fill:var(--rez)}
+.intro.go .ink{animation:intro-tolt 1.15s .1s cubic-bezier(.4,.1,.6,.9) forwards}
+.intro.go .sor{animation:intro-hely .8s 1.15s cubic-bezier(.5,0,.15,1) forwards}
+.intro.go .iksz{animation:intro-hely .65s 1.35s cubic-bezier(.2,0,.1,1) forwards}
+.intro.go .iksz path{animation:intro-rajz .25s 1.35s ease-out forwards}
+.intro.go .iksz path+path{animation-delay:1.6s}
+.intro.go .acad{animation:intro-tolt .85s 1.65s cubic-bezier(.4,.1,.5,.95) forwards}
+.intro.full *{animation:none !important}
+.intro.full .ink,.intro.full .acad{-webkit-mask:none;mask:none}
+.intro.full .sor,.intro.full .iksz{transform:none}
+.intro.full .iksz path{stroke-dashoffset:0}
+@keyframes intro-tolt{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes intro-hely{to{transform:none}}
+@keyframes intro-rajz{to{stroke-dashoffset:0}}
+
 /* ---------- tablet és mobil ---------- */
 @media (max-width:1240px){.cgrid{grid-template-columns:minmax(0,1fr) 320px;gap:28px}.course{grid-template-columns:200px minmax(0,1fr);gap:32px}.course .pct{grid-column:2;grid-row:1;justify-self:end}.course>div{grid-column:2;grid-row:1}.course .txt{max-width:52ch}.course h3,.course .meta{padding-right:110px}}
 @media (max-width:1023px){
@@ -319,6 +422,10 @@ input[type=date]{color-scheme:dark}
   .col.on{display:block}
   .sticky{top:60px}
   .logform .fields{grid-template-columns:1fr 1fr}
+  .fruits button{padding:24px 24px 22px}
+  .gl9{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));max-width:460px;margin:0 0 26px -5px}
+  .gl9 button{display:grid;place-items:center;min-height:46px;padding:0;border:0;border-bottom:3px solid transparent;background:none}
+  .gl9 button.on{border-color:var(--rez)}
 }
 @media (max-width:719px){
   body{font-size:16px}
@@ -363,6 +470,23 @@ input[type=date]{color-scheme:dark}
   .lock{grid-template-columns:1fr;padding:28px 20px;gap:22px}
   .ask{padding:24px 20px}
   .actions .btn,.ask .btn{width:100%}
+  .mtop{flex-wrap:nowrap}
+  .mtop h1,.mtop.s h1{font-size:22px}
+  .lang button{min-width:43px;padding:6px 8px}
+  .fruits{grid-template-columns:1fr 1fr}
+  .fruits button{padding:20px 18px 18px;font-size:17px}
+  .fruits svg{width:48px;height:48px;margin-bottom:12px}
+  .resume{padding:20px;margin-bottom:32px}
+  .resume .btn{width:100%}
+  .mq,.halt{margin-top:28px}
+  .mq h2,.mch>h2{font-size:23px}
+  .opts{grid-template-columns:1fr;gap:9px}
+  .halt{padding:26px 20px}
+  .lead{font-size:16px}
+  .prob .vals{gap:0 20px}
+  .cgrid.guide{margin-top:34px}
+  .mch .first{font-size:17px}
+  .mch .calc>div,.mch .plus{padding:22px 20px}
   .cert{padding:5% 6%}
   .cert>*{max-width:52%}
   .cert .tx,.cert .dt{font-size:9.5px;line-height:1.5}
@@ -374,7 +498,7 @@ input[type=date]{color-scheme:dark}
   @page{size:A4 landscape;margin:0}
   html,body{height:auto;background:#1b1b1b}
   .cert,.cert *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .rail,.top,.pop,.title,.filter{display:none !important}
+  .rail,.top,.pop,.title,.filter,.intro{display:none !important}
   .page{margin:0;min-height:0}
   .in{max-width:none;padding:0}
   .cert{width:297mm;height:209.5mm;max-width:none;aspect-ratio:auto;padding:18mm 20mm;border:0;break-inside:avoid}
@@ -383,6 +507,75 @@ input[type=date]{color-scheme:dark}
 </style>
 </head>
 <body>
+<!-- NYITÓ ANIMÁCIÓ: a Patina Works logó balról jobbra betöltődik, mellé érkezik az x és az Academy, majd a logó a helyére repül a menüben -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="bg"></div>
+  <div class="sor">
+    <div class="logo">
+      <svg class="ink" viewBox="0 0 715.3 328.1">
+        <path d="M122.9,87.6c-3.5,6.2-8.7,11.1-15.6,14.8c-6.9,3.7-15.3,5.5-25.1,5.5h-15v38.5h-38V25.3h53c14.8,0,26.2,3.8,34.1,11.3c7.9,7.5,11.9,17.6,11.9,30.3C128.2,74.5,126.4,81.4,122.9,87.6z M89.7,66.9c0-7.4-3.9-11.1-11.8-11.1H67.1V78h10.8C85.7,78,89.7,74.3,89.7,66.9z"/>
+        <path d="M217.8,128.1h-40.4l-6,18.3h-39.8l44.3-121.1h43.8l44.1,121.1h-40L217.8,128.1z M208.5,99.5l-10.9-33.7l-10.9,33.7H208.5z"/>
+        <path d="M367.4,25.3v30.1h-32.1v91h-38v-91h-31.8V25.3H367.4z"/>
+        <path d="M415.6,25.3v121.1h-38V25.3H415.6z"/>
+        <path d="M548.8,146.4h-38l-40.2-60.9v60.9h-38V25.3h38l40.2,61.9V25.3h38V146.4z"/>
+        <path d="M643.5,128.1h-40.4l-6,18.3h-39.8l44.3-121.1h43.8l44.1,121.1h-40L643.5,128.1z M634.3,99.5l-10.9-33.7l-10.9,33.7H634.3z"/>
+        <path d="M203.6,180.5l-27.7,121.1h-47.2l-14-68.7l-14,68.7H53.4L25.7,180.5h40.9l10.9,76.3L94,180.5h41.4l16.4,76.3l10.9-76.3H203.6z"/>
+        <path d="M244.9,294.7c-9.5-5.4-17.1-12.8-22.7-22.2c-5.6-9.5-8.4-20.1-8.4-32c0-11.8,2.8-22.5,8.4-32c5.6-9.5,13.1-16.8,22.7-22.1s20-8,31.4-8c11.4,0,21.8,2.7,31.3,8c9.5,5.3,17,12.7,22.5,22.1c5.5,9.5,8.3,20.1,8.3,32c0,11.9-2.8,22.5-8.3,32c-5.5,9.5-13.1,16.9-22.6,22.2c-9.5,5.4-19.9,8-31.2,8C264.8,302.8,254.4,300.1,244.9,294.7z M293.7,260.1c4.1-4.8,6.2-11.4,6.2-19.6c0-8.3-2.1-14.9-6.2-19.7c-4.1-4.8-9.9-7.3-17.4-7.3c-7.6,0-13.5,2.4-17.6,7.3c-4.1,4.8-6.2,11.4-6.2,19.7c0,8.2,2.1,14.7,6.2,19.6c4.1,4.8,10,7.3,17.6,7.3C283.8,267.4,289.6,264.9,293.7,260.1z"/>
+        <path d="M412.9,301.6l-22.7-43.4h-0.2v43.4h-38V180.5h56.4c9.8,0,18.2,1.7,25.1,5.2c7,3.5,12.2,8.2,15.6,14.2c3.5,6,5.2,12.7,5.2,20.3c0,8.1-2.3,15.3-6.8,21.5c-4.5,6.3-11,10.8-19.4,13.5l26.3,46.3H412.9z M389.9,232.8h15c3.7,0,6.4-0.8,8.2-2.5c1.8-1.6,2.7-4.2,2.7-7.8c0-3.2-0.9-5.7-2.8-7.5c-1.9-1.8-4.6-2.7-8.1-2.7h-15V232.8z"/>
+        <path d="M539.7,301.6l-35.2-52.5v52.5h-38V180.5h38v51l34.7-51h42.9l-41.7,58l44.5,63.1H539.7z"/>
+        <path d="M607.2,292.6c-9.4-6.8-14.5-16.7-15.3-29.8h40.4c0.6,7,3.6,10.4,9.2,10.4c2.1,0,3.8-0.5,5.2-1.5c1.4-1,2.1-2.5,2.1-4.5c0-2.8-1.5-5.2-4.6-6.9c-3.1-1.8-7.9-3.8-14.4-6.1c-7.8-2.7-14.2-5.4-19.2-8c-5.1-2.6-9.4-6.4-13.1-11.5s-5.4-11.5-5.3-19.3c0-7.9,2-14.6,6.1-20.1c4-5.5,9.6-9.7,16.6-12.6c7-2.9,14.9-4.3,23.7-4.3c14.8,0,26.6,3.4,35.3,10.3c8.7,6.8,13.3,16.5,13.8,28.9h-40.9c-0.1-3.4-1-5.9-2.6-7.4c-1.6-1.5-3.5-2.2-5.8-2.2c-1.6,0-2.9,0.5-3.9,1.6c-1,1.1-1.5,2.6-1.5,4.5c0,2.7,1.5,5,4.5,6.7c3,1.8,7.8,3.9,14.4,6.4c7.6,2.9,13.9,5.6,18.9,8.2s9.3,6.3,12.9,10.9c3.7,4.7,5.5,10.5,5.5,17.6c0,7.4-1.8,14-5.5,19.9c-3.6,5.9-8.9,10.5-15.9,13.8c-7,3.3-15.2,5-24.8,5C628.5,302.8,616.6,299.4,607.2,292.6z"/>
+      </svg>
+    </div>
+    <div class="mell">
+      <div class="iksz"><svg viewBox="-10 -10 20 20"><path pathLength="1" d="M-8-8 8 8"/><path pathLength="1" d="M8-8-8 8"/></svg></div>
+      <!-- Academy, a betűtípus: Manufacturing Consent, vektorként -->
+      <div class="acad"><svg viewBox="0 -150 2760 1300"><path d="M0 787Q12 754 37 725Q61 695 96 676L172 549Q134 530 110 494Q85 457 85 407Q85 351 113 310Q141 269 187 246Q233 223 285 223Q354 223 413 261L462 220L478 233L465 247Q456 260 452 277Q448 293 448 314V595Q448 632 452 657Q457 683 479 700L504 679L525 704L428 782Q378 749 340 704L257 775Q207 732 142 732Q106 732 72 747Q38 762 14 787ZM125 427Q125 463 140 491Q155 518 179 537L317 305Q290 295 262 295Q223 295 192 312Q161 330 143 359Q125 389 125 427ZM218 512H353V324Q345 318 336 314ZM173 588 178 580 129 662Q159 652 193 652Q256 652 309 687L353 649V588ZM682 780 571 704V485L722 400L800 463L730 515L665 461V652Q682 682 707 692Q733 702 748 703L791 672L800 685L692 780ZM928 784Q905 781 883 768Q860 756 845 735Q830 715 830 687Q830 657 851 630Q873 603 914 581Q889 570 872 553Q855 537 855 511Q855 487 869 472Q884 457 900 449L981 407L1090 476L1119 453L1132 468L1094 500V685L1130 720L1161 699L1164 713L1062 784L1006 727ZM875 507Q875 530 897 546Q919 561 948 570Q978 579 1002 585V516L916 463Q900 471 887 482Q875 493 875 507ZM919 620Q919 641 926 664Q934 687 949 704Q964 720 987 720Q997 720 1002 718V607Q985 603 965 598Q946 593 927 586Q924 592 921 601Q919 610 919 620ZM1307 787 1202 714V488L1290 433L1221 370L1207 372V241L1460 464L1487 442L1500 457L1469 483L1468 691ZM1296 676 1374 729V509L1296 438ZM1528 732 1515 717 1550 688V495L1726 403L1800 516V519L1642 618V650L1730 709L1811 646L1821 664L1670 787L1561 707ZM1642 468V593L1715 546L1656 460ZM1950 791 1866 724 1894 699V504L1866 472L1837 490L1827 476L1929 405L1984 465L2080 405L2153 468L2254 405L2330 471L2354 451L2367 468L2331 497V682L2365 717L2397 693L2397 720L2289 791L2216 727L2247 699V518L2195 471L2157 495V692L2195 726L2114 791L2042 727L2072 699V518L2021 471L1989 491V699L2021 727ZM2574 780 2468 707V500L2441 468L2411 486L2401 472L2499 405L2556 472V660L2641 714Q2641 710 2641 704L2641 500L2602 453L2672 405L2739 484V678Q2739 708 2744 722Q2749 736 2755 744Q2760 752 2760 765Q2760 781 2751 791Q2743 800 2731 806Q2719 812 2710 819L2574 914Q2562 898 2543 886Q2524 875 2499 875Q2468 875 2443 893L2433 886Q2445 853 2476 829Q2507 805 2549 805Q2604 805 2641 843Q2652 842 2660 833Q2667 824 2667 812Q2667 796 2662 787Q2657 778 2652 766Q2646 755 2643 732Z"/></svg></div>
+    </div>
+  </div>
+</div>
+<script>
+/* Látogatásonként egyszer fut: frissítéskor és az oldalak közötti lépkedéskor nem, új lapon megnyitva újra igen.
+   Kattintásra vagy billentyűre átugorható. Kipróbáláshoz a cím végére írt ?intro mindig lejátssza. */
+(function(){
+  var root=document.documentElement,box=document.getElementById('intro'),seen=false;
+  try{seen=sessionStorage.getItem('patina-intro')==='1';}catch(e){}
+  if(seen&&!/[?&]intro/.test(location.search)){box.remove();return;}
+
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var bg=box.querySelector('.bg'),logo=box.querySelector('.logo'),word=box.querySelector('.mell');
+  var drawn=false,ready=false,gone=false;
+  root.classList.add('intro-on');root.style.overflow='hidden';
+
+  function begin(){
+    try{sessionStorage.setItem('patina-intro','1');}catch(e){}
+    box.classList.add(calm?'full':'go');
+    setTimeout(function(){drawn=true;if(ready)leave();},calm?900:2900);
+    setTimeout(leave,4400); /* ha lassú a fiók betöltése, akkor sem vár tovább */
+  }
+  addEventListener('patina-ready',function(){ready=true;if(drawn)leave();},{once:true});
+  box.addEventListener('click',leave);
+  addEventListener('keydown',leave);
+
+  function end(){box.remove();root.classList.remove('intro-on');}
+  function leave(){
+    if(gone)return;
+    gone=true;removeEventListener('keydown',leave);
+    var from=logo.getBoundingClientRect();
+    if(!drawn&&!calm)word.style.visibility='hidden'; /* átugráskor az x és az Academy már nem jön be */
+    box.classList.add('full');box.style.pointerEvents='none';root.style.overflow='';
+    var brand=Array.from(document.querySelectorAll('.brand')).find(function(b){var r=b.getBoundingClientRect();return r.width&&r.left>=0;});
+    if(calm||!brand){box.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=end;return;}
+    var r=logo.getBoundingClientRect(),i=brand.querySelector('img').getBoundingClientRect();
+    word.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out',fill:'forwards'});
+    bg.animate([{opacity:1},{opacity:0}],{duration:600,delay:120,easing:'ease-in-out',fill:'forwards'});
+    brand.querySelector('span').animate([{color:'transparent'},{color:'transparent',offset:.6},{color:'#fff'}],{duration:800});
+    logo.animate([{transform:'translate('+(from.left-r.left)+'px,0px) scale(1)'},{transform:'translate('+(i.left-r.left)+'px,'+(i.top-r.top)+'px) scale('+i.width/r.width+')'}],{duration:800,easing:'cubic-bezier(.65,0,.15,1)',fill:'forwards'}).onfinish=end;
+  }
+
+  /* háttérben megnyitott lapon megvárja, amíg a néző odavált */
+  if(document.hidden)document.addEventListener('visibilitychange',begin,{once:true});else begin();
+})();
+</script>
 <header class="top">
   <a class="brand" href="#/"><img src="https://www.kazani-za-rakiju.com/web/image/2947-d02cf7c0/patina-works-logo.svg" alt="Patina Works" width="300" height="138"><span>Academy</span></a>
   <button class="burger" id="burger" type="button" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -798,7 +991,7 @@ var CHECKS=[
      Mindig menti a böngészőbe. Ha az Odoo-oldalba ágyazva fut, és a néző belépett, akkor a fiókjába is:
      az oldalon lévő blokknak küldi át, és az írja be az Odoo-ba. */
   var SAMPLE=/[?&]minta/.test(location.search);
-  function blank(){return {v:{},q:{},n:{},c:{},log:[],last:'',name:'',u:0};}
+  function blank(){return {v:{},q:{},n:{},c:{},log:[],m:{},last:'',name:'',u:0};}
   var data=blank();
   var SY={on:false,rev:0,org:'*',timer:null,due:0,busy:null,dirty:false,edit:0};
   function read(k){try{var o=JSON.parse(localStorage.getItem(k));return o&&o.v?o:null;}catch(e){return null;}}
@@ -845,6 +1038,7 @@ var CHECKS=[
     Object.keys(o.n).forEach(function(k){var x=r.n[k]||[];o.n[k].forEach(function(m){if(!x.some(function(z){return z.t===m.t&&z.s===m.s;}))x.push(m);});r.n[k]=x.sort(function(p,q){return p.t-q.t;});});
     o.log.forEach(function(m){var j=JSON.stringify(m);if(!r.log.some(function(z){return JSON.stringify(z)===j;}))r.log.push(m);});
     r.log.sort(function(p,q){return p.d<q.d?1:-1;});
+    if((o.m.u||0)>(r.m.u||0))r.m=o.m; /* a frissebb Cefremester-útmutató marad */
     if(!r.name)r.name=o.name;
     return r;
   }
@@ -960,7 +1154,8 @@ var CHECKS=[
         h('a',{class:'btn',href:'#/totem/'+(i+1)},begun?'Folytatom a kurzust':'Megnyitom a kurzust')),
       h('p',{class:'pct num'},s.p+'%',h('small',{},s.v+' / '+LESSONS.length+' videó')));
     var soon=h('div',{class:'soon'},[['Trias',IMG.trias],['Tulip',IMG.tulip]].map(function(x){return h('div',{},h('img',{src:x[1],alt:'',loading:'lazy'}),h('div',{style:'display:block;padding:0;border:0'},h('h3',{},x[0]+' lepárlás'),h('p',{},'Hamarosan')));}));
-    var T=[['szotar','Szakszótár','Deflegmátor, reflux, slempe: minden fontos szó érthetően, videórészlettel.',WORDS.length+' szó'],
+    var T=[['cefremester','Cefremester','Válaszolj pár kérdésre, és személyre szabott útmutatót kapsz a gyümölcsödhöz, az aprítástól a kierjedésig.',mash.state()],
+      ['szotar','Szakszótár','Deflegmátor, reflux, slempe: minden fontos szó érthetően, videórészlettel.',WORDS.length+' szó'],
       ['hibakereso','Hibakereső','Válaszd ki, mit tapasztalsz a gépen, és megmutatjuk, mit tegyél.',TROUBLES.length+' helyzet'],
       ['ellenorzolista','Ellenőrzőlista','Főzés közben, telefonról. Pipáld ki a lépéseket a betöltéstől a tisztításig.',ck.d?ck.d+' / '+ck.a+' lépés kész':ck.a+' lépés'],
       ['kalkulatorok','Kalkulátorok','Hígítás, várható párlat, várható alkohol a cukorfokból.','3 kalkulátor'],
@@ -1289,6 +1484,233 @@ var CHECKS=[
     document.body.append(a);a.click();a.remove();
   }
 
+  /* =========================== CEFREMESTER ===========================
+     A kérdések, a szövegek és a döntési szabályok a cefremester-ro.js és a cefremester-hu.js fájlban vannak.
+     Ezeknek a patina-academy.html mellett a helyük, és csak akkor töltődnek be, amikor valaki megnyitja a modult. */
+  var MASH_LANG='ro'; /* ezen a nyelven nyílik meg először: 'ro' vagy 'hu' */
+  var FRUIT=[
+    ['alma','<path d="M12 8.300c-1.700-1.400-3.600-1.700-5.200-.8-2.100 1.200-2.700 3.700-2.100 6.500.8 3.500 3 6.500 5.100 6.500.9 0 1.400-.5 2.200-.5s1.300.5 2.200.5c2.100 0 4.300-3 5.100-6.500.6-2.800 0-5.300-2.100-6.500-1.600-.9-3.500-.6-5.200.8z"/><path d="M12 8.300c0-2.100.7-3.700 2.200-4.800"/>'],
+    ['körte','<path d="M12 6.300c-1.700 0-2.700 1.300-2.900 3-.2 1.800-1.100 2.700-2.200 3.900-1.100 1.200-1.700 2.400-1.500 3.800.4 2.400 2.900 4 6.600 4s6.200-1.600 6.600-4c.2-1.400-.4-2.600-1.500-3.800-1.100-1.200-2-2.100-2.200-3.900-.2-1.700-1.200-3-2.900-3z"/><path d="M12 6.300c0-1.500.5-2.600 1.500-3.500"/>'],
+    ['szilva','<ellipse cx="12" cy="13.700" rx="5.900" ry="7.400"/><path d="M12 6.300c-1.900 2.300-2.500 5.100-2.100 8M12 6.300c0-1.500.5-2.600 1.400-3.500"/>'],
+    ['kajszi','<circle cx="12" cy="13.800" r="7.200"/><path d="M12 6.600c2.500 2 3.200 5.600 1.800 9.300M12 6.600c.1-2.200 2-3.800 5-3.800-.1 2.400-2 3.900-5 3.800z"/>'],
+    ['meggy','<circle cx="7.400" cy="17" r="3.900"/><circle cx="16.600" cy="17" r="3.900"/><path d="M7.900 13.100C8.700 9.200 10.300 5.800 13 3.200c1.900 2.700 3 6 3.200 9.900"/>'],
+    ['cseresznye','<path d="M11.500 11.400c-1.500-1.300-3.500-1.500-5-.5-2 1.300-2.100 4.100-1 6.300 1.200 2.400 3.500 4.100 6 4.100s4.800-1.700 6-4.100c1.100-2.200 1-5-1-6.300-1.500-1-3.500-.8-5 .5z"/><path d="M11.500 11.400c.1-3.500 1.100-6.200 3.300-8.400 2-.4 3.800.2 4.900 1.800-2 .7-3.900.1-4.900-1.800"/>'],
+    ['szőlő','<circle cx="7.300" cy="10" r="2.400"/><circle cx="12" cy="10" r="2.400"/><circle cx="16.700" cy="10" r="2.400"/><circle cx="9.650" cy="14.200" r="2.400"/><circle cx="14.350" cy="14.200" r="2.400"/><circle cx="12" cy="18.400" r="2.400"/><path d="M12 7.600V4.200M12 5.600c1.200-2 3.100-2.700 5.300-2.100"/>'],
+    ['birs','<path d="M12 7.400c-1.300-1-3-.9-3.900.2-.9 1-.7 2.200-1.500 3.200-1 1.300-1.800 2.600-1.600 4.500.3 3.300 3.200 5.400 5.600 5.200.5 0 .9-.5 1.400-.5s.9.500 1.400.5c2.400.2 5.300-1.900 5.600-5.200.2-1.900-.6-3.200-1.600-4.500-.8-1-.6-2.200-1.500-3.200-.9-1.100-2.600-1.200-3.900-.2z"/><path d="M12 7.400V3.500M10.300 22l1.700-2 1.700 2"/>']
+  ];
+  var INFO=ico('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/>');
+  var mash=(function(){
+    var M=null,ML='',ans=null,was={},G=null,eye=null,wait=null;
+    function my(){return data.m||(data.m={});}
+    function lang(){var l=my().l;return l==='hu'||l==='ro'?l:MASH_LANG;}
+    function here(){return /^#\/cefremester/.test(location.hash);}
+    function copy(o){return JSON.parse(JSON.stringify(o));}
+    function dec(n){return String(n).replace('.',',');}
+    /* a feliratok elejéről leveszi az emojikat, az Academy vonalas ikonokat használ */
+    function bare(t){return String(t).replace(/^(?:[\u2139\u2190-\u2bff\ufe0f\u200d\s]|[\ud83c-\ud83e][\udc00-\udfff])+/,'');}
+    /* mértékegység nem szakad el a számtól, a fejezetre hivatkozó szöveg pedig odavisz */
+    function rich(t){
+      return String(t).replace(/(\d) (°C|°Brix|%|kg|g\/l|g|ml|l|liter)(?![a-zà-žșț])/g,'$1\u00a0$2')
+        .replace(/capitol(?:ul|ele) 0\d(?:–0\d)?|0\d(?:–0\d)?\. fejezet[a-zà-ž]*/g,function(m){return '<a href="#/cefremester/'+m.match(/0(\d)/)[1]+'">'+m+'</a>';});
+    }
+    function rt(t,c){return h('div',{class:'rt'+(c?' '+c:''),html:rich(t)});}
+
+    /* ---------- tartalom betöltése ---------- */
+    function need(go){
+      var l=lang();
+      if(M&&ML===l){go();return;}
+      function got(){if(!here()||lang()!==l)return;M=window.Cefremester[l];ML=l;go();}
+      if(window.Cefremester&&window.Cefremester[l]){got();return;}
+      if(!M)view.replaceChildren(h('p',{class:'in'},'Betöltés')); /* nyelvváltáskor a régi szöveg marad kint, amíg az új megérkezik */
+      var s=h('script',{src:'cefremester-'+l+'.js'});
+      s.onload=got;
+      s.onerror=function(){
+        s.remove();if(!here())return;
+        view.replaceChildren(h('div',{class:'in'},h('header',{class:'title'},h('div',{class:'mtop'},h('h1',{},'Cefremester'),langs()),h('p',{},'A Cefremester tartalma most nem tölthető be. Ellenőrizd az internetkapcsolatot, és próbáld újra.')),h('button',{class:'btn',on:{click:function(){need(go);}}},'Újrapróbálom')));
+      };
+      document.head.append(s);
+    }
+    function langs(){
+      return h('div',{class:'lang',role:'group','aria-label':'Limba / Nyelv'},[['ro','RO','Română'],['hu','HU','Magyar']].map(function(x){
+        return h('button',{class:x[0]===lang()?'on':null,'aria-pressed':String(x[0]===lang()),'aria-label':x[2],title:x[2],on:{click:function(){if(x[0]===lang())return;var i=G?G.i:-1;my().l=x[0];save();need(function(){if(i>=0)guide(i);else ask();});}}},x[1]);
+      }));
+    }
+
+    /* ---------- válaszok ----------
+       A válaszokat sorszámmal tároljuk, így nyelvváltáskor is megmaradnak.
+       walk: végigjátssza őket, és visszaadja a következő kérdést, a megállító figyelmeztetést vagy a kész állapotot. */
+    function walk(a){
+      var s={followups:{}},path=[],i,Q,ops,q;
+      M.use(s);
+      for(i=0;i<4;i++){
+        Q=M.QUESTIONS[i];ops=M.resolve(Q.options,s);
+        if(!ops[a['q'+i]])return {s:s,path:path,n:i,q:{k:'q'+i,tag:Q.tag,text:M.resolve(Q.text,s),opts:ops.map(function(o){return o.label;})}};
+        ops[a['q'+i]].apply(s);path.push('q'+i);
+        if(i===2&&(s.condition==='romlott'||s.condition==='peneszes'))return {s:s,path:path,stop:M.MOLD_STOP,red:true};
+      }
+      ops=M.problemOptionsFor();
+      if(!ops[a.p])return {s:s,path:path,n:4,q:{k:'p',tag:M.T.problema.tag,text:M.T.problema.text,opts:ops.map(function(o){return o.label;})}};
+      s.problem=ops[a.p].id;path.push('p');
+      if(s.problem==='penesz')return {s:s,path:path,stop:M.MOLD_STOP,red:true};
+      var list=M.MODULES[s.fruit].buildFollowups(s,s.problem);
+      for(i=0;i<list.length;i++){
+        var f=list[i],k='f.'+f.key,v=a[k];
+        if(f.showIf&&!f.showIf(s))continue;
+        q={k:k,tag:M.T.kieg,text:f.text,help:f.help,f:f};
+        if(f.type==='number'||f.type==='text'){
+          if(v===undefined)return {s:s,path:path,n:5,part:i/list.length,q:q};
+          if(v!==null)s.followups[f.key]=String(v).replace(/[<>]/g,'');
+          path.push(k);continue;
+        }
+        q.opts=M.resolve(f.opts,s);
+        if(!q.opts[v])return {s:s,path:path,n:5,part:i/list.length,q:q};
+        s.followups[f.key]=q.opts[v];path.push(k);
+        if(f.stopOn&&f.stopOn.indexOf(q.opts[v])>=0)return {s:s,path:path,stop:f.stopScreen||M.MOLD_STOP,red:!f.stopScreen};
+      }
+      return {s:s,path:path,done:true};
+    }
+    function saved(){try{return my().a?walk(my().a):null;}catch(e){return null;}}
+    function back(){var p=walk(ans).path,k=p[p.length-1];if(k){was[k]=ans[k];delete ans[k];}}
+    function put(k,v){ans[k]=v;delete was[k];ask(true);}
+
+    /* ---------- kérdések ---------- */
+    function ask(step){
+      var T=M.T,w,q,box,head;
+      G=null;if(!ans)ans={};
+      w=walk(ans);q=w.q;
+      if(w.done){
+        var m=my(),f=Array.from(M.computeFocusIndices(w.s)).sort(function(a,b){return a-b;})[0];
+        if(m.f!==ans.q0)m.r={};
+        m.a=ans;m.f=ans.q0;m.c=f;m.u=Date.now();ans=null;was={};save();
+        location.hash='#/cefremester/'+(f+1);
+        return;
+      }
+      if(q&&q.k==='q0'){start(q);if(step)scrollTo(0,0);return;}
+      var nav=h('div',{class:'mnav'},
+        h('button',{class:'link',on:{click:function(){back();ask(true);}}},T.vissza),
+        h('button',{class:'link',on:{click:function(){ans={};was={};ask(true);}}},T.elolrol));
+      if(w.stop)box=h('section',{class:'halt'+(w.red?' red':''),html:w.red?WARN:INFO},(head=h('h2',{tabindex:'-1'},w.stop.title)),h('p',{},w.stop.text),nav);
+      else{
+        box=h('section',{class:'mq'},h('p',{class:'tag'},q.tag),(head=h('h2',{tabindex:'-1'},q.text)),q.help?h('p',{class:'help'},q.help):null);
+        if(q.opts)one(q,box);else value(q,box,nav);
+        box.append(nav);
+      }
+      var bar=h('span');bar.style.width=(w.stop?100:w.n<5?w.n*14:70+30*w.part)+'%';
+      view.replaceChildren(h('div',{class:'in',lang:ML,style:'padding-top:32px'},
+        h('div',{class:'mtop s'},h('h1',{},T.nev),langs()),
+        h('div',{class:'chead',style:'align-items:center'},h('p',{style:'margin:0'},bare(w.s.fruitLabel)),w.n<5?h('p',{class:'num',style:'margin:0;color:#fff'},(w.n+1)+' / 5'):null),
+        w.stop?null:h('div',{class:'bar'},bar),box));
+      if(step){scrollTo(0,0);head.focus({preventScroll:true});}
+    }
+    function start(q){
+      var T=M.T,g=saved(),m=my();
+      view.replaceChildren(h('div',{class:'in',lang:ML},
+        h('header',{class:'title'},h('div',{class:'mtop'},h('h1',{},T.nev),langs()),h('p',{},T.bevezeto)),
+        g&&g.done?h('div',{class:'resume'},glass(56,read()),h('div',{},h('span',{},T.legutobbi),h('b',{},M.planTitle())),h('a',{class:'btn',href:'#/cefremester/'+((m.c||0)+1)},T.folytatom)):null,
+        h('h2',{class:'h2'},q.text),
+        h('div',{class:'fruits'},q.opts.map(function(o,i){return h('button',{on:{click:function(){put('q0',i);}}},h('span',{html:ico(FRUIT[i][1])}),bare(o));}))));
+      M.use({});
+    }
+    function one(q,box){
+      var busy=false,bs=q.opts.map(function(o,i){
+        return h('button',{class:'opt'+(was[q.k]===i?' on':''),on:{click:function(){
+          if(busy)return;busy=true;
+          bs.forEach(function(b,n){b.classList.toggle('on',n===i);});
+          setTimeout(function(){if(box.isConnected)put(q.k,i);},170);
+        }}},bare(o));
+      });
+      box.append(h('div',{class:'opts'},bs));
+    }
+    function value(q,box,nav){
+      var f=q.f,T=M.T,text=f.type==='text',old=was[q.k],err=h('p',{class:'err','aria-live':'polite'});
+      var inp=h('input',{type:'text',inputmode:text?null:'decimal',maxlength:text?120:12,placeholder:f.placeholder,autocomplete:'off','aria-label':q.text,value:old===undefined||old===null?null:text?old:dec(old),on:{keydown:function(e){if(e.key==='Enter')go();}}});
+      function go(){
+        var v=inp.value.trim(),n=num(v);
+        if(!v){if(text)put(q.k,null);else{err.textContent=T.kellErtek;inp.focus();}return;}
+        if(text){put(q.k,v);return;}
+        if(isNaN(n)||n<f.min||n>f.max){err.textContent=T.kozott(dec(f.min),dec(f.max));inp.focus();return;}
+        put(q.k,String(n));
+      }
+      box.append(h('div',{class:'field'},h('div',{class:'u'+(f.unit?' wide':'')},inp,f.unit?h('span',{},f.unit):null)),err);
+      nav.prepend(h('button',{class:'btn',on:{click:go}},T.tovabb),h('button',{class:'btn ghost',on:{click:function(){put(q.k,null);}}},T.kihagyom));
+    }
+
+    /* ---------- útmutató ---------- */
+    function read(){return Object.keys(my().r||{}).length*100/9;}
+    function guide(i){
+      var g=saved(),T,s,X,focus,pb,no,out;
+      if(!g||!g.done){location.hash='#/cefremester';return;}
+      T=M.T;s=g.s;X=M.MODULES[s.fruit];focus=M.computeFocusIndices(s);pb=X.problemBlock(s);no=X.notices(s);
+      G={i:-1,s:s,ch:X.chapters,rows:[],gl:[],small:[],sg:[],st:h('p'),pc:h('p',{class:'pct num'}),bar:h('span'),main:h('article',{class:'mch'})};
+      function jump(n){return {click:function(){var to='#/cefremester/'+(n+1);if(location.hash===to)pick(n,true);else location.hash=to;}};}
+      var list=h('ol',{class:'col on'},G.ch.map(function(c,n){
+        return h('li',{},G.rows[n]=h('button',{on:jump(n)},G.gl[n]=glass(36,0),h('span',{},c.title,focus.has(n)?h('span',{class:'im'},T.fontos):null),h('span')));
+      }));
+      var row=h('div',{class:'gl9'},G.ch.map(function(c,n){return G.small[n]=h('button',{'aria-label':(n+1)+'. '+c.title,title:c.title,on:jump(n)},G.sg[n]=glass(30,0));}));
+      out=h('div',{class:'in',lang:ML,style:'padding-top:32px'},
+        h('div',{class:'mtop s'},h('a',{class:'link',href:'#/cefremester'},T.nev),langs()),
+        h('header',{class:'chead'},h('div',{},h('h1',{},M.planTitle()),G.st),G.pc),h('div',{class:'bar'},G.bar),
+        h('p',{class:'lead'},M.planSituation()),
+        pb?h('section',{class:'calc prob'},
+          h('div',{},h('h2',{},T.aProblemad+pb.title),h('dl',{class:'vals'},pb.checks.map(function(c){
+            var x=String(c).match(/^(.*?):\s*<b>([\s\S]*)<\/b>$/);
+            return h('div',{},h('dt',{html:rich(x?x[1]:c)}),x?h('dd',{html:rich(x[2])}):null);
+          }))),
+          h('div',{class:'res'},rt(pb.guidance))):null,
+        no.map(function(n){return h('div',{class:'warn'+(n.tone==='warn'?'':' soft')},h('span',{html:n.tone==='warn'?WARN:INFO,style:'display:flex'}),h('div',{},h('strong',{},bare(n.title)),rt(n.text)));}),
+        h('div',{class:'cgrid guide'},h('div',{style:'min-width:0'},row,G.main),list),
+        X.sources.length?h('details',{class:'tr',style:'margin-top:48px'},h('summary',{},T.forrasok,h('span',{html:DOWN,style:'display:flex'})),h('ul',{class:'src',style:'padding:4px 4px 20px'},X.sources.map(function(x){return h('li',{},x.t,h('br'),h('a',{href:x.u,target:'_blank',rel:'noopener'},x.u));}))):null,
+        h('div',{class:'actions'},
+          h('button',{class:'btn ghost',on:{click:function(){ans={};was={};location.hash='#/cefremester';}}},T.uj),
+          h('button',{class:'btn ghost',on:{click:function(){ans=copy(my().a);was={};back();location.hash='#/cefremester';}}},T.modosit)));
+      view.replaceChildren(out);
+      pick(Math.max(0,Math.min(G.ch.length-1,i)));
+    }
+    function marks(){
+      var r=my().r||{},n=Object.keys(r).length;
+      G.st.textContent=nb(n+' / '+G.ch.length+' '+M.T.elolvasva);G.pc.textContent=Math.floor(read())+'%';G.bar.style.width=read()+'%';
+      G.ch.forEach(function(c,x){
+        [G.gl[x],G.sg[x]].forEach(function(g){g.set(r[x]?100:0);});
+        [G.rows[x],G.small[x]].forEach(function(b){b.classList.toggle('on',x===G.i);if(x===G.i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+      });
+    }
+    function pick(i,move){
+      var T=M.T,c=G.ch[i],s=G.s,B=T.blokkok,end;
+      function t(f){return M.resolve(f,s);}
+      M.use(s);G.i=i;my().c=i;
+      end=h('div',{class:'mnav'},
+        i?h('a',{class:'btn ghost',href:'#/cefremester/'+i},T.elozo):null,
+        i<G.ch.length-1?h('a',{class:'btn',href:'#/cefremester/'+(i+2)},T.kovetkezo+': '+G.ch[i+1].title):h('a',{class:'btn',href:'#/totem'},T.lepar));
+      G.main.replaceChildren(h('h2',{},(i+1)+'. '+c.title),
+        h('section',{},h('h3',{},B.mit),rt(t(c.mit))),
+        h('section',{},h('h3',{},B.miert),rt(t(c.miert))),
+        h('section',{},h('h3',{},B.hogyan),rt(t(c.hogyan))),
+        c.extra?h('section',{class:'plus'},h('h3',{},c.extra.label),rt(t(c.extra.text))):'',
+        h('div',{class:'calc'},h('div',{},h('h3',{},B.mire),rt(t(c.mire))),h('div',{class:'res'},h('h3',{},B.honnan),rt(t(c.honnan)))),
+        end);
+      marks();save(15);
+      if(move){var y=G.main.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)G.main.scrollIntoView({block:'start',behavior:'instant'});}
+      /* akkor számít elolvasottnak, ha a fejezet végéig görgetett */
+      if(eye)eye.disconnect();
+      clearTimeout(wait);
+      function seen(){my().r=my().r||{};if(!my().r[i]){my().r[i]=1;save(5);marks();}}
+      if(!window.IntersectionObserver){seen();return;}
+      eye=new IntersectionObserver(function(e){if(G&&G.i===i&&e.some(function(x){return x.isIntersecting;})){eye.disconnect();seen();}});
+      wait=setTimeout(function(){if(end.isConnected)eye.observe(end);},900); /* előbb a fejezet elejére görget */
+    }
+
+    return {
+      open:function(p){
+        var n=parseInt(p,10);
+        document.title='Cefremester | Patina Academy';
+        if(n&&G&&ML===lang()){pick(Math.min(G.ch.length,n)-1,true);return;}
+        need(function(){if(n)guide(n-1);else ask();scrollTo(0,0);});
+      },
+      close:function(){G=null;if(eye)eye.disconnect();},
+      state:function(){var m=my();return m.a&&FRUIT[m.f]?'Útmutatód: '+FRUIT[m.f][0]+', '+Object.keys(m.r||{}).length+' / 9 fejezet':'8 gyümölcs, románul és magyarul';}
+    };
+  })();
+
   /* =========================== OKLEVÉL =========================== */
   function diploma(){
     var s=stat(),ok=s.v===LESSONS.length&&s.q===s.qa;
@@ -1309,6 +1731,7 @@ var CHECKS=[
 
   /* =========================== NAVIGÁCIÓ =========================== */
   var NAV=[['','Kezdőlap','<path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/>'],['totem','Totem kurzus','<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/>'],0,
+    ['cefremester','Cefremester','<path d="M5.500 8h13M6.500 8v11A1.500 1.500 0 0 0 8 20.500h8a1.500 1.500 0 0 0 1.500-1.500V8M12 8V4.500h3.500V3M6.500 13c1.800-1.300 3.700 1.300 5.500 0s3.700 1.300 5.500 0"/>'],
     ['szotar','Szakszótár','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>'],
     ['hibakereso','Hibakereső','<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v3.5M11 14v.1"/>'],
     ['ellenorzolista','Ellenőrzőlista','<path d="m4 6.5 1.5 1.5L8 5M4 12.5 5.5 14 8 11M4 18.5 5.5 20 8 17M12 6.5h8M12 12.5h8M12 18.5h8"/>'],
@@ -1327,6 +1750,7 @@ var CHECKS=[
     var p=location.hash.replace(/^#\/?/,'').split('/'),r=links[p[0]]?p[0]:'',at=want;
     want=null;hidePop();document.body.classList.remove('menu');
     if(r!=='totem'){stop();C=null;}
+    if(r!=='cefremester')mash.close();
     Object.keys(links).forEach(function(k){if(k===r)links[k].setAttribute('aria-current','page');else links[k].removeAttribute('aria-current');});
     links.totem.href='#/totem/'+(lastIx()+1);
     if(r==='totem'){
@@ -1337,6 +1761,7 @@ var CHECKS=[
       document.title=LESSONS[i].t+' | Patina Academy';
       return;
     }
+    if(r==='cefremester'){mash.open(p[1]);return;}
     ({'':home,szotar:function(){words(p[1]?decodeURIComponent(p[1]):'');},hibakereso:trouble,ellenorzolista:checks,kalkulatorok:calcs,naplo:logbook,oklevel:diploma})[r]();
     scrollTo(0,0);
     document.title=(r?links[r].textContent+' | ':'')+'Patina Academy';
@@ -1344,7 +1769,7 @@ var CHECKS=[
   addEventListener('hashchange',route);
   matchMedia('(max-width:1023px)').addEventListener('change',function(){if(C)tab(C.tab);});
   /* indulás: beágyazva megvárja a fiók állapotát, önállóan nyitva azonnal indul */
-  var START=function(){START=null;route();};
+  var START=function(){START=null;route();dispatchEvent(new Event('patina-ready'));};
   if(SAMPLE){sample();START();}
   else{
     if(parent===window){data=fill(read(KEY));START();}
