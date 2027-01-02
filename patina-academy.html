@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="ro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,9 +33,12 @@ img{display:block;max-width:100%}
 
 /* ---------- váz ---------- */
 .rail{position:fixed;inset:0 auto 0 0;z-index:30;display:flex;flex-direction:column;width:var(--sav);padding:26px 0 18px;background:var(--mely);border-right:1px solid #2b2b2b;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:14px;padding:0 24px 28px;color:#fff;text-decoration:none}
-.brand img{width:74px;height:auto}
-.brand span{padding-left:14px;border-left:1px solid var(--vonal2);font-size:16px;font-weight:500;line-height:1.2}
+/* 1em = a logó magassága, ugyanazokkal az arányokkal, mint a nyitó animációban */
+.brand{display:flex;align-items:center;align-self:flex-start;margin:0 24px 26px;font-size:33px;line-height:1;text-decoration:none}
+.brand svg{display:block;flex:none}
+.brand .jp{width:2.578em;height:1.182em;fill:#fff}
+.brand .jx{width:.2em;height:.2em;margin:0 .25em 0 .16em;fill:none;stroke:var(--rez);stroke-width:2.4}
+.brand .ja{width:2.76em;height:1.3em;fill:var(--rez)}
 .nav a{position:relative;display:flex;align-items:center;gap:14px;min-height:46px;padding:9px 24px;color:var(--szoveg);font-size:15px;font-weight:500;text-decoration:none;transition:color .15s,background-color .15s}
 .nav a:hover{background:#1f1f1f;color:#fff}
 .nav a[aria-current]{background:#262626;color:#fff}
@@ -52,6 +55,16 @@ img{display:block;max-width:100%}
 .title h1{font-size:36px;font-weight:600;letter-spacing:-.01em}
 .title p{max-width:62ch;margin-top:10px}
 .h2{margin:0 0 20px;font-size:24px;font-weight:600}
+
+/* ---------- nyelvváltó (önállóan megnyitva; az Odoo-oldalon az oldal nyelvváltója vezérel) ---------- */
+.lang{display:flex;flex:none;align-self:flex-start;border:1px solid var(--vonal2);border-radius:2px;overflow:hidden}
+.lang:empty{display:none}
+.lang button{min-width:44px;min-height:36px;padding:5px 10px;border:0;background:none;color:var(--szoveg);font-size:14px;font-weight:500;line-height:1.4}
+.lang button:hover{color:#fff}
+.lang button:focus-visible{outline-offset:-3px}
+.lang button.on{background:var(--rez);color:#fff}
+.rail .lang{margin:auto 24px 6px}
+.sync:not([hidden])+.lang{margin-top:16px}
 
 /* ---------- gombok ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 26px;border:1px solid var(--rez);border-radius:2px;background:var(--rez);color:#fff;font-size:16px;font-weight:500;line-height:1.35;text-decoration:none;transition:background-color .15s,border-color .15s}
@@ -298,15 +311,8 @@ input[type=date]{color-scheme:dark}
 .lock p{max-width:56ch;margin:10px 0 22px}
 
 /* ---------- cefremester ---------- */
-.mtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
-.mtop h1{min-width:0}
-.mtop.s{margin-bottom:22px}
-.mtop.s h1{font-size:24px;font-weight:600}
-.lang{display:flex;flex:none;border:1px solid var(--vonal2);border-radius:2px;overflow:hidden}
-.lang button{min-width:48px;min-height:40px;padding:6px 12px;border:0;background:none;color:var(--szoveg);font-size:15px;font-weight:500}
-.lang button:hover{color:#fff}
-.lang button:focus-visible{outline-offset:-3px}
-.lang button.on{background:var(--rez);color:#fff}
+.mname{display:inline-block;margin-bottom:18px}
+h1.mname{display:block;font-size:24px;font-weight:600}
 .resume{display:flex;flex-wrap:wrap;align-items:center;gap:18px 20px;margin-bottom:40px;padding:22px 28px;background:var(--panel);border:1px solid var(--vonal);border-radius:4px}
 .resume div{flex:1 1 220px}
 .resume b{display:block;color:#fff;font-size:18px;font-weight:600;line-height:1.35}
@@ -373,13 +379,12 @@ input[type=date]{color-scheme:dark}
 /* ---------- nyitó animáció ---------- */
 .intro{display:none}
 .intro-on .intro{position:fixed;left:0;top:0;z-index:100;display:flex;align-items:center;justify-content:center;width:100vw;height:100%;overflow:hidden;cursor:pointer}
-.intro-on .brand img{visibility:hidden}
-.intro-on .brand span{color:transparent}
+.intro-on .brand{visibility:hidden}
 .intro .bg{position:absolute;inset:0;background:var(--mely)}
 /* 1em = a logó magassága, az egész sor ehhez igazodik */
-.intro .sor{position:relative;display:flex;align-items:center;font-size:min(112px,13.8vw,26vh);transform:translateX(1.68em)}
+.intro .sor{position:relative;display:flex;align-items:center;font-size:min(112px,13.8vw,26vh);transform:translateX(1.68em);transform-origin:0 0}
 .intro svg{display:block;width:100%;height:100%;overflow:visible}
-.intro .logo{position:relative;flex:none;width:2.578em;height:1.182em;transform-origin:0 0}
+.intro .logo{flex:none;width:2.578em;height:1.182em}
 .intro .ink{fill:#fff}
 .intro .ink,.intro .acad{-webkit-mask:linear-gradient(90deg,#000 50%,transparent 54.5%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 50%,transparent 54.5%) 100% 0/220% 100% no-repeat}
 .intro .mell{display:flex;flex:none;align-items:center}
@@ -408,8 +413,9 @@ input[type=date]{color-scheme:dark}
   .menu .rail{transform:none;visibility:visible}
   .menu .shade{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.6)}
   .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;background:var(--mely);border-bottom:1px solid #2b2b2b}
-  .top .brand{padding:0}
-  .top .brand img{width:62px}
+  .top .brand{align-self:center;margin:0;font-size:27px}
+  .top .lang{align-self:center;margin-left:auto}
+  .rail .lang{display:none}
   .burger{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:#fff}
   .burger svg{width:26px;height:26px}
   .page{margin-left:0}
@@ -470,9 +476,6 @@ input[type=date]{color-scheme:dark}
   .lock{grid-template-columns:1fr;padding:28px 20px;gap:22px}
   .ask{padding:24px 20px}
   .actions .btn,.ask .btn{width:100%}
-  .mtop{flex-wrap:nowrap}
-  .mtop h1,.mtop.s h1{font-size:22px}
-  .lang button{min-width:43px;padding:6px 8px}
   .fruits{grid-template-columns:1fr 1fr}
   .fruits button{padding:20px 18px 18px;font-size:17px}
   .fruits svg{width:48px;height:48px;margin-bottom:12px}
@@ -507,29 +510,36 @@ input[type=date]{color-scheme:dark}
 </style>
 </head>
 <body>
-<!-- NYITÓ ANIMÁCIÓ: a Patina Works logó balról jobbra betöltődik, mellé érkezik az x és az Academy, majd a logó a helyére repül a menüben -->
+<!-- A LOGÓ RAJZA: ezt használja a nyitó animáció, a menü és a mobil fejléc is -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="jel-patina" viewBox="0 0 715.3 328.1">
+    <path d="M122.9,87.6c-3.5,6.2-8.7,11.1-15.6,14.8c-6.9,3.7-15.3,5.5-25.1,5.5h-15v38.5h-38V25.3h53c14.8,0,26.2,3.8,34.1,11.3c7.9,7.5,11.9,17.6,11.9,30.3C128.2,74.5,126.4,81.4,122.9,87.6z M89.7,66.9c0-7.4-3.9-11.1-11.8-11.1H67.1V78h10.8C85.7,78,89.7,74.3,89.7,66.9z"/>
+    <path d="M217.8,128.1h-40.4l-6,18.3h-39.8l44.3-121.1h43.8l44.1,121.1h-40L217.8,128.1z M208.5,99.5l-10.9-33.7l-10.9,33.7H208.5z"/>
+    <path d="M367.4,25.3v30.1h-32.1v91h-38v-91h-31.8V25.3H367.4z"/>
+    <path d="M415.6,25.3v121.1h-38V25.3H415.6z"/>
+    <path d="M548.8,146.4h-38l-40.2-60.9v60.9h-38V25.3h38l40.2,61.9V25.3h38V146.4z"/>
+    <path d="M643.5,128.1h-40.4l-6,18.3h-39.8l44.3-121.1h43.8l44.1,121.1h-40L643.5,128.1z M634.3,99.5l-10.9-33.7l-10.9,33.7H634.3z"/>
+    <path d="M203.6,180.5l-27.7,121.1h-47.2l-14-68.7l-14,68.7H53.4L25.7,180.5h40.9l10.9,76.3L94,180.5h41.4l16.4,76.3l10.9-76.3H203.6z"/>
+    <path d="M244.9,294.7c-9.5-5.4-17.1-12.8-22.7-22.2c-5.6-9.5-8.4-20.1-8.4-32c0-11.8,2.8-22.5,8.4-32c5.6-9.5,13.1-16.8,22.7-22.1s20-8,31.4-8c11.4,0,21.8,2.7,31.3,8c9.5,5.3,17,12.7,22.5,22.1c5.5,9.5,8.3,20.1,8.3,32c0,11.9-2.8,22.5-8.3,32c-5.5,9.5-13.1,16.9-22.6,22.2c-9.5,5.4-19.9,8-31.2,8C264.8,302.8,254.4,300.1,244.9,294.7z M293.7,260.1c4.1-4.8,6.2-11.4,6.2-19.6c0-8.3-2.1-14.9-6.2-19.7c-4.1-4.8-9.9-7.3-17.4-7.3c-7.6,0-13.5,2.4-17.6,7.3c-4.1,4.8-6.2,11.4-6.2,19.7c0,8.2,2.1,14.7,6.2,19.6c4.1,4.8,10,7.3,17.6,7.3C283.8,267.4,289.6,264.9,293.7,260.1z"/>
+    <path d="M412.9,301.6l-22.7-43.4h-0.2v43.4h-38V180.5h56.4c9.8,0,18.2,1.7,25.1,5.2c7,3.5,12.2,8.2,15.6,14.2c3.5,6,5.2,12.7,5.2,20.3c0,8.1-2.3,15.3-6.8,21.5c-4.5,6.3-11,10.8-19.4,13.5l26.3,46.3H412.9z M389.9,232.8h15c3.7,0,6.4-0.8,8.2-2.5c1.8-1.6,2.7-4.2,2.7-7.8c0-3.2-0.9-5.7-2.8-7.5c-1.9-1.8-4.6-2.7-8.1-2.7h-15V232.8z"/>
+    <path d="M539.7,301.6l-35.2-52.5v52.5h-38V180.5h38v51l34.7-51h42.9l-41.7,58l44.5,63.1H539.7z"/>
+    <path d="M607.2,292.6c-9.4-6.8-14.5-16.7-15.3-29.8h40.4c0.6,7,3.6,10.4,9.2,10.4c2.1,0,3.8-0.5,5.2-1.5c1.4-1,2.1-2.5,2.1-4.5c0-2.8-1.5-5.2-4.6-6.9c-3.1-1.8-7.9-3.8-14.4-6.1c-7.8-2.7-14.2-5.4-19.2-8c-5.1-2.6-9.4-6.4-13.1-11.5s-5.4-11.5-5.3-19.3c0-7.9,2-14.6,6.1-20.1c4-5.5,9.6-9.7,16.6-12.6c7-2.9,14.9-4.3,23.7-4.3c14.8,0,26.6,3.4,35.3,10.3c8.7,6.8,13.3,16.5,13.8,28.9h-40.9c-0.1-3.4-1-5.9-2.6-7.4c-1.6-1.5-3.5-2.2-5.8-2.2c-1.6,0-2.9,0.5-3.9,1.6c-1,1.1-1.5,2.6-1.5,4.5c0,2.7,1.5,5,4.5,6.7c3,1.8,7.8,3.9,14.4,6.4c7.6,2.9,13.9,5.6,18.9,8.2s9.3,6.3,12.9,10.9c3.7,4.7,5.5,10.5,5.5,17.6c0,7.4-1.8,14-5.5,19.9c-3.6,5.9-8.9,10.5-15.9,13.8c-7,3.3-15.2,5-24.8,5C628.5,302.8,616.6,299.4,607.2,292.6z"/>
+  </symbol>
+  <!-- Academy, a betűtípus: Manufacturing Consent, vektorként -->
+  <symbol id="jel-academy" viewBox="0 -150 2760 1300">
+    <path d="M0 787Q12 754 37 725Q61 695 96 676L172 549Q134 530 110 494Q85 457 85 407Q85 351 113 310Q141 269 187 246Q233 223 285 223Q354 223 413 261L462 220L478 233L465 247Q456 260 452 277Q448 293 448 314V595Q448 632 452 657Q457 683 479 700L504 679L525 704L428 782Q378 749 340 704L257 775Q207 732 142 732Q106 732 72 747Q38 762 14 787ZM125 427Q125 463 140 491Q155 518 179 537L317 305Q290 295 262 295Q223 295 192 312Q161 330 143 359Q125 389 125 427ZM218 512H353V324Q345 318 336 314ZM173 588 178 580 129 662Q159 652 193 652Q256 652 309 687L353 649V588ZM682 780 571 704V485L722 400L800 463L730 515L665 461V652Q682 682 707 692Q733 702 748 703L791 672L800 685L692 780ZM928 784Q905 781 883 768Q860 756 845 735Q830 715 830 687Q830 657 851 630Q873 603 914 581Q889 570 872 553Q855 537 855 511Q855 487 869 472Q884 457 900 449L981 407L1090 476L1119 453L1132 468L1094 500V685L1130 720L1161 699L1164 713L1062 784L1006 727ZM875 507Q875 530 897 546Q919 561 948 570Q978 579 1002 585V516L916 463Q900 471 887 482Q875 493 875 507ZM919 620Q919 641 926 664Q934 687 949 704Q964 720 987 720Q997 720 1002 718V607Q985 603 965 598Q946 593 927 586Q924 592 921 601Q919 610 919 620ZM1307 787 1202 714V488L1290 433L1221 370L1207 372V241L1460 464L1487 442L1500 457L1469 483L1468 691ZM1296 676 1374 729V509L1296 438ZM1528 732 1515 717 1550 688V495L1726 403L1800 516V519L1642 618V650L1730 709L1811 646L1821 664L1670 787L1561 707ZM1642 468V593L1715 546L1656 460ZM1950 791 1866 724 1894 699V504L1866 472L1837 490L1827 476L1929 405L1984 465L2080 405L2153 468L2254 405L2330 471L2354 451L2367 468L2331 497V682L2365 717L2397 693L2397 720L2289 791L2216 727L2247 699V518L2195 471L2157 495V692L2195 726L2114 791L2042 727L2072 699V518L2021 471L1989 491V699L2021 727ZM2574 780 2468 707V500L2441 468L2411 486L2401 472L2499 405L2556 472V660L2641 714Q2641 710 2641 704L2641 500L2602 453L2672 405L2739 484V678Q2739 708 2744 722Q2749 736 2755 744Q2760 752 2760 765Q2760 781 2751 791Q2743 800 2731 806Q2719 812 2710 819L2574 914Q2562 898 2543 886Q2524 875 2499 875Q2468 875 2443 893L2433 886Q2445 853 2476 829Q2507 805 2549 805Q2604 805 2641 843Q2652 842 2660 833Q2667 824 2667 812Q2667 796 2662 787Q2657 778 2652 766Q2646 755 2643 732Z"/>
+  </symbol>
+</svg>
+<!-- NYITÓ ANIMÁCIÓ: a Patina Works logó balról jobbra betöltődik, mellé érkezik az x és az Academy, majd az egész a helyére repül a menüben -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="bg"></div>
   <div class="sor">
     <div class="logo">
-      <svg class="ink" viewBox="0 0 715.3 328.1">
-        <path d="M122.9,87.6c-3.5,6.2-8.7,11.1-15.6,14.8c-6.9,3.7-15.3,5.5-25.1,5.5h-15v38.5h-38V25.3h53c14.8,0,26.2,3.8,34.1,11.3c7.9,7.5,11.9,17.6,11.9,30.3C128.2,74.5,126.4,81.4,122.9,87.6z M89.7,66.9c0-7.4-3.9-11.1-11.8-11.1H67.1V78h10.8C85.7,78,89.7,74.3,89.7,66.9z"/>
-        <path d="M217.8,128.1h-40.4l-6,18.3h-39.8l44.3-121.1h43.8l44.1,121.1h-40L217.8,128.1z M208.5,99.5l-10.9-33.7l-10.9,33.7H208.5z"/>
-        <path d="M367.4,25.3v30.1h-32.1v91h-38v-91h-31.8V25.3H367.4z"/>
-        <path d="M415.6,25.3v121.1h-38V25.3H415.6z"/>
-        <path d="M548.8,146.4h-38l-40.2-60.9v60.9h-38V25.3h38l40.2,61.9V25.3h38V146.4z"/>
-        <path d="M643.5,128.1h-40.4l-6,18.3h-39.8l44.3-121.1h43.8l44.1,121.1h-40L643.5,128.1z M634.3,99.5l-10.9-33.7l-10.9,33.7H634.3z"/>
-        <path d="M203.6,180.5l-27.7,121.1h-47.2l-14-68.7l-14,68.7H53.4L25.7,180.5h40.9l10.9,76.3L94,180.5h41.4l16.4,76.3l10.9-76.3H203.6z"/>
-        <path d="M244.9,294.7c-9.5-5.4-17.1-12.8-22.7-22.2c-5.6-9.5-8.4-20.1-8.4-32c0-11.8,2.8-22.5,8.4-32c5.6-9.5,13.1-16.8,22.7-22.1s20-8,31.4-8c11.4,0,21.8,2.7,31.3,8c9.5,5.3,17,12.7,22.5,22.1c5.5,9.5,8.3,20.1,8.3,32c0,11.9-2.8,22.5-8.3,32c-5.5,9.5-13.1,16.9-22.6,22.2c-9.5,5.4-19.9,8-31.2,8C264.8,302.8,254.4,300.1,244.9,294.7z M293.7,260.1c4.1-4.8,6.2-11.4,6.2-19.6c0-8.3-2.1-14.9-6.2-19.7c-4.1-4.8-9.9-7.3-17.4-7.3c-7.6,0-13.5,2.4-17.6,7.3c-4.1,4.8-6.2,11.4-6.2,19.7c0,8.2,2.1,14.7,6.2,19.6c4.1,4.8,10,7.3,17.6,7.3C283.8,267.4,289.6,264.9,293.7,260.1z"/>
-        <path d="M412.9,301.6l-22.7-43.4h-0.2v43.4h-38V180.5h56.4c9.8,0,18.2,1.7,25.1,5.2c7,3.5,12.2,8.2,15.6,14.2c3.5,6,5.2,12.7,5.2,20.3c0,8.1-2.3,15.3-6.8,21.5c-4.5,6.3-11,10.8-19.4,13.5l26.3,46.3H412.9z M389.9,232.8h15c3.7,0,6.4-0.8,8.2-2.5c1.8-1.6,2.7-4.2,2.7-7.8c0-3.2-0.9-5.7-2.8-7.5c-1.9-1.8-4.6-2.7-8.1-2.7h-15V232.8z"/>
-        <path d="M539.7,301.6l-35.2-52.5v52.5h-38V180.5h38v51l34.7-51h42.9l-41.7,58l44.5,63.1H539.7z"/>
-        <path d="M607.2,292.6c-9.4-6.8-14.5-16.7-15.3-29.8h40.4c0.6,7,3.6,10.4,9.2,10.4c2.1,0,3.8-0.5,5.2-1.5c1.4-1,2.1-2.5,2.1-4.5c0-2.8-1.5-5.2-4.6-6.9c-3.1-1.8-7.9-3.8-14.4-6.1c-7.8-2.7-14.2-5.4-19.2-8c-5.1-2.6-9.4-6.4-13.1-11.5s-5.4-11.5-5.3-19.3c0-7.9,2-14.6,6.1-20.1c4-5.5,9.6-9.7,16.6-12.6c7-2.9,14.9-4.3,23.7-4.3c14.8,0,26.6,3.4,35.3,10.3c8.7,6.8,13.3,16.5,13.8,28.9h-40.9c-0.1-3.4-1-5.9-2.6-7.4c-1.6-1.5-3.5-2.2-5.8-2.2c-1.6,0-2.9,0.5-3.9,1.6c-1,1.1-1.5,2.6-1.5,4.5c0,2.7,1.5,5,4.5,6.7c3,1.8,7.8,3.9,14.4,6.4c7.6,2.9,13.9,5.6,18.9,8.2s9.3,6.3,12.9,10.9c3.7,4.7,5.5,10.5,5.5,17.6c0,7.4-1.8,14-5.5,19.9c-3.6,5.9-8.9,10.5-15.9,13.8c-7,3.3-15.2,5-24.8,5C628.5,302.8,616.6,299.4,607.2,292.6z"/>
-      </svg>
+      <svg class="ink"><use href="#jel-patina"/></svg>
     </div>
     <div class="mell">
       <div class="iksz"><svg viewBox="-10 -10 20 20"><path pathLength="1" d="M-8-8 8 8"/><path pathLength="1" d="M8-8-8 8"/></svg></div>
-      <!-- Academy, a betűtípus: Manufacturing Consent, vektorként -->
-      <div class="acad"><svg viewBox="0 -150 2760 1300"><path d="M0 787Q12 754 37 725Q61 695 96 676L172 549Q134 530 110 494Q85 457 85 407Q85 351 113 310Q141 269 187 246Q233 223 285 223Q354 223 413 261L462 220L478 233L465 247Q456 260 452 277Q448 293 448 314V595Q448 632 452 657Q457 683 479 700L504 679L525 704L428 782Q378 749 340 704L257 775Q207 732 142 732Q106 732 72 747Q38 762 14 787ZM125 427Q125 463 140 491Q155 518 179 537L317 305Q290 295 262 295Q223 295 192 312Q161 330 143 359Q125 389 125 427ZM218 512H353V324Q345 318 336 314ZM173 588 178 580 129 662Q159 652 193 652Q256 652 309 687L353 649V588ZM682 780 571 704V485L722 400L800 463L730 515L665 461V652Q682 682 707 692Q733 702 748 703L791 672L800 685L692 780ZM928 784Q905 781 883 768Q860 756 845 735Q830 715 830 687Q830 657 851 630Q873 603 914 581Q889 570 872 553Q855 537 855 511Q855 487 869 472Q884 457 900 449L981 407L1090 476L1119 453L1132 468L1094 500V685L1130 720L1161 699L1164 713L1062 784L1006 727ZM875 507Q875 530 897 546Q919 561 948 570Q978 579 1002 585V516L916 463Q900 471 887 482Q875 493 875 507ZM919 620Q919 641 926 664Q934 687 949 704Q964 720 987 720Q997 720 1002 718V607Q985 603 965 598Q946 593 927 586Q924 592 921 601Q919 610 919 620ZM1307 787 1202 714V488L1290 433L1221 370L1207 372V241L1460 464L1487 442L1500 457L1469 483L1468 691ZM1296 676 1374 729V509L1296 438ZM1528 732 1515 717 1550 688V495L1726 403L1800 516V519L1642 618V650L1730 709L1811 646L1821 664L1670 787L1561 707ZM1642 468V593L1715 546L1656 460ZM1950 791 1866 724 1894 699V504L1866 472L1837 490L1827 476L1929 405L1984 465L2080 405L2153 468L2254 405L2330 471L2354 451L2367 468L2331 497V682L2365 717L2397 693L2397 720L2289 791L2216 727L2247 699V518L2195 471L2157 495V692L2195 726L2114 791L2042 727L2072 699V518L2021 471L1989 491V699L2021 727ZM2574 780 2468 707V500L2441 468L2411 486L2401 472L2499 405L2556 472V660L2641 714Q2641 710 2641 704L2641 500L2602 453L2672 405L2739 484V678Q2739 708 2744 722Q2749 736 2755 744Q2760 752 2760 765Q2760 781 2751 791Q2743 800 2731 806Q2719 812 2710 819L2574 914Q2562 898 2543 886Q2524 875 2499 875Q2468 875 2443 893L2433 886Q2445 853 2476 829Q2507 805 2549 805Q2604 805 2641 843Q2652 842 2660 833Q2667 824 2667 812Q2667 796 2662 787Q2657 778 2652 766Q2646 755 2643 732Z"/></svg></div>
+      <div class="acad"><svg><use href="#jel-academy"/></svg></div>
     </div>
   </div>
 </div>
@@ -542,7 +552,7 @@ input[type=date]{color-scheme:dark}
   if(seen&&!/[?&]intro/.test(location.search)){box.remove();return;}
 
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var bg=box.querySelector('.bg'),logo=box.querySelector('.logo'),word=box.querySelector('.mell');
+  var bg=box.querySelector('.bg'),row=box.querySelector('.sor'),word=box.querySelector('.mell');
   var drawn=false,ready=false,gone=false;
   root.classList.add('intro-on');root.style.overflow='hidden';
 
@@ -560,16 +570,14 @@ input[type=date]{color-scheme:dark}
   function leave(){
     if(gone)return;
     gone=true;removeEventListener('keydown',leave);
-    var from=logo.getBoundingClientRect();
-    if(!drawn&&!calm)word.style.visibility='hidden'; /* átugráskor az x és az Academy már nem jön be */
+    var from=row.getBoundingClientRect(),early=!drawn&&!calm;
     box.classList.add('full');box.style.pointerEvents='none';root.style.overflow='';
     var brand=Array.from(document.querySelectorAll('.brand')).find(function(b){var r=b.getBoundingClientRect();return r.width&&r.left>=0;});
     if(calm||!brand){box.animate([{opacity:1},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=end;return;}
-    var r=logo.getBoundingClientRect(),i=brand.querySelector('img').getBoundingClientRect();
-    word.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out',fill:'forwards'});
+    var r=row.getBoundingClientRect(),i=brand.getBoundingClientRect();
+    if(early)word.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease-out'}); /* átugráskor az x és az Academy út közben jelenik meg */
     bg.animate([{opacity:1},{opacity:0}],{duration:600,delay:120,easing:'ease-in-out',fill:'forwards'});
-    brand.querySelector('span').animate([{color:'transparent'},{color:'transparent',offset:.6},{color:'#fff'}],{duration:800});
-    logo.animate([{transform:'translate('+(from.left-r.left)+'px,0px) scale(1)'},{transform:'translate('+(i.left-r.left)+'px,'+(i.top-r.top)+'px) scale('+i.width/r.width+')'}],{duration:800,easing:'cubic-bezier(.65,0,.15,1)',fill:'forwards'}).onfinish=end;
+    row.animate([{transform:'translate('+(from.left-r.left)+'px,0px) scale(1)'},{transform:'translate('+(i.left-r.left)+'px,'+(i.top-r.top)+'px) scale('+i.width/r.width+')'}],{duration:800,easing:'cubic-bezier(.65,0,.15,1)',fill:'forwards'}).onfinish=end;
   }
 
   /* háttérben megnyitott lapon megvárja, amíg a néző odavált */
@@ -577,18 +585,33 @@ input[type=date]{color-scheme:dark}
 })();
 </script>
 <header class="top">
-  <a class="brand" href="#/"><img src="https://www.kazani-za-rakiju.com/web/image/2947-d02cf7c0/patina-works-logo.svg" alt="Patina Works" width="300" height="138"><span>Academy</span></a>
-  <button class="burger" id="burger" type="button" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#/" aria-label="Patina Works Academy"><svg class="jp"><use href="#jel-patina"/></svg><svg class="jx" viewBox="-10 -10 20 20"><path d="M-8-8 8 8M8-8-8 8"/></svg><svg class="ja"><use href="#jel-academy"/></svg></a>
+  <div class="lang"></div>
+  <button class="burger" id="burger" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <div class="shade" id="shade"></div>
 <aside class="rail">
-  <a class="brand" href="#/"><img src="https://www.kazani-za-rakiju.com/web/image/2947-d02cf7c0/patina-works-logo.svg" alt="Patina Works" width="300" height="138"><span>Academy</span></a>
-  <nav class="nav" id="nav" aria-label="Főmenü"></nav>
+  <a class="brand" href="#/" aria-label="Patina Works Academy"><svg class="jp"><use href="#jel-patina"/></svg><svg class="jx" viewBox="-10 -10 20 20"><path d="M-8-8 8 8M8-8-8 8"/></svg><svg class="ja"><use href="#jel-academy"/></svg></a>
+  <nav class="nav" id="nav"></nav>
   <p class="sync" id="sync" aria-live="polite" hidden></p>
+  <div class="lang"></div>
 </aside>
-<main class="page" id="view"><p class="in">Betöltés</p></main>
-<div class="pop" id="pop" role="dialog" aria-label="Szómagyarázat" hidden></div>
+<main class="page" id="view"></main>
+<div class="pop" id="pop" role="dialog" hidden></div>
 
+<script>
+/* ===== NYELV =====
+   Az Odoo-oldalon a beágyazó blokk adja át a cím végén (?lang=ro vagy ?lang=hu), így az oldal nyelvváltója vezérli.
+   Önállóan megnyitva a látogató a RO / HU gombbal vált. Alapból román. */
+var LANG=(function(){
+  var m=/[?&]lang=(ro|hu)\b/.exec(location.search)||/[?&]nyelv=(ro|hu)\b/.exec(location.search),s;
+  if(m)return m[1];
+  try{s=localStorage.getItem('patina-nyelv');}catch(e){}
+  return s==='hu'?'hu':'ro';
+})();
+document.documentElement.lang=LANG;
+document.write('<script src="academy-'+LANG+'.js"><\/script>');
+</script>
 <script>
 /* ===== KÉPEK: a Patina weboldaláról töltődnek ===== */
 var IMG={
@@ -603,350 +626,22 @@ var IMG={
   kevero:'https://www.kazani-za-rakiju.com/web/image/14604-520762dd/trias-100l-elektromos-keveromotor.webp'
 };
 
-/* ===== TANANYAG: itt lehet szöveget javítani =====
-   id: YouTube azonosító, d: hossz (mp), t: cím, r: rövid cím a listában (alfejezetnél), l: leírás
-   o: összefoglaló [másodperc, szöveg], e: fontos értékek [név, érték]
-   k: kvíz [kérdés, [válaszok, az ELSŐ a helyes, a blokk keveri őket], másodperc a videóban, magyarázat] */
-var LESSONS=[
-  {id:'ydy3u01r8sU',d:109,t:'1. Bevezetés - Totem',
-   l:'Ebben a fejezetben bemutatjuk a lepárlási sorozatot és a 100 literes oszlopos berendezésünket. Áttekintjük a gép felépítését, a fűtési lehetőségeket, a rézoszlop technológiáját és a teljes pálinkalepárlási folyamatot, amelyet a videókban lépésről lépésre végigveszünk.',
-   o:[[17,'Mindhárom gépünk ugyanazzal a duplafalú, vízköpenyes üsttel készül, a bruttó térfogata 100 liter.'],
-      [24,'A gépek gáztüzelésű, elektromos és fatüzelésű kivitelben is rendelkezésre állnak.'],
-      [29,'A megfelelő vörösréz-felületet az oszlopos gépeken a katalizátor és a rézgyűrűk adják.'],
-      [93,'A bemutatott gép 100 literes, ráépített oszlopos modell, három szitatányérral.'],
-      [101,'Az üst hasznos töltőtérfogata 80 liter.']],
-   e:[['Bruttó térfogat','100 liter'],['Hasznos töltés','80 liter'],['Szitatányérok','3 db']],
-   k:[['Mennyi a 100 literes üst hasznos töltőtérfogata?',['80 liter','100 liter','60 liter'],101,'Az üst bruttó térfogata 100 liter, a hasznos töltőtérfogata 80 liter.'],
-      ['Mire szolgál a katalizátor és a rézgyűrű az oszlopos gépeken?',['A megfelelő rézfelületet biztosítják','A cefre felmelegedését gyorsítják','A cefre leülepedését akadályozzák'],29,'A katalizátor és a rézgyűrűk biztosítják a megfelelő vörösréz-felületet.']]},
-
-  {id:'7FTKBZ5MXK0',d:60,t:'2. Betöltés - Totem',
-   l:'Ebben a fejezetben a lepárlás előkészítésének első lépéseit mutatjuk be. Megtanulhatod, hogyan töltsd be biztonságosan a cefrét a betöltőtölcsérrel, hogyan használj habzásgátlót a felhabzás és az odaégés ellen, és hogyan zárd le megfelelően az üstöt a felfűtés előtt.',
-   o:[[11,'Az első lépés a betöltőajtó eltávolítása.'],
-      [17,'A kézi betöltést tölcsér segíti, amelyet a betöltőajtónál tudunk felhelyezni.'],
-      [39,'A cefre betöltése után levesszük a tölcsért, és hozzáadjuk a megfelelő mennyiségű habzásgátlót.'],
-      [43,'A habzásgátló megakadályozza, hogy a cefre odaégjen az üst falához, vagy főzés közben felhabozzon.'],
-      [52,'A felfűtés elindítása előtt visszahelyezzük a betöltőajtót.']],
-   e:[],
-   k:[['Miért adunk habzásgátlót a cefréhez?',['Hogy ne égjen oda, és ne habozzon fel','Hogy alacsonyabb legyen a forráspontja','Hogy gyorsabban folyjon ki a párlat'],43,'A habzásgátló az üst falára égést és a főzés közbeni felhabzást is megakadályozza.'],
-      ['Mit teszünk közvetlenül a cefre betöltése után?',['Levesszük a tölcsért, és habzásgátlót adunk hozzá','Bekapcsoljuk a fűtést, és figyeljük a hőmérsékletet','Megnyitjuk a hűtővizet, és feltöltjük a deflegmátort'],39,'A tölcsér levétele után jön a habzásgátló, majd a betöltőajtó, és csak ezután a felfűtés.']]},
-
-  {id:'hHK-xqCkpy0',d:145,t:'3. Előkészületek',
-   l:'Ebben a fejezetben felkészítjük a gépet a felfűtésre: ellenőrizzük a biztonsági elemeket, feltöltjük a hűtőrendszert, beállítjuk a véghűtőt és a deflegmátort. Megtanulhatod azt is, hogyan készítsd elő az előpárlatgyűjtő tégelyeket, hogyan állítsd be a párlat útját, és hogyan add meg a hőmérsékleti riasztások küszöbértékeit.',
-   o:[[10,'A duplafalú vízköpenyt maximumra töltjük vízzel, ez nagyjából 10 cm.'],
-      [15,'A biztonsági szelep legyen elzárva. A vákuumszelepet időnként vízzel átmossuk, hogy por vagy más szennyeződés miatt ne engedjen.'],
-      [27,'Csatlakoztatjuk a betápvizet, és megnyitjuk a betápcsapot.'],
-      [43,'Az első rotaméteren feltöltjük a véghűtőt, amíg a hűtővíz meg nem jelenik a kifolyócsövön.'],
-      [61,'A jobb oldali rotaméteren ugyanígy feltöltjük a deflegmátort, majd elzárjuk.'],
-      [79,'Kikészítjük a számozott előpárlatgyűjtő tégelyeket. A háromjáratú csap karja felfelé álljon, hogy a párlat az epruvettába folyjon.'],
-      [102,'Az epruvetta csapját kinyitjuk, így az előpárlat a tégelybe folyhat.'],
-      [115,'Az AL SET gombbal beállítjuk a hangjelzést: a cefrehőmérőn 90 °C-ra, a fejhőmérőn 35-40 °C-ra.']],
-   e:[['Víz a vízköpenyben','kb. 10 cm'],['Cefrehőmérő hangjelzése','90 °C'],['Fejhőmérő első hangjelzése','35-40 °C']],
-   k:[['Meddig töltjük a véghűtőt és a deflegmátort hűtővízzel?',['Amíg a víz meg nem jelenik a kifolyócsövön','Amíg a manométer el nem éri a 0,5 bart','Amíg a víz el nem éri a 10 cm-es szintet'],43,'Mindkettőnél a kifolyócsövön megjelenő víz jelzi, hogy tele van. A deflegmátort ezután elzárjuk.'],
-      ['Milyen állásban legyen a háromjáratú csap karja a lepárláshoz?',['Felfelé','Lefelé','Vízszintesen'],85,'Felfelé álló karnál folyik a párlat a véghűtőn át az epruvettába.'],
-      ['Hány fokra állítjuk a cefrehőmérő hangjelzését?',['90 °C','78 °C','99 °C'],130,'90 °C-nál a gép jelez, hogy közeledünk a cefre forráspontjához.']]},
-
-  {id:'Enak7J8w9Hk',d:95,t:'4. Felfűtés',
-   l:'Ebben a fejezetben elkezdjük a felfűtést: bekapcsoljuk a gépet, elindítjuk a keverőt, és teljes teljesítményre állítjuk az elektromos fűtést. Megtanulhatod, hogyan hat a cefre hőmérséklete és alkoholtartalma a forráspontra, hogyan kövesd a felfűtést hőmérsékleti riasztással, és mikor kell csökkenteni a fűtőteljesítményt a forráspont közelében.',
-   o:[[5,'Bekapcsoljuk a főkapcsolót, megnyomjuk a biztonsági resetet, majd elindítjuk a keverőmotort.'],
-      [22,'Bekapcsoljuk a fűtést: 6 + 4 + 2 kW, összesen 12 kW.'],
-      [31,'A potmétert 100%-ra tekerjük. Ez önállóan a 2 kW-os ágat szabályozza.'],
-      [43,'A cefre szobahőmérsékletről, kb. 20 °C-ról indul. A felfűtés a cefre forráspontjáig tart.'],
-      [54,'Minél magasabb a cefre alkoholtartalma, annál alacsonyabb a forráspontja.'],
-      [65,'Egy átlagos, 5-7%-os körte- vagy almacefre forráspontja 94-95 °C.'],
-      [86,'Amikor a cefre eléri a 90 °C-ot, a fűtést 12 kW-ról 4 kW-ra kapcsoljuk vissza.']],
-   e:[['Teljes fűtőteljesítmény','12 kW'],['Visszakapcsolás','90 °C-nál 4 kW-ra'],['Átlagos cefre alkoholtartalma','5-7%'],['Forráspont ilyenkor','94-95 °C']],
-   k:[['Hogyan hat a cefre alkoholtartalma a forráspontra?',['Több alkoholnál alacsonyabb a forráspont','Több alkoholnál magasabb a forráspont','Az alkoholtartalom nem befolyásolja'],54,'Minél magasabb az alkoholtartalom, annál alacsonyabb hőmérsékleten forr a cefre.'],
-      ['Mit teszünk, amikor a cefre eléri a 90 °C-ot?',['12 kW-ról 4 kW-ra csökkentjük a fűtést','4 kW-ról 12 kW-ra növeljük a fűtést','Teljesen kikapcsoljuk a fűtést'],86,'90 °C-nál már közel a forráspont, ezért 4 kW-ra kapcsolunk vissza.'],
-      ['Melyik fűtési ágat szabályozza a potméter?',['A 2 kW-os ágat','A 4 kW-os ágat','A 6 kW-os ágat'],35,'A potméter önállóan a 2 kW-os ágat szabályozza.']]},
-
-  {id:'pvQkaac-LsU',d:62,t:'4. Felfűtés - Tippek és trükkök a lepárláshoz',r:'Tippek és trükkök a lepárláshoz',
-   l:'Ebben a fejezetben a duplafalú, vízköpenyes üst működését mutatjuk be, a nyomás szabályozásával és a biztonsági szelepek szerepével együtt. Megtanulhatod, hogyan kövesd az üst nyomását felfűtés közben, hogyan légtelenítsd biztonságosan a rendszert, és hogyan tartsd karban a vákuumszelepet a szivárgás és a túlnyomás elkerülésére.',
-   o:[[5,'A duplafalú, vízköpenyes üst legnagyobb nyomása 0,5 bar. Ezt a biztonsági rugószelep állítja be.'],
-      [17,'0,5 baron a dupla falban lévő víz legfeljebb 110 °C-os lehet.'],
-      [27,'Felfűtés közben a manométeren nőni kezd a nyomás. Ilyenkor a második biztonsági szelep elcsavarásával légteleníthetjük az üstöt.'],
-      [39,'A vákuumszelepre időnként töltsünk egy kevés vizet. Így látszik, hogy nem buborékol, és nem engedi ki a túlnyomást.'],
-      [49,'Lepárlás után, ahogy az üst hűl, a vákuumszelepen át levegő jut be. Ilyenkor por kerülhet a gumimembrán alá.']],
-   e:[['Legnagyobb nyomás','0,5 bar'],['Víz a dupla falban','legfeljebb 110 °C']],
-   k:[['Mekkora lehet a vízköpeny legnagyobb nyomása?',['0,5 bar','1,5 bar','0,1 bar'],5,'A 0,5 baros felső határt a biztonsági rugószelep állítja be.'],
-      ['Miért töltünk időnként vizet a vákuumszelepre?',['Hogy lássuk, nem enged-e ki túlnyomást','Hogy gyorsabban lehűljön az üst','Hogy több hűtővíz jusson a köpenybe'],39,'Ha a víz buborékol, a szelep enged. Ezt a membrán alá került por is okozhatja.'],
-      ['Miért van szükség a vákuumszelepre a lepárlás után?',['A lehűlő üstnek levegőt kell kapnia','A maradék párlatot ott engedjük le','A köpeny vizét ott cseréljük le'],49,'Ahogy az üst hűl, a vákuumszelepen át kap levegőt.']]},
-
-  {id:'n5ilz4wsacw',d:152,t:'5. Az oszlop egyensúlya',
-   l:'Ebben a fejezetben elérjük a forrást, és felkészítjük az oszlopot az előpárlat gyűjtésére. Megtanulhatod, hogyan szabályozd a deflegmátor hűtővizét, hogyan stabilizáld a szitatányérokat totál reflux közben, és hogyan kezdd el óvatosan az előpárlat gyűjtését úgy, hogy az aromák megmaradjanak, és az elválasztás hatékony legyen.',
-   o:[[5,'A cefre 90 °C-os. A belőle képződő gőz belép az oszlopba, és felmelegíti.'],
-      [23,'A deflegmátor hűtővizét 160 l/h fölé állítjuk.'],
-      [33,'A tányéroknak fel kell telniük, de a fejhőmérséklet ne menjen 70 °C fölé.'],
-      [57,'Amikor mindhárom tányér egyenletesen buborékol, csökkentjük a vizet. A gőz áttör a deflegmátoron, a véghűtőben lehűl, és elindul az előpárlat.'],
-      [85,'A tányérok karjai ilyenkor felfelé állnak, így az oszlop maximálisan töményít. A lehető legkevesebb, de legtöményebb előpárlatot választjuk le, aromaveszteség nélkül.'],
-      [113,'Totál reflux: a gőz teljes mennyisége lecsapódik a deflegmátorban, és visszafolyik az oszlopba.'],
-      [135,'Az előpárlat indulása előtt a véghűtő vizét 40-60 l/h-ra állítjuk.'],
-      [145,'A 20 °C-os cefre nagyjából 50 perc alatt érte el a 95 °C-os forráspontot.']],
-   e:[['Deflegmátor vize','160 l/h fölött'],['Fejhőmérséklet','legfeljebb 70 °C'],['Véghűtő vize','40-60 l/h'],['Felfűtés 20-ról 95 °C-ra','kb. 50 perc']],
-   k:[['Mi történik totál reflux közben?',['Minden gőz lecsapódik a deflegmátorban, és visszafolyik','Minden gőz átjut a véghűtőbe, és párlatként kifolyik','A gőz fele visszafolyik, a másik fele kifolyik'],113,'A deflegmátorba jutó többletvíz miatt a gőz nem jut át, hanem reflux formájában visszafolyik.'],
-      ['Hogyan állnak a tányérok karjai ebben a szakaszban?',['Felfelé, hogy az oszlop maximálisan töményítsen','Félállásban, hogy csökkenjen az ellenállás','Lefelé, hogy a tányérok kiürüljenek'],85,'Felfelé álló karokkal töményít a legjobban az oszlop, így kevés, de tömény előpárlatot választunk le.'],
-      ['Mikor csökkentjük a deflegmátor hűtővizét?',['Amikor mindhárom tányér egyenletesen buborékol','Amikor a felső tányér elkezd feltelni','Amikor a cefre eléri a 70 °C-ot'],57,'A három egyenletesen buborékoló tányér jelzi, hogy a gőzt átengedhetjük a véghűtő felé.']]},
-
-  {id:'YNnrGQexBd4',d:113,t:'6. Előpárlat',
-   l:'Ebben a fejezetben elkezdjük az előpárlat gyűjtését, miután az oszlop egyensúlyba került, és minden szitatányér egyenletesen buborékol. Megtanulhatod, hogyan finomhangold a deflegmátor hűtővizét, hogyan kövesd a gőz hőmérsékletét, és hogyan válaszd el lassan, pontosan az előpárlatot a tiszta és hatékony lepárláshoz.',
-   o:[[5,'Mindhárom tányér egyenletesen buborékol, az oszlop egyensúlyba került.'],
-      [14,'A deflegmátor vizét kb. 40-50 l/h-ra csökkentjük. A fejhőmérséklet gyorsan emelkedni kezd.'],
-      [37,'78 °C-nál, az alkohol forráspontján indul az előpárlat, sőt valamivel már előtte is.'],
-      [59,'Az előpárlat lassan, cseppenként folyik az epruvettába. Az alatta lévő tégelyekbe 1-1 decilitert gyűjtünk.'],
-      [80,'A fejhőmérsékletet alacsonyan, 77-78 °C-on tartjuk. A deflegmátor vize ilyenkor 30-40 l/h.'],
-      [98,'Két deciliter után a harmadik tégelyre váltunk. A párlat lassan, hajszálvékonyan folyik.']],
-   e:[['Deflegmátor vize induláskor','40-50 l/h'],['Deflegmátor vize gyűjtéskor','30-40 l/h'],['Fejhőmérséklet','77-78 °C'],['Egy tégelybe','1 deciliter']],
-   k:[['Milyen fejhőmérséklet körül indul az előpárlat?',['78 °C körül','70 °C körül','95 °C körül'],37,'78 °C az alkohol forráspontja. Az előpárlat ekkor, vagy valamivel előtte indul.'],
-      ['Mennyi előpárlatot gyűjtünk egy tégelybe?',['1 decilitert','1 litert','3 decilitert'],66,'Tégelyenként 1 decilitert gyűjtünk, így könnyű megtalálni a határt a középpárlat felé.'],
-      ['Hogyan folyjon az előpárlat?',['Lassan, cseppenként, hajszálvékonyan','Gyorsan, vastag, egyenletes sugárban','Szakaszosan, percenként megállítva'],98,'A lassú, cseppenként induló, hajszálvékony kifolyás a megfelelő.']]},
-
-  {id:'kSVxlhfguDQ',d:47,t:'6. Előpárlat - Az előpárlat jellemzői',r:'Az előpárlat jellemzői',
-   l:'Ebben a fejezetben az előpárlat jellemzőit mutatjuk be, és azt, hogyan ismerhető fel lepárlás közben. Megismerheted azokat az erős, szúrós szagokat, amelyeket többek között az acetaldehid és az etil-acetát okoz, és megtudhatod, miért fontos a gondos elválasztás a tiszta középpárlat gyűjtése előtt.',
-   o:[[5,'Az előpárlat alkoholtartalma már magas, 90 fok körüli.'],
-      [14,'Rendkívül szúrós, leginkább a Technokol ragasztóhoz hasonló szaga van.'],
-      [22,'Kóstolni nem szükséges, az elválasztáshoz elég szagolni.'],
-      [27,'Jellemző összetevői az acetaldehid és az etil-acetát. Ezek adják az erős, szúrós szagot.'],
-      [36,'Ezért nem szeretnénk, hogy a párlat hasznos részébe, a középpárlatba kerüljön.']],
-   e:[['Alkoholtartalom','kb. 90 fok'],['Jellemző összetevők','acetaldehid, etil-acetát']],
-   k:[['Miről ismerhető fel az előpárlat?',['Szúrós, ragasztóra emlékeztető szagáról','Friss, gyümölcsös, enyhén édes illatáról','Savanyú, tompa, semleges szagáról'],14,'Az erős, szúrós szag jelzi az előpárlatot. A gyümölcsaroma már a középpárlatra jellemző.'],
-      ['Hogyan döntjük el, hogy még előpárlat folyik-e?',['Szagolással, kóstolni nem szükséges','Kóstolással, mert a szag félrevezető','A párlat színe és sűrűsége alapján'],22,'Az elválasztáshoz elég szagolni a párlatot, megkóstolni nem szükséges.']]},
-
-  {id:'H7LHa5nLUOQ',d:39,t:'6. Előpárlat - Áttérés a középpárlatra',r:'Áttérés a középpárlatra',
-   l:'Ebben a fejezetben áttérünk az előpárlat gyűjtéséről a középpárlatra, miután a nem kívánt szagok eltűntek a párlatból. Megtanulhatod, hogyan készítsd elő az epruvettát, hogyan használd a szeszfokolót, és hogyan kezdd el gyűjteni a tiszta középpárlatot.',
-   o:[[6,'A párlat illata kitisztult, az előpárlat jellege már nem érezhető, ezért áttérünk a középpárlatra.'],
-      [17,'Elzárjuk az epruvetta alján lévő csapot, és beletesszük a szeszfokolót.'],
-      [29,'Amíg az epruvetta megtelik, elvesszük az előpárlatos tégelyeket, és az epruvetta kifolyócsöve alá tesszük a középpárlat gyűjtőedényét.']],
-   e:[],
-   k:[['Mikor térünk át a középpárlat gyűjtésére?',['Amikor az előpárlat jellege már nem érezhető a szagán','Amikor pontosan egy liter előpárlat lefolyt','Amikor a fejhőmérséklet eléri a 85 °C-ot'],6,'A váltást az illat dönti el: az előpárlat szúrós jellege eltűnik, a párlat kitisztul.'],
-      ['Mit teszünk az epruvettával az áttéréskor?',['Elzárjuk a csapját, és beletesszük a szeszfokolót','Kinyitjuk a csapját, és kivesszük a szeszfokolót','Levesszük a gépről, és vízzel kiöblítjük'],17,'Zárt csap mellett az epruvetta megtelik, és a szeszfokoló folyamatosan mutatja az alkoholfokot.']]},
-
-  {id:'Ux5LT_34mlk',d:101,t:'7. Középpárlat',
-   l:'Ebben a fejezetben elkezdjük a középpárlat gyűjtését, közben a tányérok állításával csökkentjük az oszlop ellenállását, és segítjük az aromák átjutását. Megtanulhatod, hogyan hat a hűtővíz beállítása, a nyomás és az oszlop beállítása a középpárlat minőségére, alkoholtartalmára és ízvilágára.',
-   o:[[5,'A középpárlat első szakaszában a színszabályozó karokkal csökkenthetjük az oszlop ellenállását.'],
-      [19,'Egy oszlopszintet kikapcsolunk, vagy két szintet félállásba teszünk. Így az alkoholban és aromában gazdag gőz könnyen átjut az oszlopon.'],
-      [44,'A cefre 96 °C-os. A forráspont 95 °C volt, tehát még nem nyertünk ki túl sok alkoholt.'],
-      [57,'A deflegmátor vize 15-20 l/h, a véghűtőé 40 l/h.'],
-      [75,'A középpárlat első felében magas az alkoholtartalom: 92 fok.'],
-      [84,'A nyomás csak 0,1 bar, mert az üst hőátadó felülete megfelelő, és a fűtőteljesítmény azonnal a cefrét melegíti.']],
-   e:[['Cefrehőmérséklet','96 °C'],['Deflegmátor vize','15-20 l/h'],['Véghűtő vize','40 l/h'],['Alkoholtartalom','92 fok'],['Nyomás','0,1 bar']],
-   k:[['Miért teszünk két tányért félállásba a középpárlat elején?',['Hogy az aromás gőz könnyebben átjusson az oszlopon','Hogy az oszlop a lehető legjobban töményítsen','Hogy a cefre gyorsabban elérje a forráspontot'],19,'Kisebb ellenállás mellett az alkoholban és aromában gazdag gőz könnyen átjut, így ízben és illatban is jó párlatot kapunk.'],
-      ['Mennyi hűtővíz megy a deflegmátorba a középpárlat elején?',['15-20 l/h','40-60 l/h','160 l/h'],57,'A középpárlat elején 15-20 l/h elég, a véghűtőbe 40 l/h megy.'],
-      ['Miért marad alacsony, 0,1 bar körüli a nyomás?',['A fűtőteljesítmény azonnal a cefrét melegíti','A biztonsági szelep végig nyitva van','A vízköpenyből leengedtük a vizet'],84,'Az üst hőátadó felülete megfelelő, ezért a hő a cefrébe jut, és a nyomás nem tud feljebb menni.']]},
-
-  {id:'4xoEAbLkjoc',d:277,t:'7. Középpárlat - A középpárlat gyűjtése',r:'A középpárlat gyűjtése',
-   l:'Ebben a fejezetben a középpárlat gyűjtését követjük, miközben az alkoholtartalom végig magas marad, a cefre hőmérséklete pedig a lepárlás vége felé fokozatosan emelkedik. Megtanulhatod, hogyan állítsd a hűtővizet, hogyan tartsd stabilan az oszlopot, hogyan ismerd fel a középpárlat utolsó szakaszát, és hogyan készülj fel az utópárlatra.',
-   o:[[10,'Az első liternél a párlat 86-87 fokos, a cefre 97 °C-os, az oszlop egyenletesen buborékol.'],
-      [28,'Az első és a második liternél a színszabályozó karok középállásban maradnak.'],
-      [36,'Ha a fejhőmérséklet 81 °C-hoz közelít, kb. 10 l/h-val több vizet adunk a deflegmátorra.'],
-      [71,'A második liternél még mindig 88 v/v% az alkoholtartalom. A cefre 97,8 °C-os, a fejhőmérséklet 80,1 °C.'],
-      [133,'Amikor a középpárlat legalább fele kifolyt, a színszabályozó karokat visszatesszük felső állásba.'],
-      [142,'Tapasztalat szerint kb. 99-99,5 °C-os cefrehőmérsékletig főzünk. Addig a cefre alkoholjának jelentős részét kinyerjük.'],
-      [170,'A harmadik liternél 85-86 v/v% az alkoholtartalom, a cefre már 99 °C-os, a fejhőmérséklet pedig emelkedik.'],
-      [208,'A 80-81 °C-ot egyre nehezebb tartani, már kb. 80 l/h víz is kellhet. A cefréből fogy az alkohol, közel a lepárlás vége.'],
-      [255,'99,5 °C-os cefrénél, 3,5 liter középpárlat után áttérünk az utópárlatra.']],
-   e:[['Középpárlat vége','99,5 °C-os cefre'],['Összegyűjtött középpárlat','3,5 liter']],
-   x:{t:'A lepárlás állapota literenként',s:260,h:['Állapot','Cefre','Fejhő','Deflegmátor','Véghűtő','Alkohol','Összesen','Kifolyás'],
-      b:[['Forráspont','95,8 °C','78,4 °C','-','-','-','-','-'],
-         ['1. liter','97 °C','80 °C','15-20 l/h','30 l/h','87 v/v%','1 l','13 perc'],
-         ['2. liter','97,8 °C','80,1 °C','30-40 l/h','30 l/h','88 v/v%','2 l','18 perc'],
-         ['3. liter','99 °C','80,9 °C','50 l/h','30 l/h','85 v/v%','3 l','25 perc'],
-         ['Középpárlat vége','99,5 °C','81 °C','60 l/h','30 l/h','83 v/v%','3,5 l','30 perc']]},
-   k:[['Mikor tesszük vissza felső állásba a színszabályozó karokat?',['Amikor a középpárlat legalább fele kifolyt','Rögtön a középpárlat első cseppjeinél','Csak a lepárlás teljes befejezése után'],133,'Az első két liternél középállásban vannak, a középpárlat felénél kerülnek vissza felső állásba.'],
-      ['Miért kell a végén egyre több víz a deflegmátorba?',['Fogy az alkohol a cefréből, és nehezebb töményíteni','Hűl a cefre, és ezért lassabban képződik a gőz','Nő a nyomás a vízköpenyben, és ezt kell hűteni'],208,'Ahogy fogy az alkohol, a gép egyre nehezebben nyeri ki ilyen töményen, ezért a fejhőmérséklet emelkedni akar.'],
-      ['Milyen cefrehőmérsékletnél fejeztük be a középpárlat gyűjtését?',['99,5 °C-nál','95 °C-nál','97 °C-nál'],255,'99,5 °C-os cefrénél, 3,5 liter középpárlat után tértünk át az utópárlatra.']]},
-
-  {id:'HPgCmZNb-VA',d:78,t:'7. Középpárlat - A véghűtő működése',r:'A véghűtő működése',
-   l:'Ebben a fejezetben a véghűtő teljesítményét állítjuk be a középpárlat szakaszában. Megtanulhatod, hogyan kövesd a hűtővíz mennyiségét, hogyan tartsd megfelelő hőmérsékleten a párlatot, és hogyan biztosítsd a hatékony lecsapódást, hogy egyenletes és jó minőségű legyen a párlat.',
-   o:[[6,'A véghűtő akkor működik jól, ha a belőle kilépő víz nem melegebb 60 °C-nál. Itt csak kb. 30 °C.'],
-      [26,'Most 20 l/h víz megy a véghűtőbe. Ennél lejjebb általában nem megyünk.'],
-      [35,'A véghűtő felülete nagy, a hűtővíz hideg, ezért a hűtés hatásfoka nagyon jó.'],
-      [52,'A kifolyó párlat 21,9 °C-os, tehát a véghűtő jól működik.'],
-      [60,'A cél, hogy a párlat 25 °C alatt legyen. Legfeljebb 30 °C lehet.'],
-      [72,'A gépbe jutó hűtővíz most 18 °C-os, ez hidegnek számít.']],
-   e:[['Kilépő víz','legfeljebb 60 °C'],['Párlat hőmérséklete','25 °C alatt, legfeljebb 30 °C'],['Legkisebb vízmennyiség','kb. 20 l/h']],
-   k:[['Legfeljebb milyen meleg lehet a véghűtőből kilépő víz?',['60 °C','30 °C','90 °C'],6,'60 °C-ig működik megfelelően a véghűtő. A videóban csak kb. 30 °C volt.'],
-      ['Milyen hőmérsékletű párlat a cél?',['25 °C alatti, de legfeljebb 30 °C','40 °C körüli, de legfeljebb 60 °C','10 °C alatti, de legfeljebb 18 °C'],60,'A véghűtő vizét úgy állítjuk, hogy a párlat 25 °C alatt maradjon, és semmiképp ne legyen 30 °C-nál melegebb.']]},
-
-  {id:'j5EViTevfdk',d:135,t:'7. Középpárlat - A fejhőmérséklet szabályozása',r:'A fejhőmérséklet szabályozása',
-   l:'Ebben a fejezetben azt mutatjuk be, hogyan szabályozható pontosan a deflegmátor hőmérséklete a középpárlat szakaszában. Megtanulhatod, hogyan hat a hűtővíz a gőzök elválasztására, hogyan előzd meg, hogy utópárlat kerüljön a középpárlatba, és hogyan tartsd a hőmérsékletet az ideális tartományban.',
-   o:[[16,'A deflegmátor rotaméterével úgy szabályozunk, hogy a fejhőmérséklet 79 és legfeljebb 81 °C között legyen.'],
-      [31,'84-85 °C közelében az utópárlat összetevői is a középpárlatba juthatnak, ezért folyamatosan figyeljük a fejhőmérőt.'],
-      [52,'Ha a hőmérséklet feljebb megy, több víz kell a deflegmátorba.'],
-      [60,'A fejhőmérő hangjelzését 81 °C-ra érdemes állítani.'],
-      [74,'Riasztáskor rövid időre megnyitjuk a rotamétert, amíg a fejhőmérséklet visszaesik a kívánt értékre.'],
-      [92,'Ezután a korábbinál kicsit magasabbra állítjuk vissza. Ha 40 l/h volt, akkor kb. 50 l/h-ra.'],
-      [102,'Túl sok víznél a hőmérséklet lecsökken. 78 °C alatt a párlat kifolyása lelassul, majd előbb-utóbb megáll.']],
-   e:[['Fejhőmérséklet','78-81 °C'],['Hangjelzés','81 °C'],['Utópárlat veszélye','84-85 °C-tól']],
-   k:[['Mi történhet, ha a fejhőmérséklet 84-85 °C közelébe emelkedik?',['Utópárlat kerülhet a középpárlatba','Előpárlat kerülhet a középpárlatba','Leáll a párlat kifolyása'],31,'Magas fejhőmérsékletnél az utópárlat összetevői is átjuthatnak.'],
-      ['Mit teszünk, ha a hőmérő 81 °C fölött jelez?',['Rövid időre jobban megnyitjuk a rotamétert','Teljesen elzárjuk a deflegmátor vizét','Növeljük a fűtés teljesítményét'],74,'A több víz lehűti a deflegmátort. Utána a rotamétert a korábbinál kicsit magasabbra állítjuk.'],
-      ['Mi történik, ha túl sok víz megy a deflegmátorba?',['A kifolyás lelassul, majd megáll','A párlat alkoholtartalma leesik','A cefre hőmérséklete megemelkedik'],102,'78 °C alatti fejhőmérsékletnél a gőz egyre kevésbé jut át, ezért a kifolyás lassul, végül megáll.']]},
-
-  {id:'Tbj2PNhcfaY',d:66,t:'8. Utópárlat - Az utópárlat kezdete',
-   l:'Ebben a fejezetben azt mutatjuk be, hogyan ismerhető fel és gyűjthető az utópárlat a középpárlat elválasztása után. Megtanulhatod, hogyan hat a deflegmátor hűtésének csökkentése a hőmérsékletre és az alkoholtartalomra, és hogyan válnak egyre érezhetőbbé az utópárlat savanyú, nehéz szagai a lepárlás végén.',
-   o:[[5,'Aki még ismerkedik a lepárlással, gyűjthet egy kevés utópárlatot, hogy megjegyezze a savanyú, kellemetlen szagát.'],
-      [26,'Ehhez lecsökkentjük a deflegmátorba jutó vizet, gyakorlatilag kikapcsoljuk a deflegmátort.'],
-      [38,'A fejhőmérséklet emelkedik, a kifolyó párlat alkoholtartalma pedig csökken.'],
-      [46,'99,7 °C-os cefrénél a párlat még mindig 86-87 fok körüli.'],
-      [57,'85-90 °C-os fejhőmérsékletnél a párlat már erősen utópárlat jellegű.']],
-   e:[['Cefrehőmérséklet','99,7 °C'],['Erős utópárlat jelleg','85-90 °C-os fejhőmérsékletnél']],
-   k:[['Hogyan idézzük elő az utópárlatot a bemutatón?',['Lecsökkentjük a deflegmátorba jutó vizet','Megnöveljük a deflegmátorba jutó vizet','Teljesen elzárjuk a véghűtő vizét'],26,'Hűtés nélkül emelkedik a fejhőmérséklet, és az utópárlat összetevői is átjutnak.'],
-      ['Hogyan változik az alkoholtartalom, ha emelkedik a fejhőmérséklet?',['Csökken','Nő','Nem változik'],38,'A fejhőmérséklet emelkedésével a kifolyó párlat alkoholtartalma csökken.']]},
-
-  {id:'k-RlUx9gL4c',d:69,t:'8. Utópárlat - Minősítési módszerek',r:'Minősítési módszerek',
-   l:'Ebben a fejezetben többféle érzékszervi módszert mutatunk be az utópárlat felismerésére. Megtanulhatod, hogyan értékeld a párlatot szagolással, kézen eldörzsölve és száraz pohárral, hogy felismerd az utópárlat savanyú, nehéz és kellemetlen jegyeit.',
-   o:[[6,'Kézpróba: kevés mintát a kezünkön eldörzsölünk, és folyamatosan szagoljuk, miközben a testünk hője elpárologtatja.'],
-      [20,'Utópárlatnál semleges vagy enyhén savanyú jelleget érzünk.'],
-      [28,'Pohárpróba: a párlatot pohárba töltjük. A tapasztalt orr hamar megérzi, ha enyhén savanyú, vagy ha semleges, és nincs benne aroma.'],
-      [47,'Szárazpróba: kiöntjük a poharat, és megvárjuk, amíg minden elpárolog belőle.'],
-      [59,'Ha a száraz pohárban savanyú, kellemetlen szag marad, a párlatban már utópárlat van.']],
-   e:[],
-   k:[['Hogyan végezzük a szárazpróbát?',['Kiöntjük a poharat, megvárjuk, míg megszárad, majd megszagoljuk','Vízzel hígítjuk a párlatot, felmelegítjük, majd megkóstoljuk','Papírra cseppentjük a párlatot, és megnézzük a nyomát'],47,'Ha a kiürített, megszáradt pohárban savanyú, kellemetlen szag marad, az utópárlatra utal.'],
-      ['Milyen illat utal utópárlatra?',['Semleges vagy enyhén savanyú','Szúrós, ragasztóra emlékeztető','Erősen gyümölcsös'],20,'A szúrós szag az előpárlatra, a gyümölcsaroma a középpárlatra jellemző.']]},
-
-  {id:'Jy1PMX33pao',d:93,t:'9. A lepárlás befejezése',
-   l:'Ebben a fejezetben befejezzük a lepárlást: leállítjuk a fűtést, elzárjuk a vizet, és átmossuk a berendezést. Megtanulhatod, hogyan öblítsd és mosd vissza biztonságosan az oszlopot, milyen állásban legyenek a szelepek, és hogyan készítsd fel a gépet a következő lepárlásra.',
-   o:[[5,'A középpárlat gyűjtése után kikapcsoljuk a fűtőszálakat.'],
-      [10,'A keverőmotort csak a slempe leürítése után kapcsoljuk ki. A folyamatos mozgás miatt a slempe nem ülepszik le, és nem okoz dugulást a kifolyócsőben.'],
-      [26,'Elzárjuk a rotaméterek szelepeit és a betápcsapot.'],
-      [32,'A háromjáratú csapon keresztül visszamossuk a rendszert: a víz a véghűtőn és a hattyúnyakon át a teljes oszlopot átöblíti.'],
-      [51,'Mosás közben lazítsuk meg a betöltőajtót.'],
-      [61,'A csap visszafordítása után a véghűtőben maradt mosóvíz a párlatkifolyó csövön folyik ki.'],
-      [77,'A csap a végén függőleges állásban maradjon, mert így folyik majd a párlat a véghűtőn át a gyűjtőcsőbe.']],
-   e:[],
-   k:[['Mikor kapcsoljuk ki a keverőmotort?',['Miután leürítettük a slempét','Rögtön a fűtés kikapcsolása után','A visszamosás megkezdése előtt'],10,'Amíg a slempe az üstben van, a keverés akadályozza meg az ülepedést és a dugulást.'],
-      ['Merre halad a víz visszamosáskor?',['A véghűtőn és a hattyúnyakon át az oszlopba','Az üstből a szitatányérokon át a véghűtőbe','A vízköpenyből a deflegmátoron át a lefolyóba'],32,'A háromjáratú csapon át a víz a véghűtőbe jut, majd a hattyúnyakon keresztül visszamossa az oszlopot.'],
-      ['Milyen állásban maradjon a háromjáratú csap a végén?',['Függőleges állásban','Vízszintes állásban','Félig nyitott állásban'],77,'Függőleges állásnál folyik a párlat a véghűtőn át a gyűjtőcsőbe.']]},
-
-  {id:'OQU9aILIdKU',d:145,t:'10. Ürítés, tisztítás, zárás',
-   l:'Ebben a fejezetben azt mutatjuk be, hogyan ürítsd le biztonságosan az üstöt a lepárlás után, a forró cefrét kellő óvatossággal kezelve. Megismerheted a különböző ürítési módokat, megtudhatod, hogyan előzd meg a dugulást, és hogyan készítsd fel a berendezést a végső tisztításra.',
-   o:[[5,'Figyelem: a gép még forró, a cefre 90 °C fölött van. Ügyeljünk a munkavédelemre, hogy megelőzzük a forrázásos baleseteket.'],
-      [19,'Ürítés előtt érdemes levenni az ajtót, és kissé visszahűteni a cefrét. A keverőmotor közben működik.'],
-      [34,'A vödörbe ürítés a legkevésbé ajánlott. Minden vödör után el kell zárni a csapot, és ez könnyen duguláshoz vezet.'],
-      [43,'Ha mégis vödörbe ürítünk, várjuk meg, amíg a cefre kb. 50 °C-ra hűl.'],
-      [59,'Sokkal biztonságosabb, ha a kifolyót közvetlenül a lefolyóba kötjük, így a cefre magától, gravitációsan leürül.'],
-      [69,'A kifolyóívbe hegesztett ürítő-öblítő csap segít hűteni és hígítani a cefrét.'],
-      [81,'Az ürítés megkezdése előtt a szeszfokolót tegyük biztonságos helyre, az epruvettát pedig ürítsük le.'],
-      [110,'Ürítés után kikapcsoljuk a keverőmotort, a főkapcsolót alapállásba tesszük, és kezdődhet az üst tisztítása.']],
-   e:[['Cefre a lepárlás végén','90 °C fölött'],['Vödrös ürítés','kb. 50 °C-ra hűlt cefrénél']],
-   k:[['Melyik ürítési mód a biztonságosabb?',['A kifolyó közvetlen bekötése a lefolyóba','Vödörbe ürítés, amíg a cefre még forró','Az üst megdöntése és kiöntése'],59,'Lefolyóba kötve a cefre magától leürül, és nem kell forró vödrökkel dolgozni.'],
-      ['Milyen hőmérsékletre hűtsük a cefrét vödrös ürítés előtt?',['Kb. 50 °C-ra','Kb. 90 °C-ra','Kb. 75 °C-ra'],43,'A 90 °C fölötti cefre forrázásveszélyes, ezért vödrös ürítésnél várjuk meg a kb. 50 °C-ot.'],
-      ['Mit teszünk az ürítés megkezdése előtt?',['Biztonságba tesszük a szeszfokolót, és leürítjük az epruvettát','Kikapcsoljuk a keverőmotort, és elzárjuk a főkapcsolót','Megtöltjük a vízköpenyt, és bekapcsoljuk a fűtést'],81,'A szeszfokoló törékeny, ezért előbb biztonságos helyre tesszük, és leürítjük az epruvettát.']]}
-];
-
-/* ===== SZAKSZÓTÁR: n: szó, c: csoport, f: fotó, a: angolul, s: szótő a szövegbeli felismeréshez, m: jelentés, v: [videó sorszáma, másodperc] ===== */
-var WORDS=[
-  {n:'Keverőmotor',c:'Gép',f:IMG.kevero,a:'mixer',s:['keverőmotor'],m:'Folyamatosan mozgatja a cefrét az üstben. Az ürítés végéig működik, így nem ülepszik le a cefre, és nem okoz dugulást.',v:[16,10]},
-  {n:'Nézőüveg',c:'Gép',f:IMG.oszlop,a:'sight glass',s:['nézőüveg'],m:'Kerek ablak az oszlopon. Ezen át látszik, feltelt-e a tányér, és egyenletesen buborékol-e.',v:[6,40]},
-  {n:'Acetaldehid',c:'Párlat',a:'acetaldehyde',s:['acetaldehid'],m:'Az előpárlat egyik jellemző összetevője. Az etil-acetáttal együtt ez okozza az előpárlat erős, szúrós szagát.',v:[8,27]},
-  {n:'Alkoholfok (v/v%)',c:'Mérés',a:'alcohol content, % by volume',s:['alkoholfok','v/v%'],m:'A párlat alkoholtartalma térfogatszázalékban. A 87 fokos párlat 87 térfogatszázalék alkoholt tartalmaz.',v:[11,71]},
-  {n:'Betápcsap',c:'Gép',a:'water-in tap',s:['betápcsap','betápv'],m:'Az a csap, amelyen át a hűtővíz a gépbe jut.',v:[3,27]},
-  {n:'Betöltőajtó',c:'Gép',a:'loading door',s:['betöltőajt'],m:'Az üst tetején lévő zárható nyílás ajtaja. Itt töltjük be a cefrét és a habzásgátlót.',v:[2,11]},
-  {n:'Biztonsági szelep',c:'Gép',a:'safety valve',s:['biztonsági szelep','biztonsági rugószelep'],m:'A vízköpeny túlnyomását engedi ki. A legnagyobb nyomást 0,5 barra korlátozza.',v:[5,12]},
-  {n:'Cefre',c:'Folyamat',a:'mash',s:['cefr','almacefr'],m:'A kierjedt gyümölcs, amelyből a pálinkát lepároljuk.',v:[2,39]},
-  {n:'Cefrehőmérő',c:'Mérés',a:'mash thermometer',s:['cefrehőmér'],m:'Az üstben lévő cefre hőmérsékletét mutatja. Hangjelzést is adhat, például 90 °C-nál.',v:[3,130]},
-  {n:'Deflegmátor',c:'Gép',f:IMG.deflegmator,a:'dephlegmator',s:['deflegmátor'],m:'Vízhűtéses hőcserélő az oszlop tetején. A gőz egy részét lecsapja, és visszafolyatja az oszlopba. A hűtővizével szabályozzuk a fejhőmérsékletet és a párlat töménységét.',v:[6,23]},
-  {n:'Előpárlat',c:'Párlat',a:'heads',s:['előpárlat'],m:'A lepárlás első, szúrós szagú része. Elválasztjuk, mert nem való a pálinkába.',v:[8,5]},
-  {n:'Epruvetta (papagájcsőr)',c:'Mérés',a:'distilling parrot',s:['epruvett'],m:'Edény a párlat kifolyójánál. A szeszfokoló ebben úszik, és folyamatosan mutatja a kifolyó párlat alkoholfokát.',v:[9,17]},
-  {n:'Etil-acetát',c:'Párlat',a:'ethyl acetate',s:['etil-acetát'],m:'Az előpárlat egyik jellemző összetevője, oldószerre, ragasztóra emlékeztető szaggal.',v:[8,27]},
-  {n:'Fejhőmérséklet, fejhőmérő',c:'Mérés',f:IMG.deflegmator,a:'dephlegmator temperature, thermometer',s:['fejhőmér'],m:'A gőz hőmérséklete az oszlop tetején, a deflegmátornál. A lepárlás legfontosabb irányítóértéke: a középpárlatnál 78-81 °C.',v:[13,16]},
-  {n:'Forráspont',c:'Folyamat',a:'boiling point',s:['forráspont'],m:'Az a hőmérséklet, amelyen a cefre forrni kezd. Minél több benne az alkohol, annál alacsonyabb.',v:[4,54]},
-  {n:'Habzásgátló',c:'Folyamat',a:'antifoaming agent',s:['habzásgátl'],m:'A cefréhez adott szer, amely megakadályozza a felhabzást és az odaégést.',v:[2,43]},
-  {n:'Háromjáratú csap (visszamosó csap)',c:'Gép',a:'three-way tap',s:['háromjáratú csap'],m:'Lepárláskor az epruvettába engedi a párlatot, a végén pedig ezen keresztül mossuk vissza a rendszert.',v:[16,32]},
-  {n:'Hattyúnyak',c:'Gép',a:'swan neck',s:['hattyúnyak'],m:'Az oszlop tetejét a véghűtővel összekötő ívelt cső.',v:[7,29]},
-  {n:'Katalizátor',c:'Gép',a:'catalysator',s:['katalizátor'],m:'Vörösréz gyűrűkkel töltött rész, amely nagy rézfelületet ad a gőznek.',v:[1,29]},
-  {n:'Középpárlat',c:'Párlat',a:'hearts',s:['középpárlat'],m:'A lepárlás hasznos, tiszta, gyümölcsaromás része. Ebből lesz a pálinka.',v:[9,6]},
-  {n:'Manométer',c:'Mérés',f:IMG.ust,a:'manometer',s:['manométer'],m:'Nyomásmérő. A vízköpeny nyomását mutatja barban.',v:[5,27]},
-  {n:'Potméter',c:'Gép',a:'potmeter',s:['potméter'],m:'Forgatógomb a vezérlőszekrényen. A 2 kW-os fűtési ágat szabályozza fokozatmentesen.',v:[4,31]},
-  {n:'Reflux',c:'Folyamat',a:'reflux',s:['reflux'],m:'A deflegmátorban lecsapódó és az oszlopba visszafolyó folyadék. Ettől lesz töményebb a párlat.',v:[6,120]},
-  {n:'Rotaméter',c:'Mérés',a:'rotameter',s:['rotaméter'],m:'Átfolyásmérő szeleppel. Azt mutatja, hány liter hűtővíz folyik át óránként (l/h). A bal oldali a véghűtőé, a jobb oldali a deflegmátoré.',v:[3,43]},
-  {n:'Slempe',c:'Folyamat',a:'mash waste',s:['slemp'],m:'A lepárlás után az üstben visszamaradó cefre, amelyből az alkohol nagy részét már kinyertük.',v:[16,10]},
-  {n:'Színszabályozó kar',c:'Gép',f:IMG.oszlop,a:'level control lever, handle of the plate',s:['színszabályozó'],m:'A tányérok oldalán lévő kar, amely a tányéron álló folyadék szintjét állítja. Felső állásban az oszlop maximálisan töményít, félállásban kisebb az ellenállása.',v:[10,5]},
-  {n:'Szárazpróba',c:'Párlat',a:'dry test',s:['szárazpróba'],m:'Az utópárlat felismerésének módja: a kiürített, megszáradt poharat szagoljuk meg.',v:[15,47]},
-  {n:'Szeszfokoló',c:'Mérés',a:'alcoholmeter',s:['szeszfokoló'],m:'Üvegből készült úszó mérőeszköz, amely a párlat alkoholfokát mutatja.',v:[9,17]},
-  {n:'Szitatányér (buboréktányér)',c:'Gép',f:IMG.oszlop,a:'sieve plate, bubble plate',s:['szitatányér','tányér'],m:'Lyukacsos lemez az oszlopban. A rajta álló folyadékon átbuborékol a gőz, és közben töményedik.',v:[6,57]},
-  {n:'Totál reflux',c:'Folyamat',a:'total reflux',s:['totál reflux'],m:'Az a szakasz, amikor minden gőz lecsapódik a deflegmátorban, és visszafolyik. Párlat ilyenkor még nem folyik.',v:[6,113]},
-  {n:'Utópárlat',c:'Párlat',a:'tails',s:['utópárlat'],m:'A lepárlás utolsó, savanyú, nehéz szagú része. Általában nem gyűjtjük.',v:[14,5]},
-  {n:'Üst',c:'Gép',f:IMG.ust,a:'kettle',s:['üst'],m:'A gép alsó, fűtött része, ebben forr a cefre. A Totemé duplafalú és vízköpenyes.',v:[1,17]},
-  {n:'Vákuumszelep',c:'Gép',a:'vacuum valve',s:['vákuumszelep'],m:'Levegőt enged be, amikor az üst lepárlás után hűl, így nem alakul ki vákuum.',v:[5,39]},
-  {n:'Véghűtő',c:'Gép',f:IMG.deflegmator,a:'end cooler',s:['véghűtő'],m:'A deflegmátor utáni hűtő. Itt csapódik le és hűl le a gőz, és innen folyik ki a párlat.',v:[12,6]},
-  {n:'Visszamosás',c:'Folyamat',a:'backwashing',s:['visszamos'],m:'Az oszlop átöblítése vízzel, a párlat útjával ellentétes irányban.',v:[16,32]},
-  {n:'Vízköpeny',c:'Gép',f:IMG.ust,a:'water jacket',s:['vízköpeny'],m:'Az üst két fala közötti, vízzel töltött tér. Egyenletesen melegíti a cefrét, így az nem ég le.',v:[3,10]}
-];
-
-/* ===== HIBAKERESŐ: c: szakasz, q: mit látsz, w: miért, t: teendők, v: [videó sorszáma, másodperc], f: figyelmeztetés ===== */
-var TROUBLES=[
-  {c:'Felfűtés',q:'Felhabzik a cefre, vagy odaég az üst falára',w:'Nincs vagy kevés a habzásgátló, vagy áll a keverő, és a cefre leülepszik.',t:['A habzásgátlót a cefre betöltése után, még a felfűtés előtt add hozzá.','A keverőmotor menjen végig, a felfűtéstől egészen az ürítés végéig.','90 °C-os cefrénél vedd vissza a fűtést 12 kW-ról 4 kW-ra.'],v:[2,43]},
-  {c:'Felfűtés',q:'Nő a nyomás a manométeren',w:'Felfűtés közben a vízköpenyben emelkedik a nyomás. A felső határ 0,5 bar, ezt a biztonsági rugószelep állítja be.',t:['A második biztonsági szelep elcsavarásával légtelenítsd az üstöt.','A forráspont közelében, 90 °C-os cefrénél csökkentsd a fűtést 4 kW-ra.'],f:'Ha a nyomás eléri a 0,5 bart, és nem csökken, kapcsold ki a fűtést, és hívd a Patina szakértőjét.',v:[5,27]},
-  {c:'Felfűtés',q:'Buborékol a vákuumszelep',w:'Por vagy más szennyeződés került a gumimembrán alá, ezért a szelep nem zár, és kiengedi a túlnyomást.',t:['Mosd át vízzel a vákuumszelepet.','Tölts rá egy kevés vizet, és figyeld, buborékol-e még.'],v:[5,39]},
-  {c:'Felfűtés',q:'Nem szólal meg a hangjelzés',w:'Nincs beállítva a felső riasztási küszöb a hőmérőn.',t:['Nyomd meg az AL SET gombot. A felső küszöb villogni kezd.','A cefrehőmérőt 90 °C-ra, a fejhőmérőt induláskor 35-40 °C-ra állítsd.','A középpárlat alatt a fejhőmérőt állítsd át 81 °C-ra.'],v:[3,115]},
-  {c:'Lepárlás',q:'Nem telnek fel, vagy nem buborékolnak egyenletesen a tányérok',w:'Kevés a visszafolyó folyadék az oszlopban, mert a deflegmátor nem csapja le az összes gőzt.',t:['Állítsd a deflegmátor hűtővizét 160 l/h fölé.','A színszabályozó karok álljanak felfelé.','Várd meg, amíg mindhárom tányér egyenletesen buborékol. A fejhőmérséklet közben maradjon 70 °C alatt.'],v:[6,23]},
-  {c:'Lepárlás',q:'Lelassult vagy megállt a párlat kifolyása',w:'Túl sok víz megy a deflegmátorba. 78 °C alatti fejhőmérsékletnél a gőz már nem jut át rajta.',t:['Nézd meg a fejhőmérőt.','Vedd vissza kicsit a deflegmátor vizét a jobb oldali rotaméteren.','Várd meg, amíg a fejhőmérséklet visszaáll 78-81 °C közé.'],v:[13,102]},
-  {c:'Lepárlás',q:'81 °C fölé megy a fejhőmérséklet',w:'Kevés a deflegmátor hűtővize. 84-85 °C közelében már utópárlat is juthat a középpárlatba.',t:['Nyisd meg jobban a rotamétert rövid időre, amíg a hőmérséklet visszaesik.','Utána állítsd kicsit magasabbra, mint előtte volt. Például 40 l/h helyett 50 l/h-ra.'],v:[13,74]},
-  {c:'Lepárlás',q:'A végén már sok vízzel sem tartható a 80-81 °C',w:'Fogy az alkohol a cefréből, a gép egyre nehezebben tudja töményen kinyerni.',t:['Emeld tovább a deflegmátor vizét, a végén kb. 80 l/h is kellhet.','Figyeld a cefrehőmérőt. 99,5 °C-nál fejezd be a középpárlat gyűjtését.'],v:[11,208]},
-  {c:'Lepárlás',q:'Szúrós, ragasztóra emlékeztető a párlat szaga',w:'Még előpárlat folyik. A szagot főleg az acetaldehid és az etil-acetát okozza.',t:['Gyűjtsd tovább külön, 1 deciliterenként számozott tégelyekbe.','Szagold folyamatosan. Kóstolni nem szükséges.','Akkor válts középpárlatra, amikor a szúrós jelleg eltűnt.'],v:[8,14]},
-  {c:'Lepárlás',q:'Savanyú, kellemetlen szag jelenik meg',w:'Megkezdődött az utópárlat.',t:['Végezz szárazpróbát: öntsd ki a poharat, várd meg, amíg megszárad, és szagold meg.','Ha savanyú a száraz pohár, fejezd be a középpárlat gyűjtését.','Ellenőrizd, hogy a fejhőmérséklet nem ment-e 81 °C fölé.'],v:[15,47]},
-  {c:'Lepárlás',q:'Meleg a kifolyó párlat',w:'Kevés hűtővíz megy a véghűtőbe. A párlat 25 °C alatt jó, legfeljebb 30 °C lehet.',t:['Növeld a véghűtő vizét a bal oldali rotaméteren.','Nézd meg a kilépő vizet is. Legfeljebb 60 °C-os lehet.'],v:[12,60]},
-  {c:'Lepárlás',q:'Tömény a párlat, de kevés benne az aroma',w:'A középpárlat elején túl nagy az oszlop ellenállása, ezért az aromás gőz nehezebben jut át.',t:['Kapcsolj ki egy oszlopszintet, vagy állíts két színszabályozó kart félállásba.','A középpárlat felénél tedd vissza a karokat felső állásba.'],v:[10,19]},
-  {c:'Ürítés és mosás',q:'Eldugult a kifolyócsap ürítés közben',w:'Leülepedett a cefre, vagy túl sokszor lett elzárva és megnyitva a csap.',t:['A keverőmotor végig működjön ürítés közben.','Az ürítő-öblítő csappal hígítsd a cefrét.','Legközelebb kösd a kifolyót közvetlenül a lefolyóba, így nem kell elzárni.'],f:'A gép és a cefre még forró lehet. Vödörbe csak kb. 50 °C-ra hűlt cefrét üríts.',v:[17,34]},
-  {c:'Ürítés és mosás',q:'Víz folyik a párlatkifolyó csövön mosás után',w:'Ez nem hiba. A háromjáratú csap visszafordítása után a véghűtőben maradt mosóvíz itt távozik.',t:['Várd meg, amíg kifolyik a víz.','Hagyd a csapot függőleges állásban, és tedd vissza a gyűjtőcsövet az epruvettához.'],v:[16,61]}
-];
-
-/* ===== ELLENŐRZŐLISTA: n: szakasz, l: lépések [szöveg, videó sorszáma, másodperc, figyelmeztetés-e] ===== */
-var CHECKS=[
-  {n:'Betöltés',l:[
-    ['Betöltőajtó levéve, tölcsér a helyén',2,11],
-    ['Cefre betöltve (a 100 literes üstbe legfeljebb 80 liter)',1,101],
-    ['Tölcsér levéve, habzásgátló hozzáadva',2,39],
-    ['Betöltőajtó visszahelyezve',2,52]]},
-  {n:'Előkészítés',l:[
-    ['Vízköpeny feltöltve maximumra (kb. 10 cm)',3,10],
-    ['Biztonsági szelep elzárva, vákuumszelep átmosva',3,15],
-    ['Betápvíz csatlakoztatva, betápcsap nyitva',3,27],
-    ['Véghűtő feltöltve: megjelent a víz a kifolyócsövön',3,43],
-    ['Deflegmátor feltöltve, majd elzárva',3,61],
-    ['Számozott előpárlatgyűjtő tégelyek kikészítve',3,79],
-    ['Háromjáratú csap karja felfelé áll',3,85],
-    ['Epruvetta a kifolyócső alatt, a csapja nyitva',3,102],
-    ['Hangjelzés beállítva: cefre 90 °C, fej 35-40 °C',3,115]]},
-  {n:'Felfűtés',l:[
-    ['Főkapcsoló bekapcsolva, biztonsági reset megnyomva',4,5],
-    ['Keverőmotor elindítva',4,13],
-    ['Fűtés bekapcsolva (12 kW), potméter 100%-on',4,22],
-    ['Nyomás ellenőrizve: legfeljebb 0,5 bar',5,5,1],
-    ['90 °C-os cefrénél fűtés visszavéve 4 kW-ra',4,86]]},
-  {n:'Előpárlat',l:[
-    ['Deflegmátor vize 160 l/h fölött, fejhőmérséklet 70 °C alatt',6,23],
-    ['Színszabályozó karok felfelé állnak',6,85],
-    ['Mindhárom tányér egyenletesen buborékol',6,57],
-    ['Véghűtő vize 40-60 l/h',6,135],
-    ['Deflegmátor vize visszavéve 40-50 l/h-ra, indul az előpárlat',7,14],
-    ['Előpárlat deciliterenként, külön tégelyekbe gyűjtve',7,59],
-    ['Szagpróba: eltűnt a szúrós jelleg',9,6]]},
-  {n:'Középpárlat',l:[
-    ['Epruvetta csapja elzárva, szeszfokoló a helyén',9,17],
-    ['Előpárlatos tégelyek elvéve, gyűjtőedény a kifolyó alatt',9,29],
-    ['Színszabályozó karok félállásban',10,19],
-    ['Fejhőmérő hangjelzése 81 °C-ra állítva',13,60],
-    ['Fejhőmérséklet 78-81 °C között',13,16],
-    ['Kifolyó párlat 25 °C alatt',12,60],
-    ['A középpárlat felénél karok vissza felső állásba',11,133],
-    ['99,5 °C-os cefrénél középpárlat befejezve',11,255]]},
-  {n:'Befejezés',l:[
-    ['Fűtőszálak kikapcsolva, a keverő még megy',16,5],
-    ['Rotaméterek és betápcsap elzárva',16,26],
-    ['Betöltőajtó meglazítva, oszlop visszamosva',16,32],
-    ['Mosóvíz lefolyt, háromjáratú csap függőleges állásban',16,77]]},
-  {n:'Ürítés és tisztítás',l:[
-    ['Forrázásveszély: ajtó levéve, cefre visszahűtve',17,5,1],
-    ['Szeszfokoló biztonságos helyen, epruvetta leürítve',17,81],
-    ['Slempe leürítve a lefolyóba (vödörbe csak kb. 50 °C-osan)',17,34],
-    ['Keverőmotor kikapcsolva, főkapcsoló alapállásban',17,110],
-    ['Üst kitisztítva',17,113]]}
-];
-
 /* =====================================================================
-   MŰKÖDÉS: innen lefelé szöveget nem kell javítani
+   MŰKÖDÉS
+   A tananyag és a román feliratok az academy-ro.js és az academy-hu.js fájlban vannak.
+   A felület magyar feliratai itt, a _t('...') részekben. Ha egyet átírsz, az academy-ro.js bal oldalán is írd át,
+   különben románul is a magyar szöveg látszik.
    ===================================================================== */
 (function(){
+  var A=window.Academy;
+  if(!A){document.getElementById('view').innerHTML='<div class="in"><p style="color:#fff">Conținutul nu poate fi încărcat acum. Verifică legătura la internet și reîncarcă pagina.</p><p style="margin-top:12px">A tananyag most nem tölthető be. Ellenőrizd az internetkapcsolatot, és frissítsd az oldalt.</p></div>';return;}
+  var LESSONS=A.LESSONS,WORDS=A.WORDS,TROUBLES=A.TROUBLES,CHECKS=A.CHECKS,LOC=A.hely;
+  /* felirat az aktuális nyelven; {0}, {1}: behelyettesített értékek */
+  function _t(k){
+    var v=A.UI&&A.UI[k],x=[].slice.call(arguments,1);
+    if(typeof v==='function')return v.apply(null,x);
+    return (v===undefined?k:v).replace(/\{(\d)\}/g,function(m,i){return x[i];});
+  }
   var PHONE='+36 30 700 5340',MAIL='palinkafozo@palinkafozo.hu';
   var view=document.getElementById('view'),pop=document.getElementById('pop');
   var PARTS=20,DONE=90,KEY='patina-academy',uid=0;
@@ -969,7 +664,7 @@ var CHECKS=[
     });
     return e;
   }
-  function nb(t){return String(t).replace(/(\d) (°C|l\/h|bar|kW|v\/v%|liter|cm|fok|perc|db|dl|l(?![a-záéíóöőúüű])|\/)/g,'$1\u00a0$2').replace(/\/ (\d)/g,'/\u00a0$1').replace(/(°C|kW|l\/h|bar|%)-/g,'$1-\u2060');}
+  function nb(t){return String(t).replace(/(\d) (°C|l\/h|bar|kW|v\/v%|liter|cm|fok|perc|db|dl|l(?![a-záéíóöőúüűăâîșț])|litri|decilitr|minute|buc|\/)/g,'$1\u00a0$2').replace(/(\d) de (litri|minute)/g,'$1\u00a0de\u00a0$2').replace(/% vol/g,'%\u00a0vol').replace(/\/ (\d)/g,'/\u00a0$1').replace(/(°C|kW|l\/h|bar|%)-/g,'$1-\u2060');}
   /* törlés két kattintással: iframe-ben a felugró kérdést a böngésző letilthatja */
   function sure(b,ask,fn){
     var t=b.textContent,on=false,k;
@@ -981,7 +676,7 @@ var CHECKS=[
     return b;
   }
   function mmss(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
-  function fmt(n,d){return n.toLocaleString('hu-HU',{maximumFractionDigits:d===undefined?1:d,minimumFractionDigits:0});}
+  function fmt(n,d){return n.toLocaleString(LOC,{maximumFractionDigits:d===undefined?1:d,minimumFractionDigits:0});}
   function num(v){v=String(v).trim().replace(/\s/g,'').replace(',','.');return /^\d*\.?\d+$/.test(v)?parseFloat(v):NaN;}
   function ico(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';}
   var WARN=ico('<path d="M12 3.5 22 20.5H2z"/><path d="M12 10v4.5M12 17.6v.1"/>');
@@ -1024,7 +719,7 @@ var CHECKS=[
   function note(ok){
     var e=document.getElementById('sync');
     e.hidden=!SY.on;e.className='sync'+(ok?'':' off');
-    e.textContent=ok?'Haladásod a fiókodba mentve':'Most nem érhető el a fiókod. A haladásod ebben a böngészőben megmarad, és később elmentjük.';
+    e.textContent=ok?_t('Haladásod a fiókodba mentve'):_t('Most nem érhető el a fiókod. A haladásod ebben a böngészőben megmarad, és később elmentjük.');
   }
   /* két eszköz állapotának összefésülése: ami bármelyiken kész, az kész marad */
   function merge(a,b){
@@ -1077,7 +772,7 @@ var CHECKS=[
     if(m.pa==='fail'){note(false);plan(30);}
   });
   document.addEventListener('visibilitychange',function(){if(document.hidden)push();});
-  function sample(){LESSONS.forEach(function(L){data.v[L.id]={s:'1'.repeat(PARTS),t:0};data.q[L.id]=L.k.map(function(){return 1;});});data.name='Minta Név';}
+  function sample(){LESSONS.forEach(function(L){data.v[L.id]={s:'1'.repeat(PARTS),t:0};data.q[L.id]=L.k.map(function(){return 1;});});data.name=_t('Minta Név');}
 
   /* ---------- haladás ---------- */
   function rec(id){return data.v[id]||(data.v[id]={s:'0'.repeat(PARTS),t:0});}
@@ -1105,8 +800,9 @@ var CHECKS=[
   }
 
   /* ---------- szakszavak a szövegben ---------- */
-  var AZ='a-záéíóöőúüűA-ZÁÉÍÓÖŐÚÜŰ',stems=[];
-  WORDS.sort(function(a,b){return a.n.localeCompare(b.n,'hu');});
+  var AZ='a-záéíóöőúüűăâîșțA-ZÁÉÍÓÖŐÚÜŰĂÂÎȘȚ',stems=[];
+  WORDS.forEach(function(w,i){w.i=i;if(w.f)w.f=IMG[w.f];});
+  WORDS.sort(function(a,b){return a.n.localeCompare(b.n,LANG);});
   WORDS.forEach(function(w){w.s.forEach(function(s){stems.push([s,w]);});});
   stems.sort(function(a,b){return b[0].length-a[0].length;});
   var STEM=new RegExp('(^|[^'+AZ+'])('+stems.map(function(s){return s[0];}).join('|')+')['+AZ+']*','gi');
@@ -1127,7 +823,7 @@ var CHECKS=[
   }
   function clip(v){var L=LESSONS[v[0]-1];return h('button',{class:'jump',on:{click:function(){hidePop();openAt(v[0]-1,v[1]);}}},L.t+' ('+mmss(v[1])+')');}
   function showPop(b,w){
-    pop.replaceChildren(h('b',{},w.n),h('p',{},w.m),h('div',{},clip(w.v),h('a',{class:'link',href:'#/szotar/'+encodeURIComponent(w.n)},'Megnyitás a szakszótárban')));
+    pop.replaceChildren(h('b',{},w.n),h('p',{},w.m),h('div',{},clip(w.v),h('a',{class:'link',href:'#/szotar/'+(w.i+1)},_t('Megnyitás a szakszótárban'))));
     pop.hidden=false;
     var r=b.getBoundingClientRect();
     pop.style.left=Math.max(12,Math.min(r.left,document.documentElement.clientWidth-pop.offsetWidth-12))+scrollX+'px';
@@ -1143,28 +839,28 @@ var CHECKS=[
     var s=stat(),i=lastIx(),begun=!!data.last,ck=checkStat();
     var hero=h('section',{class:'hero'},h('div',{},
       h('h1',{},'Patina Academy'),
-      h('p',{},'Tanuld meg a lepárlást a saját gépeden, az első betöltéstől a tisztításig.'),
-      begun?h('div',{class:'now'},glass(56,pct(LESSONS[i].id)),h('div',{},h('span',{},'Itt tartasz'),h('b',{},LESSONS[i].t))):null,
-      h('a',{class:'btn',href:'#/totem/'+(i+1)},begun?'Folytatom':'Kezdem a Totem kurzust')));
+      h('p',{},_t('Tanuld meg a lepárlást a saját gépeden, az első betöltéstől a tisztításig.')),
+      begun?h('div',{class:'now'},glass(56,pct(LESSONS[i].id)),h('div',{},h('span',{},_t('Itt tartasz')),h('b',{},LESSONS[i].t))):null,
+      h('a',{class:'btn',href:'#/totem/'+(i+1)},begun?_t('Folytatom'):_t('Kezdem a Totem kurzust'))));
     var card=h('article',{class:'course'},
-      h('img',{src:IMG.totem,alt:'Totem 100 literes lepárlógép'}),
-      h('div',{},h('h3',{},'Totem lepárlás'),h('p',{class:'meta'},'10 fejezet, 17 videó, 30 perc, 44 kvízkérdés'),
-        h('p',{class:'txt'},'Egy teljes lepárlás lépésről lépésre a 100 literes, oszlopos Totemen. Minden részhez összefoglaló, fontos értékek és rövid kvíz tartozik.'),
-        h('div',{class:'glasses',role:'img','aria-label':'Kész fejezetek: '+CHAP.filter(function(c){return weigh(c.i)>=100;}).length+' / '+CHAP.length},CHAP.map(function(c){return glass(40,weigh(c.i),c.t+': '+Math.floor(weigh(c.i))+'%');})),
-        h('a',{class:'btn',href:'#/totem/'+(i+1)},begun?'Folytatom a kurzust':'Megnyitom a kurzust')),
-      h('p',{class:'pct num'},s.p+'%',h('small',{},s.v+' / '+LESSONS.length+' videó')));
-    var soon=h('div',{class:'soon'},[['Trias',IMG.trias],['Tulip',IMG.tulip]].map(function(x){return h('div',{},h('img',{src:x[1],alt:'',loading:'lazy'}),h('div',{style:'display:block;padding:0;border:0'},h('h3',{},x[0]+' lepárlás'),h('p',{},'Hamarosan')));}));
-    var T=[['cefremester','Cefremester','Válaszolj pár kérdésre, és személyre szabott útmutatót kapsz a gyümölcsödhöz, az aprítástól a kierjedésig.',mash.state()],
-      ['szotar','Szakszótár','Deflegmátor, reflux, slempe: minden fontos szó érthetően, videórészlettel.',WORDS.length+' szó'],
-      ['hibakereso','Hibakereső','Válaszd ki, mit tapasztalsz a gépen, és megmutatjuk, mit tegyél.',TROUBLES.length+' helyzet'],
-      ['ellenorzolista','Ellenőrzőlista','Főzés közben, telefonról. Pipáld ki a lépéseket a betöltéstől a tisztításig.',ck.d?ck.d+' / '+ck.a+' lépés kész':ck.a+' lépés'],
-      ['kalkulatorok','Kalkulátorok','Hígítás, várható párlat, várható alkohol a cukorfokból.','3 kalkulátor'],
-      ['naplo','Főzési napló','Írd fel a főzéseidet, és hasonlítsd össze az eredményeket.',data.log.length?data.log.length+' főzés':'Még nincs bejegyzés'],
-      ['oklevel','Oklevél','Névre szóló oklevél, ha minden részt megnéztél, és kész az összes kvíz.',s.v===LESSONS.length&&s.q===s.qa?'Elkészült':'Még '+(LESSONS.length-s.v)+' videó és '+(s.qa-s.q)+' kérdés']];
+      h('img',{src:IMG.totem,alt:_t('Totem 100 literes lepárlógép')}),
+      h('div',{},h('h3',{},_t('Totem lepárlás')),h('p',{class:'meta'},_t('10 fejezet, 17 videó, 30 perc, 44 kvízkérdés')),
+        h('p',{class:'txt'},_t('Egy teljes lepárlás lépésről lépésre a 100 literes, oszlopos Totemen. Minden részhez összefoglaló, fontos értékek és rövid kvíz tartozik.')),
+        h('div',{class:'glasses',role:'img','aria-label':_t('Kész fejezetek: {0} / {1}',CHAP.filter(function(c){return weigh(c.i)>=100;}).length,CHAP.length)},CHAP.map(function(c){return glass(40,weigh(c.i),c.t+': '+Math.floor(weigh(c.i))+'%');})),
+        h('a',{class:'btn',href:'#/totem/'+(i+1)},begun?_t('Folytatom a kurzust'):_t('Megnyitom a kurzust'))),
+      h('p',{class:'pct num'},s.p+'%',h('small',{},_t('{0} / {1} videó',s.v,LESSONS.length))));
+    var soon=h('div',{class:'soon'},[['Trias',IMG.trias],['Tulip',IMG.tulip]].map(function(x){return h('div',{},h('img',{src:x[1],alt:'',loading:'lazy'}),h('div',{style:'display:block;padding:0;border:0'},h('h3',{},_t('{0} lepárlás',x[0])),h('p',{},_t('Hamarosan'))));}));
+    var T=[['cefremester',_t('Cefremester'),_t('Válaszolj pár kérdésre, és személyre szabott útmutatót kapsz a gyümölcsödhöz, az aprítástól a kierjedésig.'),mash.state()],
+      ['szotar',_t('Szakszótár'),_t('Deflegmátor, reflux, slempe: minden fontos szó érthetően, videórészlettel.'),_t('{0} szó',WORDS.length)],
+      ['hibakereso',_t('Hibakereső'),_t('Válaszd ki, mit tapasztalsz a gépen, és megmutatjuk, mit tegyél.'),_t('{0} helyzet',TROUBLES.length)],
+      ['ellenorzolista',_t('Ellenőrzőlista'),_t('Főzés közben, telefonról. Pipáld ki a lépéseket a betöltéstől a tisztításig.'),ck.d?_t('{0} / {1} lépés kész',ck.d,ck.a):_t('{0} lépés',ck.a)],
+      ['kalkulatorok',_t('Kalkulátorok'),_t('Hígítás, várható párlat, várható alkohol a cukorfokból.'),_t('3 kalkulátor')],
+      ['naplo',_t('Főzési napló'),_t('Írd fel a főzéseidet, és hasonlítsd össze az eredményeket.'),data.log.length?_t('{0} főzés',data.log.length):_t('Még nincs bejegyzés')],
+      ['oklevel',_t('Oklevél'),_t('Névre szóló oklevél, ha minden részt megnéztél, és kész az összes kvíz.'),s.v===LESSONS.length&&s.q===s.qa?_t('Elkészült'):_t('Még {0} videó és {1} kérdés',LESSONS.length-s.v,s.qa-s.q)]];
     var tools=h('div',{class:'tools'},T.map(function(t){return h('a',{class:'tool',href:'#/'+t[0]},h('span',{class:'ic',html:ico(NAV.find(function(n){return n&&n[0]===t[0];})[2])}),h('div',{},h('h3',{},t[1]),h('p',{},t[2]),h('p',{class:'st'},t[3])));}));
-    view.replaceChildren(hero,h('div',{class:'in home'},h('h2',{class:'h2'},'Kurzusok'),card,soon,
-      h('section',{class:'sec'},h('h2',{class:'h2'},'Eszközök a főzéshez'),tools),
-      h('p',{class:'later'},h('b',{},'Később érkezik: '),'élő kurzusok, tudástár, gépkönyvek.')));
+    view.replaceChildren(hero,h('div',{class:'in home'},h('h2',{class:'h2'},_t('Kurzusok')),card,soon,
+      h('section',{class:'sec'},h('h2',{class:'h2'},_t('Eszközök a főzéshez')),tools),
+      h('p',{class:'later'},h('b',{},_t('Később érkezik: ')),_t('élő kurzusok, tudástár, gépkönyvek.'))));
   }
 
   /* =========================== KURZUS =========================== */
@@ -1182,11 +878,11 @@ var CHECKS=[
     C.st=h('p');C.pc=h('p',{class:'pct num'});C.bar=h('span');
     C.player=h('div',{class:'player'});
     C.t=h('h2',{'aria-live':'polite'});C.l=h('p',{class:'desc'});
-    C.prev=h('a',{class:'btn ghost'},'Előző');C.next=h('a',{class:'btn'},'Következő');
+    C.prev=h('a',{class:'btn ghost'},_t('Előző'));C.next=h('a',{class:'btn'},_t('Következő'));
     C.pane=h('div',{class:'pane'});
     C.qn=h('small');C.nn=h('small');
     C.tabs={};
-    var tabs=h('div',{class:'tabs'},[['list','Részek'],['sum','Összefoglaló'],['quiz','Kvíz',C.qn],['note','Jegyzetek',C.nn]].map(function(t){
+    var tabs=h('div',{class:'tabs'},[['list',_t('Részek')],['sum',_t('Összefoglaló')],['quiz',_t('Kvíz'),C.qn],['note',_t('Jegyzetek'),C.nn]].map(function(t){
       return C.tabs[t[0]]=h('button',{class:t[0]==='list'?'only-m':null,on:{click:function(){tab(t[0]);}}},t[1],t[2]);
     }));
     C.list=h('ol',{class:'col'},CHAP.map(function(c){
@@ -1198,7 +894,7 @@ var CHECKS=[
     }));
     C.tab=matchMedia('(max-width:1023px)').matches?'list':'sum';
     view.replaceChildren(h('div',{class:'in',style:'padding-top:32px'},
-      h('header',{class:'chead'},h('div',{},h('h1',{},'Totem lepárlás'),C.st),C.pc),h('div',{class:'bar'},C.bar),
+      h('header',{class:'chead'},h('div',{},h('h1',{},_t('Totem lepárlás')),C.st),C.pc),h('div',{class:'bar'},C.bar),
       h('div',{class:'cgrid'},
         h('div',{},C.player,h('div',{class:'lesson'},h('div',{},C.t),h('div',{class:'step'},C.prev,C.next)),C.l,tabs,C.pane),
         C.list)));
@@ -1206,13 +902,13 @@ var CHECKS=[
   function paint(){
     if(!C)return;
     var s=stat();
-    C.st.textContent=nb(s.v+' / '+LESSONS.length+' videó megnézve, '+s.q+' / '+s.qa+' kvízkérdés kész');
+    C.st.textContent=nb(_t('{0} / {1} videó megnézve, {2} / {3} kvízkérdés kész',s.v,LESSONS.length,s.q,s.qa));
     C.pc.textContent=s.p+'%';C.bar.style.width=s.p+'%';
     LESSONS.forEach(function(L,i){
       var g=C.gl[i];
       g[0].set(g[1]?weigh(g[1].i):pct(L.id));
       C.rows[i].classList.toggle('on',i===now);
-      C.rows[i].title=Math.floor(pct(L.id))+'% megnézve, kvíz: '+solved(i)+' / '+L.k.length;
+      C.rows[i].title=_t('{0}% megnézve, kvíz: {1} / {2}',Math.floor(pct(L.id)),solved(i),L.k.length);
       if(i===now)C.rows[i].setAttribute('aria-current','true');else C.rows[i].removeAttribute('aria-current');
     });
     C.qn.textContent=solved(now)+'/'+LESSONS[now].k.length;
@@ -1225,7 +921,7 @@ var CHECKS=[
     C.prev.href='#/totem/'+i;C.next.href='#/totem/'+(i+2);
     C.prev.style.display=i?'':'none';C.next.style.display=i<LESSONS.length-1?'':'none';
     C.player.classList.remove('fin');
-    C.player.replaceChildren(h('button',{class:'poster','aria-label':'Videó lejátszása: '+L.t,on:{click:function(){play(i);}}},
+    C.player.replaceChildren(h('button',{class:'poster','aria-label':_t('Videó lejátszása: {0}',L.t),on:{click:function(){play(i);}}},
       h('img',{src:'https://i.ytimg.com/vi/'+L.id+'/maxresdefault.jpg',alt:''}),h('i',{html:'<svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>'})));
     data.last=L.id;save();
     tab(C.tab);paint();
@@ -1239,23 +935,23 @@ var CHECKS=[
     C.pane.replaceChildren();
     if(k==='sum')drawSum();if(k==='quiz')drawQuiz();if(k==='note')drawNotes();
   }
-  function here(s){return h('button',{class:'jump','aria-label':'Ugrás ide: '+mmss(s),on:{click:function(){seek(now,s);}}},mmss(s));}
+  function here(s){return h('button',{class:'jump','aria-label':_t('Ugrás ide: {0}',mmss(s)),on:{click:function(){seek(now,s);}}},mmss(s));}
 
   function drawSum(){
     var L=LESSONS[now],used=[];
     C.pane.append(h('ul',{class:'sum'},L.o.map(function(o){return h('li',{},here(o[0]),marked(o[1],used));})));
-    if(L.e.length)C.pane.append(h('h3',{class:'h4'},'Fontos értékek'),h('dl',{class:'vals'},L.e.map(function(v){return h('div',{},h('dt',{},v[0]),h('dd',{},v[1]));})));
+    if(L.e.length)C.pane.append(h('h3',{class:'h4'},_t('Fontos értékek')),h('dl',{class:'vals'},L.e.map(function(v){return h('div',{},h('dt',{},v[0]),h('dd',{},v[1]));})));
     if(L.x)C.pane.append(h('h3',{class:'h4'},L.x.t),h('div',{class:'scroll'},h('table',{},h('thead',{},h('tr',{},L.x.h.map(function(c){return h('th',{scope:'col'},c);}))),h('tbody',{},L.x.b.map(function(r){return h('tr',{},r.map(function(c,n){return h(n?'td':'th',n?{}:{scope:'row'},c);}));})))));
   }
 
   /* a helyes válasz az adatokban az első, itt állandó sorrendben keveredik */
   function drawQuiz(){
-    var i=now,L=LESSONS[i],a=data.q[L.id]||[],again=h('button',{class:'link',on:{click:function(){delete data.q[L.id];save();tab('quiz');paint();}}},'Kvíz újrakezdése');
+    var i=now,L=LESSONS[i],a=data.q[L.id]||[],again=h('button',{class:'link',on:{click:function(){delete data.q[L.id];save();tab('quiz');paint();}}},_t('Kvíz újrakezdése'));
     L.k.forEach(function(k,n){
       var fb=h('div',{class:'fb','aria-live':'polite'}),opts=[],turn=(i*2+n)%3;
       function right(){
         opts.forEach(function(o){o.disabled=true;o.classList.remove('bad');o.classList.toggle('ok',o.good);});
-        fb.replaceChildren(h('p',{},h('strong',{},'Helyes. '),k[3]));
+        fb.replaceChildren(h('p',{},h('strong',{},_t('Helyes. ')),k[3]));
       }
       [0,1,2].forEach(function(x){
         var src=(x+turn)%3,o=h('button',{class:'opt'},k[1][src]);
@@ -1263,7 +959,7 @@ var CHECKS=[
         o.addEventListener('click',function(){
           if(o.good){a[n]=1;data.q[L.id]=a;save();right();paint();again.hidden=false;return;}
           o.classList.add('bad');o.disabled=true;
-          fb.replaceChildren(h('p',{},h('strong',{},'Ez nem jó. '),'Nézd meg újra ezt a részt, aztán próbáld meg még egyszer.'),h('button',{class:'jump',on:{click:function(){seek(i,k[2]);}}},'Megnézem: '+mmss(k[2])));
+          fb.replaceChildren(h('p',{},h('strong',{},_t('Ez nem jó. ')),_t('Nézd meg újra ezt a részt, aztán próbáld meg még egyszer.')),h('button',{class:'jump',on:{click:function(){seek(i,k[2]);}}},_t('Megnézem: {0}',mmss(k[2]))));
         });
         opts.push(o);
       });
@@ -1275,7 +971,7 @@ var CHECKS=[
   }
 
   function drawNotes(){
-    var L=LESSONS[now],list=data.n[L.id]||[],tx=h('textarea',{'aria-label':'Új jegyzet',placeholder:'Írd ide, mit szeretnél megjegyezni ebből a részből'});
+    var L=LESSONS[now],list=data.n[L.id]||[],tx=h('textarea',{'aria-label':_t('Új jegyzet'),placeholder:_t('Írd ide, mit szeretnél megjegyezni ebből a részből')});
     function add(){
       var v=tx.value.trim();if(!v){tx.focus();return;}
       var t=0;try{t=Math.floor(player.getCurrentTime())||0;}catch(e){}
@@ -1283,9 +979,9 @@ var CHECKS=[
       data.n[L.id].sort(function(a,b){return a.t-b.t;});
       save();tab('note');paint();
     }
-    C.pane.append(h('div',{class:'noteform'},tx,h('button',{class:'btn',on:{click:add}},'Jegyzet mentése')));
-    if(!list.length){C.pane.append(h('p',{class:'empty',style:'margin-top:24px'},'A jegyzet ahhoz a pillanathoz kapcsolódik, ahol a videó éppen tart. Később egy kattintással visszaugorhatsz oda.'));return;}
-    C.pane.append(h('ul',{class:'notes'},list.map(function(n,x){return h('li',{},here(n.t),h('p',{text:n.s}),sure(h('button',{class:'del'},'Törlés'),'Biztosan?',function(){list.splice(x,1);if(!list.length)delete data.n[L.id];save();tab('note');paint();}));})));
+    C.pane.append(h('div',{class:'noteform'},tx,h('button',{class:'btn',on:{click:add}},_t('Jegyzet mentése'))));
+    if(!list.length){C.pane.append(h('p',{class:'empty',style:'margin-top:24px'},_t('A jegyzet ahhoz a pillanathoz kapcsolódik, ahol a videó éppen tart. Később egy kattintással visszaugorhatsz oda.')));return;}
+    C.pane.append(h('ul',{class:'notes'},list.map(function(n,x){return h('li',{},here(n.t),h('p',{text:n.s}),sure(h('button',{class:'del'},_t('Törlés')),_t('Biztosan?'),function(){list.splice(x,1);if(!list.length)delete data.n[L.id];save();tab('note');paint();}));})));
   }
 
   /* ---------- lejátszó és mérés ---------- */
@@ -1299,7 +995,7 @@ var CHECKS=[
     var L=LESSONS[i],from=data.v[L.id]?data.v[L.id].t:0,start=0,since=Date.now();
     stop();
     if(at!==undefined&&at!==null)start=at;else if(from>3&&from<L.d-5)start=from;
-    var u=new URL('https://www.youtube-nocookie.com/embed/'+L.id),p={autoplay:1,rel:0,playsinline:1,hl:'hu',enablejsapi:1,origin:location.origin};
+    var u=new URL('https://www.youtube-nocookie.com/embed/'+L.id),p={autoplay:1,rel:0,playsinline:1,hl:LANG,enablejsapi:1,origin:location.origin};
     if(start)p.start=start;
     Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k]);});
     var f=h('iframe',{title:L.t,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowfullscreen:true,referrerpolicy:'strict-origin-when-cross-origin',src:u.href});
@@ -1335,11 +1031,11 @@ var CHECKS=[
     stop();
     var L=LESSONS[i],left=L.k.length-solved(i),nx=LESSONS[i+1];
     C.player.classList.add('fin');
-    C.player.replaceChildren(h('div',{class:'done'},glass(76,pct(L.id)),h('h3',{},pct(L.id)===100?'Megnézted ezt a részt':'A videó végére értél'),
-      h('p',{},nx?'Következik: '+nx.t:'Ez volt a kurzus utolsó része.'),
-      h('div',{},left?h('button',{class:'btn ghost',on:{click:function(){tab('quiz');C.pane.scrollIntoView({behavior:'smooth',block:'center'});}}},'Kitöltöm a kvízt'):null,
-        nx?h('button',{class:'btn',on:{click:function(){want=-1;location.hash='#/totem/'+(i+2);}}},'Következő rész'):h('a',{class:'btn',href:'#/oklevel'},'Oklevél'),
-        h('button',{class:'link',on:{click:function(){play(i,0);}}},'Újranézem'))));
+    C.player.replaceChildren(h('div',{class:'done'},glass(76,pct(L.id)),h('h3',{},pct(L.id)===100?_t('Megnézted ezt a részt'):_t('A videó végére értél')),
+      h('p',{},nx?_t('Következik: {0}',nx.t):_t('Ez volt a kurzus utolsó része.')),
+      h('div',{},left?h('button',{class:'btn ghost',on:{click:function(){tab('quiz');C.pane.scrollIntoView({behavior:'smooth',block:'center'});}}},_t('Kitöltöm a kvízt')):null,
+        nx?h('button',{class:'btn',on:{click:function(){want=-1;location.hash='#/totem/'+(i+2);}}},_t('Következő rész')):h('a',{class:'btn',href:'#/oklevel'},_t('Oklevél')),
+        h('button',{class:'link',on:{click:function(){play(i,0);}}},_t('Újranézem')))));
   }
 
   /* =========================== SZAKSZÓTÁR =========================== */
@@ -1349,16 +1045,17 @@ var CHECKS=[
     list.forEach(function(c){box.append(b[c]=h('button',{class:c===cur?'on':null,'aria-pressed':c===cur,on:{click:function(){Object.keys(b).forEach(function(k){b[k].classList.toggle('on',k===c);b[k].setAttribute('aria-pressed',k===c);});fn(c);}}},c));});
     return box;
   }
-  function words(sel){
-    var cat='Összes',box=h('div',{class:'words'}),inp=h('input',{type:'search',placeholder:'Keresés magyarul vagy angolul','aria-label':'Keresés a szakszótárban',value:sel||'',on:{input:draw}});
+  function words(ix){
+    var sel=ix?(WORDS.find(function(w){return w.i===ix-1;})||{}).n:'';
+    var cat=_t('Összes'),box=h('div',{class:'words'}),inp=h('input',{type:'search',placeholder:_t('Keresés magyarul vagy angolul'),'aria-label':_t('Keresés a szakszótárban'),value:sel||'',on:{input:draw}});
     function draw(){
       var f=inp.value.trim().toLowerCase();
-      var L=WORDS.filter(function(w){return (cat==='Összes'||w.c===cat)&&(w.n+' '+w.a+' '+w.m).toLowerCase().indexOf(f)>=0;});
+      var L=WORDS.filter(function(w){return (cat===_t('Összes')||w.c===cat)&&(w.n+' '+w.a+' '+w.m).toLowerCase().indexOf(f)>=0;});
       if(sel&&f===sel.toLowerCase())L=WORDS.filter(function(w){return w.n===sel;});
-      box.replaceChildren.apply(box,L.length?L.map(function(w){return h('article',{class:'word'},h('div',{},h('h3',{},w.n,h('span',{},w.a)),h('p',{},w.m),clip(w.v)),w.f?h('img',{src:w.f,alt:w.n,loading:'lazy'}):null);}):[h('p',{class:'empty'},'Nincs ilyen szó a szótárban. Próbáld rövidebb szórészlettel, vagy válaszd az Összes csoportot.')]);
+      box.replaceChildren.apply(box,L.length?L.map(function(w){return h('article',{class:'word'},h('div',{},h('h3',{},w.n,h('span',{},w.a)),h('p',{},w.m),clip(w.v)),w.f?h('img',{src:w.f,alt:w.n,loading:'lazy'}):null);}):[h('p',{class:'empty'},_t('Nincs ilyen szó a szótárban. Próbáld rövidebb szórészlettel, vagy válaszd az Összes csoportot.'))]);
     }
-    view.replaceChildren(h('div',{class:'in'},head('Szakszótár','A lepárlás fontos szavai érthetően. A gombok a videónak arra a pontjára visznek, ahol az adott dologról szó van.'),
-      h('div',{class:'filter'},inp,chips(['Összes','Gép','Folyamat','Párlat','Mérés'],cat,function(c){cat=c;draw();})),box));
+    view.replaceChildren(h('div',{class:'in'},head(_t('Szakszótár'),_t('A lepárlás fontos szavai érthetően. A gombok a videónak arra a pontjára visznek, ahol az adott dologról szó van.')),
+      h('div',{class:'filter'},inp,chips([_t('Összes'),_t('Gép'),_t('Folyamat'),_t('Párlat'),_t('Mérés')],cat,function(c){cat=c;draw();})),box));
     draw();
   }
 
@@ -1379,58 +1076,58 @@ var CHECKS=[
     function run(){
       var v={},bad=false;
       o.f.forEach(function(f){v[f[0]]=num(inp[f[0]].value);if(isNaN(v[f[0]]))bad=true;});
-      var r=bad?{e:'Írj be minden mezőbe egy számot.'}:o.r(v);
+      var r=bad?{e:_t('Írj be minden mezőbe egy számot.')}:o.r(v);
       res.replaceChildren.apply(res,r.e?[h('p',{class:'err'},r.e)]:[h('p',{class:'cap'},r.c),h('p',{class:'big'},r.b[0]+' ',h('small',{},r.b[1])),r.v?h('dl',{class:'vals'},r.v.map(function(x){return h('div',{},h('dt',{},x[0]),h('dd',{},x[1]));})):null,h('p',{class:'note'},r.n)].filter(Boolean));
     }
     run();return el;
   }
   function calcs(){
-    view.replaceChildren(h('div',{class:'in'},head('Kalkulátorok','Írd át a számokat, az eredmény azonnal frissül.'),
-      calc({k:'h',t:'Hígítás',p:'Mennyi vizet adj a párlathoz, hogy a kívánt alkoholfokot kapd?',
-        f:[['l','Párlat mennyisége','liter','3,5'],['a','Mostani alkoholfok','fok','86'],['b','Kívánt alkoholfok','fok','45']],
+    view.replaceChildren(h('div',{class:'in'},head(_t('Kalkulátorok'),_t('Írd át a számokat, az eredmény azonnal frissül.')),
+      calc({k:'h',t:_t('Hígítás'),p:_t('Mennyi vizet adj a párlathoz, hogy a kívánt alkoholfokot kapd?'),
+        f:[['l',_t('Párlat mennyisége'),_t('liter'),'3,5'],['a',_t('Mostani alkoholfok'),_t('fok'),'86'],['b',_t('Kívánt alkoholfok'),_t('fok'),'45']],
         r:function(v){
-          if(v.a>100||v.a<=0||v.b<=0)return {e:'Az alkoholfok 0 és 100 között lehet.'};
-          if(v.b>=v.a)return {e:'A kívánt alkoholfok legyen alacsonyabb a mostaninál.'};
+          if(v.a>100||v.a<=0||v.b<=0)return {e:_t('Az alkoholfok 0 és 100 között lehet.')};
+          if(v.b>=v.a)return {e:_t('A kívánt alkoholfok legyen alacsonyabb a mostaninál.')};
           var d=dilute(v.l,v.a,v.b);
-          return {c:'Ennyi vizet adj hozzá',b:[fmt(d.water,2),'liter'],v:[['Kész ital',fmt(d.out,2)+' liter'],['Fél literes palack',Math.floor(d.out/.5+1e-9)+' db']],n:'20 °C-os párlatra érvényes. A víz és az alkohol keveréskor kicsit összehúzódik, ezzel a számítás már számol. A végén mérd meg szeszfokolóval.'};
+          return {c:_t('Ennyi vizet adj hozzá'),b:[fmt(d.water,2),_t('liter')],v:[[_t('Kész ital'),_t('{0} liter',fmt(d.out,2))],[_t('Fél literes palack'),_t('{0} db',Math.floor(d.out/.5+1e-9))]],n:_t('20 °C-os párlatra érvényes. A víz és az alkohol keveréskor kicsit összehúzódik, ezzel a számítás már számol. A végén mérd meg szeszfokolóval.')};
         }}),
-      calc({k:'p',t:'Várható párlat',p:'Nagyjából mennyi középpárlatra számíthatsz a cefrédből?',
-        f:[['l','Cefre mennyisége','liter','80'],['a','Cefre alkoholtartalma','%','6'],['f','Középpárlat alkoholfoka','fok','86'],['k','Kinyerés','%','75']],
+      calc({k:'p',t:_t('Várható párlat'),p:_t('Nagyjából mennyi középpárlatra számíthatsz a cefrédből?'),
+        f:[['l',_t('Cefre mennyisége'),_t('liter'),'80'],['a',_t('Cefre alkoholtartalma'),'%','6'],['f',_t('Középpárlat alkoholfoka'),_t('fok'),'86'],['k',_t('Kinyerés'),'%','75']],
         r:function(v){
-          if(v.a>20)return {e:'A cefre alkoholtartalma általában 3 és 15% között van.'};
-          if(v.k>100||v.k<=0)return {e:'A kinyerés 1 és 100% között lehet.'};
-          if(v.f>100||v.f<=v.a)return {e:'A középpárlat alkoholfoka legyen magasabb a cefréénél, és legfeljebb 100.'};
+          if(v.a>20)return {e:_t('A cefre alkoholtartalma általában 3 és 15% között van.')};
+          if(v.k>100||v.k<=0)return {e:_t('A kinyerés 1 és 100% között lehet.')};
+          if(v.f>100||v.f<=v.a)return {e:_t('A középpárlat alkoholfoka legyen magasabb a cefréénél, és legfeljebb 100.')};
           var t=v.l*v.a/100,k=t*v.k/100;
-          return {c:'Várható középpárlat',b:[fmt(k/(v.f/100),1),'liter'],v:[['Tiszta alkohol a cefrében',fmt(t,1)+' liter'],['45 fokra hígítva',fmt(k/.45,1)+' liter']],n:'Becslés. A kinyerés sosem 100%, mert alkohol marad az előpárlatban, az utópárlatban és a slempében is. A saját értékedet a főzési naplóból tudod meg.'};
+          return {c:_t('Várható középpárlat'),b:[fmt(k/(v.f/100),1),_t('liter')],v:[[_t('Tiszta alkohol a cefrében'),_t('{0} liter',fmt(t,1))],[_t('45 fokra hígítva'),_t('{0} liter',fmt(k/.45,1))]],n:_t('Becslés. A kinyerés sosem 100%, mert alkohol marad az előpárlatban, az utópárlatban és a slempében is. A saját értékedet a főzési naplóból tudod meg.')};
         }}),
-      calc({k:'c',t:'Várható alkohol a cukorfokból',p:'Mekkora lesz a cefre alkoholtartalma, ha teljesen kierjed?',
-        f:[['b','Mért érték refraktométerrel','°Brix','16'],['n','Ebből nem erjed ki','°Brix','3']],
+      calc({k:'c',t:_t('Várható alkohol a cukorfokból'),p:_t('Mekkora lesz a cefre alkoholtartalma, ha teljesen kierjed?'),
+        f:[['b',_t('Mért érték refraktométerrel'),'°Brix','16'],['n',_t('Ebből nem erjed ki'),'°Brix','3']],
         r:function(v){
-          if(v.b>40)return {e:'40 °Brix fölött a becslés már nem használható.'};
-          if(v.n>=v.b)return {e:'A nem erjedő rész legyen kisebb a mért értéknél.'};
+          if(v.b>40)return {e:_t('40 °Brix fölött a becslés már nem használható.')};
+          if(v.n>=v.b)return {e:_t('A nem erjedő rész legyen kisebb a mért értéknél.')};
           var g=(v.b-v.n)*10*(1+.004*v.b);
-          return {c:'Várható alkoholtartalom',b:[fmt(g/17,1),'%'],v:[['Erjeszthető cukor',fmt(g,0)+' g/l'],['80 liter cefrében',fmt(80*g/1700,1)+' liter alkohol']],n:'Becslés: kb. 17 g/l cukorból lesz 1% alkohol. A refraktométer a cukron kívül mást is mér, ezért kell levonni a nem erjedő részt. Ez gyümölcsönként eltér.'};
+          return {c:_t('Várható alkoholtartalom'),b:[fmt(g/17,1),'%'],v:[[_t('Erjeszthető cukor'),fmt(g,0)+' g/l'],[_t('80 liter cefrében'),_t('{0} liter alkohol',fmt(80*g/1700,1))]],n:_t('Becslés: kb. 17 g/l cukorból lesz 1% alkohol. A refraktométer a cukron kívül mást is mér, ezért kell levonni a nem erjedő részt. Ez gyümölcsönként eltér.')};
         }})));
   }
 
   /* =========================== HIBAKERESŐ =========================== */
   function trouble(){
-    var cat='Összes',box=h('div'),inp=h('input',{type:'search',placeholder:'Mit tapasztalsz? Például: megállt, szag, nyomás','aria-label':'Keresés a hibák között',on:{input:draw}});
+    var cat=_t('Összes'),box=h('div'),inp=h('input',{type:'search',placeholder:_t('Mit tapasztalsz? Például: megállt, szag, nyomás'),'aria-label':_t('Keresés a hibák között'),on:{input:draw}});
     function draw(){
       var f=inp.value.trim().toLowerCase();
-      var L=TROUBLES.filter(function(t){return (cat==='Összes'||t.c===cat)&&(t.q+' '+t.w+' '+t.t.join(' ')).toLowerCase().indexOf(f)>=0;});
+      var L=TROUBLES.filter(function(t){return (cat===_t('Összes')||t.c===cat)&&(t.q+' '+t.w+' '+t.t.join(' ')).toLowerCase().indexOf(f)>=0;});
       box.replaceChildren.apply(box,L.length?L.map(function(t){
         var used=[];
         return h('details',{class:'tr'},h('summary',{},t.q,h('span',{html:DOWN,style:'display:flex'})),h('div',{class:'body'},
-          h('div',{},h('h3',{},'Miért történik?'),h('p',{},marked(t.w,used)),clip(t.v)),
-          h('div',{},h('h3',{},'Mit tegyél?'),h('ol',{},t.t.map(function(x){return h('li',{},marked(x,used));})),t.f?h('p',{class:'warn'},h('span',{html:WARN,style:'display:flex'}),h('span',{},t.f)):null)));
-      }):[h('p',{class:'empty'},'Erre nincs találat. Próbálj más szót, vagy kérdezz tőlünk lent.')]);
+          h('div',{},h('h3',{},_t('Miért történik?')),h('p',{},marked(t.w,used)),clip(t.v)),
+          h('div',{},h('h3',{},_t('Mit tegyél?')),h('ol',{},t.t.map(function(x){return h('li',{},marked(x,used));})),t.f?h('p',{class:'warn'},h('span',{html:WARN,style:'display:flex'}),h('span',{},t.f)):null)));
+      }):[h('p',{class:'empty'},_t('Erre nincs találat. Próbálj más szót, vagy kérdezz tőlünk lent.'))]);
     }
-    view.replaceChildren(h('div',{class:'in'},head('Hibakereső','Válaszd ki, mit tapasztalsz a gépen. Megmutatjuk az okát, a teendőt és a hozzá tartozó videórészletet.'),
-      h('div',{class:'filter'},inp,chips(['Összes','Felfűtés','Lepárlás','Ürítés és mosás'],cat,function(c){cat=c;draw();})),box,ask()));
+    view.replaceChildren(h('div',{class:'in'},head(_t('Hibakereső'),_t('Válaszd ki, mit tapasztalsz a gépen. Megmutatjuk az okát, a teendőt és a hozzá tartozó videórészletet.')),
+      h('div',{class:'filter'},inp,chips([_t('Összes'),_t('Felfűtés'),_t('Lepárlás'),_t('Ürítés és mosás')],cat,function(c){cat=c;draw();})),box,ask()));
     draw();
   }
-  function ask(){return h('section',{class:'ask'},h('div',{},h('h2',{},'Nem találod a megoldást?'),h('p',{},'Írd meg, mit látsz a gépen, vagy hívd a szakértőnket.')),h('div',{},h('a',{class:'btn',href:'tel:'+PHONE.replace(/ /g,'')},PHONE),h('a',{class:'btn ghost',href:'mailto:'+MAIL+'?subject='+encodeURIComponent('Patina Academy: kérdés a Totemről')},'E-mailt írok')));}
+  function ask(){return h('section',{class:'ask'},h('div',{},h('h2',{},_t('Nem találod a megoldást?')),h('p',{},_t('Írd meg, mit látsz a gépen, vagy hívd a szakértőnket.'))),h('div',{},h('a',{class:'btn',href:'tel:'+PHONE.replace(/ /g,'')},PHONE),h('a',{class:'btn ghost',href:'mailto:'+MAIL+'?subject='+encodeURIComponent(_t('Patina Academy: kérdés a Totemről'))},_t('E-mailt írok'))));}
 
   /* =========================== ELLENŐRZŐLISTA =========================== */
   function checkStat(){var a=0,d=0;CHECKS.forEach(function(p,i){p.l.forEach(function(s,n){a++;if(data.c[i+'.'+n])d++;});});return {a:a,d:d};}
@@ -1438,72 +1135,74 @@ var CHECKS=[
     var cnt=h('b'),pc=h('p',{class:'pct num'}),bar=h('span'),subs=[],end=h('div',{class:'actions'});
     function upd(){
       var s=checkStat();
-      cnt.textContent=nb(s.d+' / '+s.a+' lépés kész');pc.textContent=Math.floor(s.d/s.a*100)+'%';bar.style.width=s.d/s.a*100+'%';
+      cnt.textContent=nb(_t('{0} / {1} lépés kész',s.d,s.a));pc.textContent=Math.floor(s.d/s.a*100)+'%';bar.style.width=s.d/s.a*100+'%';
       CHECKS.forEach(function(p,i){subs[i].textContent=nb(p.l.filter(function(x,n){return data.c[i+'.'+n];}).length+' / '+p.l.length);});
-      end.replaceChildren.apply(end,[s.d===s.a?h('a',{class:'btn',href:'#/naplo'},'Beírom a naplóba'):null,sure(h('button',{class:'btn ghost',disabled:!s.d},'Új főzés kezdése'),'Igen, törlöm a pipákat',function(){data.c={};save();checks();scrollTo(0,0);})].filter(Boolean));
+      end.replaceChildren.apply(end,[s.d===s.a?h('a',{class:'btn',href:'#/naplo'},_t('Beírom a naplóba')):null,sure(h('button',{class:'btn ghost',disabled:!s.d},_t('Új főzés kezdése')),_t('Igen, törlöm a pipákat'),function(){data.c={};save();checks();scrollTo(0,0);})].filter(Boolean));
     }
-    view.replaceChildren(h('div',{class:'in'},head('Ellenőrzőlista','Vidd magaddal telefonon a gép mellé. A pipák megmaradnak, ha közben bezárod az oldalt.'),
+    view.replaceChildren(h('div',{class:'in'},head(_t('Ellenőrzőlista'),_t('Vidd magaddal telefonon a gép mellé. A pipák megmaradnak, ha közben bezárod az oldalt.')),
       h('div',{class:'sticky'},h('div',{class:'chead'},cnt,pc),h('div',{class:'bar'},bar)),
       CHECKS.map(function(p,i){return h('section',{class:'phase'},h('h2',{},p.n,subs[i]=h('span')),h('ul',{},p.l.map(function(s,n){
         var k=i+'.'+n,li=h('li',{class:'ck'+(data.c[k]?' is':'')+(s[3]?' w':'')}),c=h('input',{type:'checkbox',on:{change:function(){if(c.checked)data.c[k]=1;else delete data.c[k];li.classList.toggle('is',c.checked);save();upd();}}});
         c.checked=!!data.c[k];
-        li.append(h('label',{},c,h('span',{},s[0])),h('button',{class:'jump','aria-label':'Videórészlet: '+s[0],on:{click:function(){openAt(s[1]-1,s[2]);}}},'Videó'));
+        li.append(h('label',{},c,h('span',{},s[0])),h('button',{class:'jump','aria-label':_t('Videórészlet: {0}',s[0]),on:{click:function(){openAt(s[1]-1,s[2]);}}},_t('Videó')));
         return li;
       })));}),end));
     upd();
   }
 
   /* =========================== FŐZÉSI NAPLÓ =========================== */
-  var FIELDS=[['d','Dátum','date'],['g','Gyümölcs','text','pl. alma'],['l','Cefre (liter)','num','80'],['a','Cefre alkohol (%)','num','6'],['e','Előpárlat (dl)','num','3'],['k','Középpárlat (liter)','num','3,5'],['f','Középpárlat (fok)','num','86'],['s','Cefre a végén (°C)','num','99,5']];
+  var FIELDS=[['d',_t('Dátum'),'date'],['g',_t('Gyümölcs'),'text',_t('pl. alma')],['l',_t('Cefre (liter)'),'num','80'],['a',_t('Cefre alkohol (%)'),'num','6'],['e',_t('Előpárlat (dl)'),'num','3'],['k',_t('Középpárlat (liter)'),'num','3,5'],['f',_t('Középpárlat (fok)'),'num','86'],['s',_t('Cefre a végén (°C)'),'num','99,5']];
   function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function day(d){return A.nyelv==='ro'?d.split('-').reverse().join('.'):d.replace(/-/g,'. ')+'.';}
   function yieldOf(r){var p=num(r.k)*num(r.f)/100,t=num(r.l)*num(r.a)/100;return p>0&&t>0?p/t*100:NaN;}
   function logbook(){
-    var inp={},note=h('textarea',{id:'lgm',placeholder:'Mi ment jól, mit csinálnál másképp?'}),msg=h('p',{class:'err','aria-live':'polite',style:'margin-top:14px'});
-    var form=h('section',{class:'logform'},h('h2',{class:'h2'},'Új főzés'),h('div',{class:'fields'},FIELDS.map(function(f){
+    var inp={},note=h('textarea',{id:'lgm',placeholder:_t('Mi ment jól, mit csinálnál másképp?')}),msg=h('p',{class:'err','aria-live':'polite',style:'margin-top:14px'});
+    var form=h('section',{class:'logform'},h('h2',{class:'h2'},_t('Új főzés')),h('div',{class:'fields'},FIELDS.map(function(f){
       inp[f[0]]=h('input',{id:'lg'+f[0],type:f[2]==='date'?'date':'text',inputmode:f[2]==='num'?'decimal':null,placeholder:f[3],autocomplete:'off',value:f[0]==='d'?today():null});
       return h('div',{class:'field'},h('label',{for:'lg'+f[0]},f[1]),inp[f[0]]);
-    }),h('div',{class:'field wide'},h('label',{for:'lgm'},'Megjegyzés'),note)),h('button',{class:'btn',on:{click:function(){
+    }),h('div',{class:'field wide'},h('label',{for:'lgm'},_t('Megjegyzés')),note)),h('button',{class:'btn',on:{click:function(){
       var r={m:note.value.trim()},bad=[];
       FIELDS.forEach(function(f){r[f[0]]=inp[f[0]].value.trim();if(f[2]==='num'&&r[f[0]]&&isNaN(num(r[f[0]])))bad.push(f[1]);});
-      if(!r.g){msg.textContent='Írd be, melyik gyümölcsből főztél.';inp.g.focus();return;}
-      if(bad.length){msg.textContent='Ide számot írj: '+bad.join(', ')+'.';return;}
+      if(!r.g){msg.textContent=_t('Írd be, melyik gyümölcsből főztél.');inp.g.focus();return;}
+      if(bad.length){msg.textContent=_t('Ide számot írj: {0}.',bad.join(', '));return;}
       data.log.push(r);data.log.sort(function(a,b){return a.d<b.d?1:-1;});save();logbook();
-    }}},'Főzés mentése'),msg);
-    var list=data.log.length?h('section',{class:'log'},h('h2',{class:'h2'},'Eddigi főzések'),h('div',{class:'scroll'},h('table',{},
-      h('thead',{},h('tr',{},['Dátum','Gyümölcs','Cefre','Alkohol','Előpárlat','Középpárlat','Fok','Kinyerés','Megjegyzés',''].map(function(c){return h('th',{scope:'col'},c);}))),
+    }}},_t('Főzés mentése')),msg);
+    var list=data.log.length?h('section',{class:'log'},h('h2',{class:'h2'},_t('Eddigi főzések')),h('div',{class:'scroll'},h('table',{},
+      h('thead',{},h('tr',{},[_t('Dátum'),_t('Gyümölcs'),_t('Cefre'),_t('Alkohol'),_t('Előpárlat'),_t('Középpárlat'),_t('Fok'),_t('Kinyerés'),_t('Megjegyzés'),''].map(function(c){return h('th',{scope:'col'},c);}))),
       h('tbody',{},data.log.map(function(r,i){var y=yieldOf(r);function u(v,s){return v?v+' '+s:'-';}
-        return h('tr',{},h('td',{},r.d?r.d.replace(/-/g,'. ')+'.':'-'),h('th',{scope:'row'},r.g),h('td',{},u(r.l,'l')),h('td',{},u(r.a,'%')),h('td',{},u(r.e,'dl')),h('td',{},u(r.k,'l')),h('td',{},u(r.f,'fok')),h('td',{},isNaN(y)?'-':fmt(y,0)+'%'),h('td',{class:'t'},r.m||'-'),h('td',{},sure(h('button',{class:'del'},'Törlés'),'Biztosan?',function(){data.log.splice(i,1);save();logbook();})));})))),
-      h('div',{class:'actions'},h('button',{class:'btn ghost',on:{click:csv}},'Letöltés táblázatként')))
-      :h('p',{class:'empty',style:'margin-top:32px'},'Még nincs mentett főzésed. Az első bejegyzés után itt látod majd őket egymás alatt, a kinyeréssel együtt.');
-    view.replaceChildren(h('div',{class:'in'},head('Főzési napló',SY.on?'A bejegyzéseidet a fiókodba mentjük, így minden eszközödön eléred őket.':'A bejegyzéseid ebben a böngészőben tárolódnak. Időnként töltsd le őket, hogy biztosan meglegyenek.'),form,list));
+        return h('tr',{},h('td',{},r.d?day(r.d):'-'),h('th',{scope:'row'},r.g),h('td',{},u(r.l,'l')),h('td',{},u(r.a,'%')),h('td',{},u(r.e,'dl')),h('td',{},u(r.k,'l')),h('td',{},u(r.f,_t('fok'))),h('td',{},isNaN(y)?'-':fmt(y,0)+'%'),h('td',{class:'t'},r.m||'-'),h('td',{},sure(h('button',{class:'del'},_t('Törlés')),_t('Biztosan?'),function(){data.log.splice(i,1);save();logbook();})));})))),
+      h('div',{class:'actions'},h('button',{class:'btn ghost',on:{click:csv}},_t('Letöltés táblázatként'))))
+      :h('p',{class:'empty',style:'margin-top:32px'},_t('Még nincs mentett főzésed. Az első bejegyzés után itt látod majd őket egymás alatt, a kinyeréssel együtt.'));
+    view.replaceChildren(h('div',{class:'in'},head(_t('Főzési napló'),SY.on?_t('A bejegyzéseidet a fiókodba mentjük, így minden eszközödön eléred őket.'):_t('A bejegyzéseid ebben a böngészőben tárolódnak. Időnként töltsd le őket, hogy biztosan meglegyenek.')),form,list));
   }
   function csv(){
-    var rows=[FIELDS.map(function(f){return f[1];}).concat('Kinyerés (%)','Megjegyzés')].concat(data.log.map(function(r){var y=yieldOf(r);return FIELDS.map(function(f){return r[f[0]];}).concat(isNaN(y)?'':fmt(y,0),r.m);}));
+    var rows=[FIELDS.map(function(f){return f[1];}).concat(_t('Kinyerés (%)'),_t('Megjegyzés'))].concat(data.log.map(function(r){var y=yieldOf(r);return FIELDS.map(function(f){return r[f[0]];}).concat(isNaN(y)?'':fmt(y,0),r.m);}));
     var t='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"';}).join(';');}).join('\r\n');
-    var a=h('a',{href:URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})),download:'fozesi-naplo.csv'});
+    var a=h('a',{href:URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})),download:_t('fozesi-naplo.csv')});
     document.body.append(a);a.click();a.remove();
   }
 
   /* =========================== CEFREMESTER ===========================
      A kérdések, a szövegek és a döntési szabályok a cefremester-ro.js és a cefremester-hu.js fájlban vannak.
      Ezeknek a patina-academy.html mellett a helyük, és csak akkor töltődnek be, amikor valaki megnyitja a modult. */
-  var MASH_LANG='ro'; /* ezen a nyelven nyílik meg először: 'ro' vagy 'hu' */
   var FRUIT=[
-    ['alma','<path d="M12 8.300c-1.700-1.400-3.600-1.700-5.200-.8-2.100 1.200-2.700 3.700-2.100 6.500.8 3.500 3 6.500 5.100 6.500.9 0 1.400-.5 2.200-.5s1.300.5 2.200.5c2.100 0 4.300-3 5.100-6.500.6-2.800 0-5.300-2.100-6.500-1.600-.9-3.500-.6-5.200.8z"/><path d="M12 8.300c0-2.100.7-3.700 2.200-4.800"/>'],
-    ['körte','<path d="M12 6.300c-1.700 0-2.700 1.300-2.900 3-.2 1.800-1.100 2.700-2.200 3.900-1.100 1.200-1.700 2.400-1.500 3.800.4 2.400 2.900 4 6.600 4s6.200-1.600 6.600-4c.2-1.400-.4-2.600-1.500-3.800-1.100-1.200-2-2.100-2.200-3.900-.2-1.700-1.200-3-2.900-3z"/><path d="M12 6.300c0-1.500.5-2.600 1.500-3.500"/>'],
-    ['szilva','<ellipse cx="12" cy="13.700" rx="5.900" ry="7.400"/><path d="M12 6.300c-1.900 2.300-2.500 5.100-2.100 8M12 6.300c0-1.500.5-2.600 1.400-3.500"/>'],
-    ['kajszi','<circle cx="12" cy="13.800" r="7.200"/><path d="M12 6.600c2.500 2 3.200 5.600 1.800 9.300M12 6.600c.1-2.200 2-3.800 5-3.800-.1 2.400-2 3.900-5 3.800z"/>'],
-    ['meggy','<circle cx="7.400" cy="17" r="3.900"/><circle cx="16.600" cy="17" r="3.900"/><path d="M7.900 13.100C8.700 9.200 10.300 5.800 13 3.200c1.900 2.700 3 6 3.200 9.900"/>'],
-    ['cseresznye','<path d="M11.500 11.400c-1.500-1.300-3.500-1.500-5-.5-2 1.300-2.100 4.100-1 6.300 1.200 2.400 3.500 4.100 6 4.100s4.800-1.700 6-4.100c1.100-2.200 1-5-1-6.300-1.500-1-3.500-.8-5 .5z"/><path d="M11.500 11.400c.1-3.500 1.100-6.200 3.300-8.400 2-.4 3.800.2 4.900 1.800-2 .7-3.900.1-4.900-1.800"/>'],
-    ['szőlő','<circle cx="7.300" cy="10" r="2.400"/><circle cx="12" cy="10" r="2.400"/><circle cx="16.700" cy="10" r="2.400"/><circle cx="9.650" cy="14.200" r="2.400"/><circle cx="14.350" cy="14.200" r="2.400"/><circle cx="12" cy="18.400" r="2.400"/><path d="M12 7.600V4.200M12 5.600c1.200-2 3.100-2.700 5.300-2.100"/>'],
-    ['birs','<path d="M12 7.400c-1.300-1-3-.9-3.900.2-.9 1-.7 2.200-1.500 3.200-1 1.300-1.800 2.600-1.600 4.500.3 3.300 3.200 5.400 5.600 5.200.5 0 .9-.5 1.400-.5s.9.500 1.400.5c2.400.2 5.300-1.900 5.600-5.200.2-1.900-.6-3.200-1.600-4.500-.8-1-.6-2.200-1.500-3.200-.9-1.100-2.600-1.200-3.900-.2z"/><path d="M12 7.400V3.500M10.300 22l1.700-2 1.700 2"/>']
+    [_t('alma'),'<path d="M12 8.300c-1.700-1.400-3.600-1.700-5.200-.8-2.100 1.200-2.700 3.700-2.100 6.500.8 3.500 3 6.500 5.100 6.500.9 0 1.400-.5 2.200-.5s1.300.5 2.200.5c2.100 0 4.300-3 5.100-6.500.6-2.800 0-5.300-2.100-6.500-1.600-.9-3.500-.6-5.200.8z"/><path d="M12 8.300c0-2.100.7-3.700 2.200-4.800"/>'],
+    [_t('körte'),'<path d="M12 6.300c-1.700 0-2.700 1.300-2.900 3-.2 1.800-1.100 2.700-2.200 3.900-1.100 1.200-1.700 2.400-1.500 3.800.4 2.400 2.900 4 6.600 4s6.200-1.600 6.600-4c.2-1.400-.4-2.600-1.500-3.800-1.100-1.200-2-2.100-2.200-3.900-.2-1.700-1.200-3-2.900-3z"/><path d="M12 6.300c0-1.500.5-2.600 1.500-3.500"/>'],
+    [_t('szilva'),'<ellipse cx="12" cy="13.700" rx="5.900" ry="7.400"/><path d="M12 6.300c-1.900 2.300-2.500 5.100-2.100 8M12 6.300c0-1.500.5-2.600 1.400-3.500"/>'],
+    [_t('kajszi'),'<circle cx="12" cy="13.800" r="7.200"/><path d="M12 6.600c2.500 2 3.200 5.600 1.800 9.300M12 6.600c.1-2.200 2-3.800 5-3.800-.1 2.400-2 3.900-5 3.800z"/>'],
+    [_t('meggy'),'<circle cx="7.400" cy="17" r="3.900"/><circle cx="16.600" cy="17" r="3.900"/><path d="M7.900 13.100C8.700 9.200 10.300 5.800 13 3.200c1.900 2.700 3 6 3.200 9.900"/>'],
+    [_t('cseresznye'),'<path d="M11.500 11.400c-1.500-1.300-3.500-1.500-5-.5-2 1.300-2.100 4.100-1 6.300 1.200 2.400 3.500 4.100 6 4.100s4.800-1.700 6-4.100c1.100-2.200 1-5-1-6.300-1.500-1-3.500-.8-5 .5z"/><path d="M11.500 11.400c.1-3.500 1.100-6.200 3.300-8.400 2-.4 3.800.2 4.900 1.800-2 .7-3.900.1-4.900-1.800"/>'],
+    [_t('szőlő'),'<circle cx="7.300" cy="10" r="2.400"/><circle cx="12" cy="10" r="2.400"/><circle cx="16.700" cy="10" r="2.400"/><circle cx="9.650" cy="14.200" r="2.400"/><circle cx="14.350" cy="14.200" r="2.400"/><circle cx="12" cy="18.400" r="2.400"/><path d="M12 7.600V4.200M12 5.600c1.200-2 3.100-2.700 5.300-2.100"/>'],
+    [_t('birs'),'<path d="M12 7.400c-1.300-1-3-.9-3.900.2-.9 1-.7 2.200-1.500 3.200-1 1.300-1.800 2.600-1.600 4.500.3 3.300 3.200 5.400 5.600 5.200.5 0 .9-.5 1.400-.5s.9.500 1.400.5c2.400.2 5.300-1.900 5.600-5.200.2-1.900-.6-3.200-1.600-4.500-.8-1-.6-2.200-1.500-3.200-.9-1.100-2.600-1.200-3.900-.2z"/><path d="M12 7.400V3.500M10.300 22l1.700-2 1.700 2"/>']
   ];
   var INFO=ico('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/>');
   var mash=(function(){
-    var M=null,ML='',ans=null,was={},G=null,eye=null,wait=null;
+    var M=null,ans=open0(),was={},G=null,eye=null,wait=null;
     function my(){return data.m||(data.m={});}
-    function lang(){var l=my().l;return l==='hu'||l==='ro'?l:MASH_LANG;}
     function here(){return /^#\/cefremester/.test(location.hash);}
+    /* a félbehagyott kérdéssor a lap bezárásáig megmarad, frissítéskor és nyelvváltáskor is */
+    function open0(){try{return JSON.parse(sessionStorage.getItem('patina-cefre'))||null;}catch(e){return null;}}
+    function hold(){try{if(ans)sessionStorage.setItem('patina-cefre',JSON.stringify(ans));else sessionStorage.removeItem('patina-cefre');}catch(e){}}
     function copy(o){return JSON.parse(JSON.stringify(o));}
     function dec(n){return String(n).replace('.',',');}
     /* a feliratok elejéről leveszi az emojikat, az Academy vonalas ikonokat használ */
@@ -1517,23 +1216,17 @@ var CHECKS=[
 
     /* ---------- tartalom betöltése ---------- */
     function need(go){
-      var l=lang();
-      if(M&&ML===l){go();return;}
-      function got(){if(!here()||lang()!==l)return;M=window.Cefremester[l];ML=l;go();}
-      if(window.Cefremester&&window.Cefremester[l]){got();return;}
-      if(!M)view.replaceChildren(h('p',{class:'in'},'Betöltés')); /* nyelvváltáskor a régi szöveg marad kint, amíg az új megérkezik */
-      var s=h('script',{src:'cefremester-'+l+'.js'});
+      if(M){go();return;}
+      function got(){if(!here())return;M=window.Cefremester[LANG];go();}
+      if(window.Cefremester&&window.Cefremester[LANG]){got();return;}
+      view.replaceChildren(h('p',{class:'in'},_t('Betöltés')));
+      var s=h('script',{src:'cefremester-'+LANG+'.js'});
       s.onload=got;
       s.onerror=function(){
         s.remove();if(!here())return;
-        view.replaceChildren(h('div',{class:'in'},h('header',{class:'title'},h('div',{class:'mtop'},h('h1',{},'Cefremester'),langs()),h('p',{},'A Cefremester tartalma most nem tölthető be. Ellenőrizd az internetkapcsolatot, és próbáld újra.')),h('button',{class:'btn',on:{click:function(){need(go);}}},'Újrapróbálom')));
+        view.replaceChildren(h('div',{class:'in'},head(_t('Cefremester'),_t('A Cefremester tartalma most nem tölthető be. Ellenőrizd az internetkapcsolatot, és próbáld újra.')),h('button',{class:'btn',on:{click:function(){need(go);}}},_t('Újrapróbálom'))));
       };
       document.head.append(s);
-    }
-    function langs(){
-      return h('div',{class:'lang',role:'group','aria-label':'Limba / Nyelv'},[['ro','RO','Română'],['hu','HU','Magyar']].map(function(x){
-        return h('button',{class:x[0]===lang()?'on':null,'aria-pressed':String(x[0]===lang()),'aria-label':x[2],title:x[2],on:{click:function(){if(x[0]===lang())return;var i=G?G.i:-1;my().l=x[0];save();need(function(){if(i>=0)guide(i);else ask();});}}},x[1]);
-      }));
     }
 
     /* ---------- válaszok ----------
@@ -1577,11 +1270,11 @@ var CHECKS=[
     function ask(step){
       var T=M.T,w,q,box,head;
       G=null;if(!ans)ans={};
-      w=walk(ans);q=w.q;
+      w=walk(ans);q=w.q;hold();
       if(w.done){
         var m=my(),f=Array.from(M.computeFocusIndices(w.s)).sort(function(a,b){return a-b;})[0];
         if(m.f!==ans.q0)m.r={};
-        m.a=ans;m.f=ans.q0;m.c=f;m.u=Date.now();ans=null;was={};save();
+        m.a=ans;m.f=ans.q0;m.c=f;m.u=Date.now();ans=null;was={};hold();save();
         location.hash='#/cefremester/'+(f+1);
         return;
       }
@@ -1596,16 +1289,16 @@ var CHECKS=[
         box.append(nav);
       }
       var bar=h('span');bar.style.width=(w.stop?100:w.n<5?w.n*14:70+30*w.part)+'%';
-      view.replaceChildren(h('div',{class:'in',lang:ML,style:'padding-top:32px'},
-        h('div',{class:'mtop s'},h('h1',{},T.nev),langs()),
+      view.replaceChildren(h('div',{class:'in',style:'padding-top:32px'},
+        h('h1',{class:'mname'},T.nev),
         h('div',{class:'chead',style:'align-items:center'},h('p',{style:'margin:0'},bare(w.s.fruitLabel)),w.n<5?h('p',{class:'num',style:'margin:0;color:#fff'},(w.n+1)+' / 5'):null),
         w.stop?null:h('div',{class:'bar'},bar),box));
       if(step){scrollTo(0,0);head.focus({preventScroll:true});}
     }
     function start(q){
       var T=M.T,g=saved(),m=my();
-      view.replaceChildren(h('div',{class:'in',lang:ML},
-        h('header',{class:'title'},h('div',{class:'mtop'},h('h1',{},T.nev),langs()),h('p',{},T.bevezeto)),
+      view.replaceChildren(h('div',{class:'in'},
+        head(T.nev,T.bevezeto),
         g&&g.done?h('div',{class:'resume'},glass(56,read()),h('div',{},h('span',{},T.legutobbi),h('b',{},M.planTitle())),h('a',{class:'btn',href:'#/cefremester/'+((m.c||0)+1)},T.folytatom)):null,
         h('h2',{class:'h2'},q.text),
         h('div',{class:'fruits'},q.opts.map(function(o,i){return h('button',{on:{click:function(){put('q0',i);}}},h('span',{html:ico(FRUIT[i][1])}),bare(o));}))));
@@ -1647,8 +1340,8 @@ var CHECKS=[
         return h('li',{},G.rows[n]=h('button',{on:jump(n)},G.gl[n]=glass(36,0),h('span',{},c.title,focus.has(n)?h('span',{class:'im'},T.fontos):null),h('span')));
       }));
       var row=h('div',{class:'gl9'},G.ch.map(function(c,n){return G.small[n]=h('button',{'aria-label':(n+1)+'. '+c.title,title:c.title,on:jump(n)},G.sg[n]=glass(30,0));}));
-      out=h('div',{class:'in',lang:ML,style:'padding-top:32px'},
-        h('div',{class:'mtop s'},h('a',{class:'link',href:'#/cefremester'},T.nev),langs()),
+      out=h('div',{class:'in',style:'padding-top:32px'},
+        h('a',{class:'link mname',href:'#/cefremester'},T.nev),
         h('header',{class:'chead'},h('div',{},h('h1',{},M.planTitle()),G.st),G.pc),h('div',{class:'bar'},G.bar),
         h('p',{class:'lead'},M.planSituation()),
         pb?h('section',{class:'calc prob'},
@@ -1702,12 +1395,12 @@ var CHECKS=[
     return {
       open:function(p){
         var n=parseInt(p,10);
-        document.title='Cefremester | Patina Academy';
-        if(n&&G&&ML===lang()){pick(Math.min(G.ch.length,n)-1,true);return;}
+        document.title=_t('Cefremester')+' | Patina Academy';
+        if(n&&G){pick(Math.min(G.ch.length,n)-1,true);return;}
         need(function(){if(n)guide(n-1);else ask();scrollTo(0,0);});
       },
       close:function(){G=null;if(eye)eye.disconnect();},
-      state:function(){var m=my();return m.a&&FRUIT[m.f]?'Útmutatód: '+FRUIT[m.f][0]+', '+Object.keys(m.r||{}).length+' / 9 fejezet':'8 gyümölcs, románul és magyarul';}
+      state:function(){var m=my();return m.a&&FRUIT[m.f]?_t('Útmutatód: {0}, {1} / 9 fejezet',_t(FRUIT[m.f][0]),Object.keys(m.r||{}).length):_t('8 gyümölcs');}
     };
   })();
 
@@ -1715,34 +1408,47 @@ var CHECKS=[
   function diploma(){
     var s=stat(),ok=s.v===LESSONS.length&&s.q===s.qa;
     if(!ok){
-      view.replaceChildren(h('div',{class:'in'},head('Oklevél','Névre szóló oklevelet kapsz, ha végignézted a Totem kurzust, és minden kvízkérdésre jól válaszoltál.'),
-        h('section',{class:'lock'},glass(132,s.p),h('div',{},h('h2',{},'Még '+(LESSONS.length-s.v)+' videó és '+(s.qa-s.q)+' kvízkérdés van hátra'),h('p',{},'Eddig '+s.v+' videót néztél meg, és '+s.q+' kérdésre válaszoltál jól. Minden kész fejezettel feljebb emelkedik a szint.'),h('a',{class:'btn',href:'#/totem/'+(nextOpen()+1)},'Folytatom a kurzust')))));
+      view.replaceChildren(h('div',{class:'in'},head(_t('Oklevél'),_t('Névre szóló oklevelet kapsz, ha végignézted a Totem kurzust, és minden kvízkérdésre jól válaszoltál.')),
+        h('section',{class:'lock'},glass(132,s.p),h('div',{},h('h2',{},_t('Még {0} videó és {1} kvízkérdés van hátra',LESSONS.length-s.v,s.qa-s.q)),h('p',{},_t('Eddig {0} videót néztél meg, és {1} kérdésre válaszoltál jól. Minden kész fejezettel feljebb emelkedik a szint.',s.v,s.q)),h('a',{class:'btn',href:'#/totem/'+(nextOpen()+1)},_t('Folytatom a kurzust'))))));
       return;
     }
-    var nm=h('p',{class:'nm'},data.name||'A neved'),inp=h('input',{type:'text',id:'okn',value:data.name,autocomplete:'name',maxlength:60,on:{input:function(){data.name=inp.value.trim();nm.textContent=data.name||'A neved';btn.disabled=!data.name;save();}}});
-    var btn=h('button',{class:'btn',disabled:!data.name,on:{click:function(){print();}}},'Nyomtatás vagy mentés PDF-be');
-    view.replaceChildren(h('div',{class:'in'},head('Oklevél','Gratulálunk, elvégezted a kurzust. Írd be a neved, ahogy az oklevélen szerepeljen.'),
-      h('div',{class:'filter'},h('div',{class:'field',style:'flex:1 1 280px;max-width:420px'},h('label',{for:'okn'},'Név'),inp),h('div',{style:'align-self:flex-end'},btn)),
+    var nm=h('p',{class:'nm'},data.name||_t('A neved')),inp=h('input',{type:'text',id:'okn',value:data.name,autocomplete:'name',maxlength:60,on:{input:function(){data.name=inp.value.trim();nm.textContent=data.name||_t('A neved');btn.disabled=!data.name;save();}}});
+    var btn=h('button',{class:'btn',disabled:!data.name,on:{click:function(){print();}}},_t('Nyomtatás vagy mentés PDF-be'));
+    view.replaceChildren(h('div',{class:'in'},head(_t('Oklevél'),_t('Gratulálunk, elvégezted a kurzust. Írd be a neved, ahogy az oklevélen szerepeljen.')),
+      h('div',{class:'filter'},h('div',{class:'field',style:'flex:1 1 280px;max-width:420px'},h('label',{for:'okn'},_t('Név')),inp),h('div',{style:'align-self:flex-end'},btn)),
       h('div',{class:'cert'},h('div',{class:'cb'},h('img',{src:IMG.logo,alt:'Patina Works'}),'Academy'),
-        h('div',{},h('h2',{},'Oklevél'),nm,h('p',{class:'tx'},'elvégezte a Patina Academy Totem lepárlás kurzusát: 10 fejezet, 17 videó, 44 kvízkérdés.')),
-        h('div',{class:'dt'},SAMPLE?h('p',{class:'smp'},'Minta, nem érvényes oklevél'):null,h('p',{},new Date().toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'}))))));
+        h('div',{},h('h2',{},_t('Oklevél')),nm,h('p',{class:'tx'},_t('elvégezte a Patina Academy Totem lepárlás kurzusát: 10 fejezet, 17 videó, 44 kvízkérdés.'))),
+        h('div',{class:'dt'},SAMPLE?h('p',{class:'smp'},_t('Minta, nem érvényes oklevél')):null,h('p',{},new Date().toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'}))))));
   }
   function nextOpen(){var i=LESSONS.findIndex(function(L,i){return pct(L.id)<100||solved(i)<L.k.length;});return Math.max(0,i);}
 
   /* =========================== NAVIGÁCIÓ =========================== */
-  var NAV=[['','Kezdőlap','<path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/>'],['totem','Totem kurzus','<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/>'],0,
-    ['cefremester','Cefremester','<path d="M5.500 8h13M6.500 8v11A1.500 1.500 0 0 0 8 20.500h8a1.500 1.500 0 0 0 1.500-1.500V8M12 8V4.500h3.500V3M6.500 13c1.800-1.300 3.700 1.300 5.500 0s3.700 1.300 5.500 0"/>'],
-    ['szotar','Szakszótár','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>'],
-    ['hibakereso','Hibakereső','<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v3.5M11 14v.1"/>'],
-    ['ellenorzolista','Ellenőrzőlista','<path d="m4 6.5 1.5 1.5L8 5M4 12.5 5.5 14 8 11M4 18.5 5.5 20 8 17M12 6.5h8M12 12.5h8M12 18.5h8"/>'],
-    ['kalkulatorok','Kalkulátorok','<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7h7M8.5 12h.1M12 12h.1M15.5 12h.1M8.5 16.5h.1M12 16.5h.1M15.5 16.5h.1"/>'],
-    ['naplo','Főzési napló','<path d="M6 3h12v18H6zM6 8H4M6 12H4M6 16H4M10 8h5M10 12h5"/>'],0,
-    ['oklevel','Oklevél','<circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>']];
+  var NAV=[['',_t('Kezdőlap'),'<path d="M4 11 12 4l8 7v9h-5.5v-6h-5v6H4z"/>'],['totem',_t('Totem kurzus'),'<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m10 9 5 3-5 3z"/>'],0,
+    ['cefremester',_t('Cefremester'),'<path d="M5.500 8h13M6.500 8v11A1.500 1.500 0 0 0 8 20.500h8a1.500 1.500 0 0 0 1.500-1.500V8M12 8V4.500h3.500V3M6.500 13c1.800-1.300 3.700 1.300 5.500 0s3.700 1.300 5.500 0"/>'],
+    ['szotar',_t('Szakszótár'),'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>'],
+    ['hibakereso',_t('Hibakereső'),'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v3.5M11 14v.1"/>'],
+    ['ellenorzolista',_t('Ellenőrzőlista'),'<path d="m4 6.5 1.5 1.5L8 5M4 12.5 5.5 14 8 11M4 18.5 5.5 20 8 17M12 6.5h8M12 12.5h8M12 18.5h8"/>'],
+    ['kalkulatorok',_t('Kalkulátorok'),'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8.5 7h7M8.5 12h.1M12 12h.1M15.5 12h.1M8.5 16.5h.1M12 16.5h.1M15.5 16.5h.1"/>'],
+    ['naplo',_t('Főzési napló'),'<path d="M6 3h12v18H6zM6 8H4M6 12H4M6 16H4M10 8h5M10 12h5"/>'],0,
+    ['oklevel',_t('Oklevél'),'<circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/>']];
   var nav=document.getElementById('nav'),links={};
   NAV.forEach(function(n){
     if(!n){nav.append(h('div',{class:'sep'}));return;}
     var a=h('a',{href:'#/'+n[0]});a.innerHTML=ico(n[2]);a.append(n[1]);links[n[0]]=a;nav.append(a);
   });
+  /* nyelvváltó: csak akkor látszik, ha nem az Odoo-oldal vezérli a nyelvet */
+  if(parent===window||!/[?&]lang=/.test(location.search))document.querySelectorAll('.lang').forEach(function(box){
+    box.setAttribute('role','group');box.setAttribute('aria-label','Limba / Nyelv');
+    [['ro','RO','Română'],['hu','HU','Magyar']].forEach(function(x){
+      box.append(h('button',{class:x[0]===LANG?'on':null,'aria-pressed':String(x[0]===LANG),'aria-label':x[2],title:x[2],on:{click:function(){
+        if(x[0]===LANG)return;
+        try{localStorage.setItem('patina-nyelv',x[0]);}catch(e){}
+        var u=new URL(location.href);u.searchParams.delete('lang');u.searchParams.set('nyelv',x[0]);location.replace(u.href);
+      }}},x[1]));
+    });
+  });
+  nav.setAttribute('aria-label',_t('Főmenü'));pop.setAttribute('aria-label',_t('Szómagyarázat'));
+  document.getElementById('burger').setAttribute('aria-label',_t('Menü'));
   document.getElementById('burger').addEventListener('click',function(){document.body.classList.toggle('menu');});
   document.getElementById('shade').addEventListener('click',function(){document.body.classList.remove('menu');});
 
@@ -1762,11 +1468,18 @@ var CHECKS=[
       return;
     }
     if(r==='cefremester'){mash.open(p[1]);return;}
-    ({'':home,szotar:function(){words(p[1]?decodeURIComponent(p[1]):'');},hibakereso:trouble,ellenorzolista:checks,kalkulatorok:calcs,naplo:logbook,oklevel:diploma})[r]();
+    ({'':home,szotar:function(){words(parseInt(p[1],10)||0);},hibakereso:trouble,ellenorzolista:checks,kalkulatorok:calcs,naplo:logbook,oklevel:diploma})[r]();
     scrollTo(0,0);
     document.title=(r?links[r].textContent+' | ':'')+'Patina Academy';
   }
-  addEventListener('hashchange',route);
+  addEventListener('hashchange',function(){spot();route();});
+  /* ha az Odoo-oldal nyelvet vált, az oldal újratölt: ilyenkor ugyanoda nyit vissza, ahol a néző tartott */
+  function spot(){try{sessionStorage.setItem('patina-hol',JSON.stringify([LANG,location.hash]));}catch(e){}}
+  (function(){
+    var o=null;try{o=JSON.parse(sessionStorage.getItem('patina-hol'));}catch(e){}
+    if(o&&o[0]!==LANG&&o[1]&&location.hash.length<3)history.replaceState(null,'',o[1]);
+    spot();
+  })();
   matchMedia('(max-width:1023px)').addEventListener('change',function(){if(C)tab(C.tab);});
   /* indulás: beágyazva megvárja a fiók állapotát, önállóan nyitva azonnal indul */
   var START=function(){START=null;route();dispatchEvent(new Event('patina-ready'));};
